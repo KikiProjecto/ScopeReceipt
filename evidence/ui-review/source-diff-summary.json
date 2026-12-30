@@ -1,0 +1,314 @@
+{
+  "reviewed_at": "2026-12-23T21:42:04.429787+07:00",
+  "baseline_captured_at": "2026-12-23T20:20:47.575725+07:00",
+  "method": "Exact text/SHA-256 comparison against the preserved selected-file baseline; not Git history. Unbaselined files have unknown-before status, not an inferred creation date.",
+  "baseline_file_count": 38,
+  "changed_baseline_files": [
+    {
+      "path": "App/ScopeReceiptApp.swift",
+      "status": "modified",
+      "before_sha256": "4d55ef257e21e7d8a6b1dab5f5591a766f1cda1ba247854943e23c5f04c2910a",
+      "after_sha256": "8be7ecc32582ddb85a7d5845d989a145e405e30a022650377ca4eb240e33f675",
+      "added_lines": 1,
+      "removed_lines": 1
+    },
+    {
+      "path": "App/Features/JobsView.swift",
+      "status": "modified",
+      "before_sha256": "cf5ecf44d86a099ca186e3639738c5aad7426927ef390e020cfeb28fba64e7c1",
+      "after_sha256": "6434ef90c07fdb236ccca5fcb24c4b6517c42eaf1a7036591112d5b388b6bb65",
+      "added_lines": 36,
+      "removed_lines": 5
+    },
+    {
+      "path": "App/Features/JobDetailView.swift",
+      "status": "modified",
+      "before_sha256": "0b7e4d5040b095f7876ede5403db76aa5c1bc43263a280bba8c83a8d35c1d669",
+      "after_sha256": "03a90f2de16f0b3b393d02b0afcb60e78485aef541f32b22951c8f796fd1e7d6",
+      "added_lines": 3,
+      "removed_lines": 1
+    },
+    {
+      "path": "App/Features/JobEditorView.swift",
+      "status": "modified",
+      "before_sha256": "4e6be43d8578cba203c9efbf0175ab62b1fbce0a6c49a6eb7566a7d7186d076c",
+      "after_sha256": "7d6a4baac090c0744cbd54178f0e772e4e42d223013d2d9b0e16152bbd053a0b",
+      "added_lines": 55,
+      "removed_lines": 28
+    },
+    {
+      "path": "App/Features/ReviewView.swift",
+      "status": "modified",
+      "before_sha256": "95137a1a9b0e78cfeed00c5514638907ddd9d7faac12fd8fe66af293e463b353",
+      "after_sha256": "814a63812e0230c00e6f849ed60042fe835391a7e6e69f3a222d71123b13d604",
+      "added_lines": 6,
+      "removed_lines": 4
+    },
+    {
+      "path": "App/Features/VersionDetailView.swift",
+      "status": "modified",
+      "before_sha256": "e5057ac790f7bbe0baa39feb26665b9812997ed213e177d5a85650d0f12f3ab5",
+      "after_sha256": "cdb6db50992a58680f27c3aa78da157199c070e6af41b695f4d2e001c7fdd30d",
+      "added_lines": 8,
+      "removed_lines": 6
+    },
+    {
+      "path": "App/Features/ReplyNoteView.swift",
+      "status": "modified",
+      "before_sha256": "4ba728d09010ba83f8841aa9fd103e754c8cfa3480c2131b8a85b139357b720e",
+      "after_sha256": "2411e0ab66db1ab66340b00292dbaeea7080ce41098a7ba282c1861ae3d44287",
+      "added_lines": 40,
+      "removed_lines": 10
+    },
+    {
+      "path": "App/Design/ReceiptDesign.swift",
+      "status": "modified",
+      "before_sha256": "c97eb23d13324e4d7dc55d44e8029b73d2a7155ef251e103f340b3e081ee51a4",
+      "after_sha256": "115923d1648cb938a0a58ba3bee217ef7c27781148033ff19f3a343a43c28fa8",
+      "added_lines": 59,
+      "removed_lines": 1
+    },
+    {
+      "path": "UITests/ScopeReceiptUITests.swift",
+      "status": "modified",
+      "before_sha256": "2f00fc37b62280eff9ce9ccd82b5d69bf3b7c36c4b2157c811de57ebbbb59aad",
+      "after_sha256": "eb908c35746d06bdd8c6495d2452e1b7dad0c948cbca141159cbfb7bdd0f48d7",
+      "added_lines": 139,
+      "removed_lines": 32
+    },
+    {
+      "path": "scripts/verify.sh",
+      "status": "modified",
+      "before_sha256": "d77d098238f10e0571d8c0c93a2c278466b24f7bc40505c424e67c0f8488339b",
+      "after_sha256": "17239e685ba69f0c900f118d7ec1d170436f6bb29b9b61ec08456cd6fafe601f",
+      "added_lines": 6,
+      "removed_lines": 0
+    },
+    {
+      "path": "docs/engineering/build-ledger.md",
+      "status": "modified",
+      "before_sha256": "9fde668c59657939f70747ca731e5f5debdaaf992f937ca715b51f920482c430",
+      "after_sha256": "db7853ad472fa67c69a0b026b8e71391b67ab506ae595bc0589e4b3ad6f4ab27",
+      "added_lines": 15,
+      "removed_lines": 0
+    },
+    {
+      "path": "docs/engineering/skills-and-tools.md",
+      "status": "modified",
+      "before_sha256": "b14597a186a27d4315b0230d2b88873539e329f24ba629251fb02e42a9b425a9",
+      "after_sha256": "46031dadcb481c5a156f77ac5b3bdefd50ac07ff93b27346922d0e58063cb92e",
+      "added_lines": 22,
+      "removed_lines": 6
+    },
+    {
+      "path": "docs/validation/native-qa-runbook.md",
+      "status": "modified",
+      "before_sha256": "4fc4ed898f094759a0a521bcec783954485e446b84ca3acd0703c59f0456d190",
+      "after_sha256": "35f8d8f543ca4923a5608797fe7253da2b083ae59edd610aad52fbfb351907a7",
+      "added_lines": 1,
+      "removed_lines": 1
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "before_sha256": "05e75c7fab287b58b472fe874dec6a7fcd22a41e437ff29d9bc4d7d4a3eb5237",
+      "after_sha256": "42b1af2f9daed0ab3eaf792520144b355c442c5b3fd0e24167acc72629193dcb",
+      "added_lines": 27,
+      "removed_lines": 18
+    }
+  ],
+  "unbaselined_source_and_configuration_files": [
+    {
+      "path": "App/Info.plist",
+      "status": "not_in_baseline",
+      "sha256": "30e89df4898d82841984ffe42d6aa7a1398b3316fc1f6de23718466ec847780a"
+    },
+    {
+      "path": "App/Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "status": "not_in_baseline",
+      "sha256": "9e18076fe61fa627dd598996c8c7d892c4082ce4012e0e19ebd891ff5cff5154"
+    },
+    {
+      "path": "App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "status": "not_in_baseline",
+      "sha256": "101432053db4a362f3c9f29acf32dd5e8b7b8f634d1a35a7d41d6966246c61cd"
+    },
+    {
+      "path": "App/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "status": "not_in_baseline",
+      "sha256": "f6928e029e4b3424f4d9d842404b2003e0e9553b53964ff38dc5875f882650b3"
+    },
+    {
+      "path": "App/Resources/Assets.xcassets/Contents.json",
+      "status": "not_in_baseline",
+      "sha256": "a3393322cd7b4c1e0aa93bebe09abaa91ad891290d1225b0b5d10b5c6f216025"
+    },
+    {
+      "path": "App/Resources/Assets.xcassets/OnAccentColor.colorset/Contents.json",
+      "status": "not_in_baseline",
+      "sha256": "d97229807fe4157d40782e41902f70ea0ed32db85c6aaa6685d05b8dfa587b3c"
+    },
+    {
+      "path": "App/Resources/PrivacyInfo.xcprivacy",
+      "status": "not_in_baseline",
+      "sha256": "a82d1b5d9285a2b75f67ff6756ebc9f6a5565d3d4400cfd4fa8747a0b380ae58"
+    },
+    {
+      "path": "App/ScopeReceipt.entitlements",
+      "status": "not_in_baseline",
+      "sha256": "e33441ee52d385c3f31e78b370e436e5fdbaa003132d5acf047642bb2f028fcc"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/ExternalReplyNote.swift",
+      "status": "not_in_baseline",
+      "sha256": "c9bb8452845ccc0775abc03c85b60192968c5a5425bf74092b80296c2dac75b4"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/ImportActivity.swift",
+      "status": "not_in_baseline",
+      "sha256": "f9885d558002b81590dff1a6059b7a118998035250c2009dfa5acbf3314a092c"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/JobDocument.swift",
+      "status": "not_in_baseline",
+      "sha256": "ea89df69601d9dfe7b8160fbf8876a24845056dbf4abc89d1a038a08b09c5afd"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/JobRecord.swift",
+      "status": "not_in_baseline",
+      "sha256": "45cfffacae4e2cd50533764e6130e0068467538a8a3057b4c9ab5ae132506d66"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/MediaAsset.swift",
+      "status": "not_in_baseline",
+      "sha256": "de02cf62b95ece7dbc8223480bbb0e3bf099163bbbaa09a1c556af9dfa3716e4"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/MediaFileStore.swift",
+      "status": "not_in_baseline",
+      "sha256": "831141715a1011e3b18658686c30d4d06c307b770852460428b1b28fb57f4492"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/Money.swift",
+      "status": "not_in_baseline",
+      "sha256": "08a4b647970c70a30a43a55efabdf73130e67e559cfa53ffef11e1414c0166b9"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/PendingImport.swift",
+      "status": "not_in_baseline",
+      "sha256": "229a3ce2dd4b0ed31799fad9e7ec82d37776e02904d912dfa58e4359c059a127"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/ProtectedFiles.swift",
+      "status": "not_in_baseline",
+      "sha256": "121e867d35e18099a3d62872d4ac2e6f16bfa8d0865c73120d20e39d1822fe16"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/ReceiptExport.swift",
+      "status": "not_in_baseline",
+      "sha256": "7ad9168cfb299fefd4429541cc95143f176e73a9157fafa6dec693b159663be6"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/ScopeDraft.swift",
+      "status": "not_in_baseline",
+      "sha256": "d615f2e7b0a56b0212022352f067da1ef3ab2526bf35d7012bae242e9c8ebbb4"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/ScopeError.swift",
+      "status": "not_in_baseline",
+      "sha256": "c9b0ba7876f909bf2dc67d4541780c3e5a7fcf81a83640832bab70ec06c26fae"
+    },
+    {
+      "path": "Sources/ScopeReceiptCore/ScopeVersion.swift",
+      "status": "not_in_baseline",
+      "sha256": "55e4211f39c7de59b10b0c3d7a68a59b963d306df5394f7a62e6ccf570707e32"
+    },
+    {
+      "path": "Tests/ScopeReceiptCoreTests/ImportActivityTests.swift",
+      "status": "not_in_baseline",
+      "sha256": "f6f7f2d76c2d4c53e88535f5369c11541004ed4f0f4f65ff16fc40302e6a0c25"
+    },
+    {
+      "path": "Tests/ScopeReceiptCoreTests/IntegrityRegressionTests.swift",
+      "status": "not_in_baseline",
+      "sha256": "b101ad201b196df8908c22a40df406da10b200f631d7caf27ac25dc08d4aa484"
+    },
+    {
+      "path": "Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift",
+      "status": "not_in_baseline",
+      "sha256": "d75b312198a09fad919500921af73e903867d947d0b55b9a683587f8f02cd796"
+    },
+    {
+      "path": "Tests/ScopeReceiptCoreTests/MoneyTests.swift",
+      "status": "not_in_baseline",
+      "sha256": "030c2ebb793b904ba921e3c33cee2073d2594853686ed108608f28da18027426"
+    },
+    {
+      "path": "Tests/ScopeReceiptCoreTests/ScopeTests.swift",
+      "status": "not_in_baseline",
+      "sha256": "d8f195603fbaeff5324d29532600031421e62fe1d0afe8e78cdefd0fe58247fe"
+    },
+    {
+      "path": "NativeTests/JobStoreTests.swift",
+      "status": "not_in_baseline",
+      "sha256": "30df6f88424382210e90d1c11ca1735aa137c29d3d0f6fc8a4a5c30466e17e0a"
+    },
+    {
+      "path": "NativeTests/MediaTests.swift",
+      "status": "not_in_baseline",
+      "sha256": "b3df19df4370125b6a70f7d40160a15eda1ecaa8d2f3cad1263b66e755384f0d"
+    },
+    {
+      "path": "NativeTests/ReceiptPDFTests.swift",
+      "status": "not_in_baseline",
+      "sha256": "47262d1c8c3d7d699831ee701d35e1c418bfd70d6f06cce8888427184b91125c"
+    },
+    {
+      "path": "scripts/check_design_artifact.py",
+      "status": "not_in_baseline",
+      "sha256": "474821cb4f6eed295365403684761c8a3be3bb6de7c7433ff1c8d196f5b15921"
+    },
+    {
+      "path": "scripts/check_ui_contracts.py",
+      "status": "not_in_baseline",
+      "sha256": "8f7c044535d0d7b29eb9608bd10afb61a761245eaba3a9d3ccbecf6f0200e556"
+    },
+    {
+      "path": "scripts/record_portable_run.py",
+      "status": "not_in_baseline",
+      "sha256": "3da3aefcf5875a616c81fc4fc267bdc61666d5c5bf9382ebd7f17d23db15ac4c"
+    },
+    {
+      "path": "research-models/economics.json",
+      "status": "not_in_baseline",
+      "sha256": "b4788c64c9d84c42983d28751922ecf3fd33d544a0276656defd49028cffcebd"
+    },
+    {
+      "path": "research-models/economics.py",
+      "status": "not_in_baseline",
+      "sha256": "2ac3b454400b9a6bfaf74ee17be3b094d6ed9a2cdb868f708a47a611db4cb165"
+    },
+    {
+      "path": "research-models/inputs.json",
+      "status": "not_in_baseline",
+      "sha256": "f7cb5e3cb3be9daee99b16b9abc07a8c4226c384c833df0c0e2af08b04e09ca7"
+    },
+    {
+      "path": "research-models/monthly.csv",
+      "status": "not_in_baseline",
+      "sha256": "e5c839973c0a654a891b2ee043a5305db2d3dba7f0aebacfb8903bdd9ae9df04"
+    },
+    {
+      "path": "research-models/verify_package.py",
+      "status": "not_in_baseline",
+      "sha256": "c3aceed96ccd98d384dd924b29609ac45ba17dc934f38e2fdb01c6c585f22f4b"
+    },
+    {
+      "path": "research-models/verify_planning_package_historical.py",
+      "status": "not_in_baseline",
+      "sha256": "3a556b7eb18a3a06503c33417fa96fe6424c2d982d12b0c1b6423c7094b87e70"
+    }
+  ],
+  "unmodified_baseline_files": 24,
+  "diff_path": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/evidence/ui-review/source-changes.diff"
+}

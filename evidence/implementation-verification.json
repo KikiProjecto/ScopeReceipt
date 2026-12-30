@@ -1,0 +1,44 @@
+{
+  "verified_at": "2026-12-30T08:41:34.884686+07:00",
+  "status": "Stage A source and editable UI companion delivered; portable/static checks passed. Native iOS verification and release readiness NOT established.",
+  "checks_passed": [
+    "Current native-source/design/documentation artifacts exist; planning-only checks are not reused",
+    "Delivered JSON and Python sources parse (no native typecheck inferred)",
+    "Successful portable-run input/log hashes match the delivered source and evidence",
+    "15 historical focused-research source IDs are unique; no claim of new demand evidence",
+    "Current and historical Markdown source IDs/local absolute links resolve",
+    "56 inherited model arithmetic checks and preserved inputs; failed commercial recovery gate retained",
+    "Configuration, UI-source contracts, design structure and all 60 PNG export fingerprints are consistent",
+    "ScopeReceipt product/config/test isolation holds (71 files scanned, no Afterkeep references); historical sibling snapshot is informational only"
+  ],
+  "portable_tests": 56,
+  "portable_suites": 8,
+  "native_typecheck": "NOT RUN \u2014 Linux host, no Apple SDK/xcodebuild",
+  "native_unit_ui_tests": "NOT RUN",
+  "native_runtime_device_accessibility": "NOT RUN",
+  "design": {
+    "light_states": 28,
+    "dark_states": 28,
+    "adaptive_specimens": 3,
+    "native_presenter_playback": "NOT RUN"
+  },
+  "afterkeep_isolation": {
+    "scanned_files": 71,
+    "afterkeep_references": []
+  },
+  "afterkeep_historical_snapshot": {
+    "captured_at": "2026-12-23T17:25:31.117623+07:00",
+    "files_checked": 113
+  },
+  "commercial_validation": "None. No customers, payments or field retention measured.",
+  "toolchain_paths": {
+    "swift": "/home/kiki/.local/share/swiftly/bin/swift",
+    "xcodegen": "/home/kiki/.local/share/../bin/xcodegen",
+    "xcodebuild": null,
+    "python3": "/usr/bin/python3"
+  },
+  "provider_token_usage": null,
+  "actual_provider_charges": null,
+  "usage_note": "Provider token/billing events were not exposed. Unknown is not zero; no estimates substituted.",
+  "portable_run_receipt": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/evidence/build/portable-run.json"
+}

@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-23T21:32:26.145844+07:00",
+  "master": "/home/kiki/Prototypes/ScopeReceipt-UI-2026-12-23.figcraft",
+  "delivery_copy": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/ScopeReceipt-UI.figcraft",
+  "sha256": "4eb85e7d9ff54b67afb9b6ff074e2715a8a4a0b30a8f8f19494aa8c0296ef10b",
+  "copy_sha256": "4eb85e7d9ff54b67afb9b6ff074e2715a8a4a0b30a8f8f19494aa8c0296ef10b",
+  "saved_and_reopened_via": "FigCraft MCP save_file then open_file reload; fresh document id 4",
+  "font_report_observed": {
+    "families": [
+      "Noto Sans"
+    ],
+    "missing": 0,
+    "embedded_font_files": 0
+  },
+  "exports": {
+    "light": 28,
+    "dark": 28,
+    "adaptive": 3,
+    "component_sheet": 1
+  },
+  "presenter_playback": "NOT RUN",
+  "native_ios_runtime": "NOT RUN"
+}

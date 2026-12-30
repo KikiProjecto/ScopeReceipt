@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-motion="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScopeReceipt — Brand, Design System & Interactive Prototype</title>
+<style>
+@font-face{font-family:"Fraunces";src:url("fonts/Fraunces-VF.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/BricolageGrotesque-VF.ttf") format("truetype");font-weight:200 800;font-style:normal;font-display:swap}
+:root{
+  --font-display:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --font-ui:"Bricolage Grotesque",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --font:var(--font-ui);
+  --canvas:#F2F5F4; --surface:#FFFFFF; --surface-2:#E8EFED; --ink:#10201F; --muted:#52635F;
+  --line:#D7E2DF; --accent:#00635E; --on-accent:#FFFFFF; --accent-soft:rgba(0,99,94,.10);
+  --accent-line:rgba(0,99,94,.26); --danger:#B3261E; --warn:#8A4D00; --ok:#256B4D;
+  --r-sm:10px; --r-md:16px; --r-lg:24px;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(6,40,38,.07);
+  --spring:cubic-bezier(.22,1,.36,1);
+  --motion-standard:320ms; --motion-quick:180ms; --motion-momentum:280ms;
+  --ease-standard:cubic-bezier(.22,1,.36,1); --ease-quick:cubic-bezier(.33,1,.68,1);
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-in:cubic-bezier(.7,0,.84,0);
+  --press-scale:.985; --press-duration:140ms;
+  --reduced-motion-duration:80ms;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --canvas:#0B1413; --surface:#14201F; --surface-2:#1C2A28; --ink:#ECF4F2; --muted:#A7BAB6;
+  --line:#2A3A38; --accent:#63D7C9; --on-accent:#003D38; --accent-soft:rgba(99,215,201,.14);
+  --accent-line:rgba(99,215,201,.34); --danger:#FF8A80; --warn:#F0B45C; --ok:#7ED9A8;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--ink);font:16px/1.45 var(--font-ui);font-optical-sizing:auto;font-feature-settings:"kern" 1,"liga" 1;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;hyphens:none;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+a:hover{text-decoration-color:var(--accent)}
+.page{max-width:1240px;margin:0 auto;padding:40px clamp(18px,4vw,40px) 64px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:18px;align-items:center;min-width:0}
+.mark{width:64px;height:64px;border-radius:17px;background:var(--accent);display:grid;place-items:center;flex:none}
+.mark svg{width:42px;height:42px}
+.top h1{font-size:clamp(44px,5.6vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:600}
+.top .tag{color:var(--muted);font-size:17px;line-height:1.4;margin-top:8px;max-width:44ch}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.hero-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pill{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.01em;display:inline-flex;align-items:center;gap:8px;transition:background .16s,transform .16s,border-color .16s}
+.pill:hover{background:var(--surface-2);border-color:var(--accent-line)}
+.pill:active{transform:scale(.97)}
+.pill[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.toc{display:flex;flex-wrap:wrap;gap:0 26px;padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.toc a{min-height:44px;display:inline-flex;align-items:center;font-size:13px;font-weight:600;letter-spacing:.015em;text-decoration:none;color:var(--muted);border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+section.block{padding:44px 0;border-top:1px solid var(--line)}
+.toc + section.block{border-top:0;padding-top:36px}
+.section-head{display:grid;grid-template-columns:minmax(0,176px) minmax(0,1fr);column-gap:40px;align-items:start;margin-bottom:24px}
+.section-copy{min-width:0}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:7px}
+section h2{font-size:clamp(32px,3.4vw,44px);line-height:1.08;letter-spacing:-.028em;font-weight:600}
+section .lede{color:var(--muted);max-width:65ch;margin-top:10px;font-size:17px;line-height:1.45}
+.grid{display:grid;gap:16px;margin-top:20px}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h3{font-family:var(--font-ui);font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.card p{font-size:14px;line-height:1.45;color:var(--muted)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.swatch{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.swatch .chip{height:60px}
+.swatch .meta{padding:11px 13px;font-size:12px;line-height:1.4}
+.swatch .meta b{display:block;font-size:13px;font-weight:700}
+.swatch .meta span{color:var(--muted)}
+.font-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.font-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:24px;border:1px solid var(--line);border-radius:24px;background:var(--surface)}
+.font-card .eyebrow{margin:0}
+.font-card .face{font-size:clamp(32px,3.2vw,46px);line-height:1.02;letter-spacing:-.03em}
+.font-card .face.display{font-family:var(--font-display);font-weight:600}
+.font-card .face.ui{font-family:var(--font-ui);font-weight:700;letter-spacing:-.04em}
+.font-card .glyphs{font-size:22px;line-height:1.3;color:var(--muted);margin-top:4px}
+.font-card .note{font-size:13px;line-height:1.45;color:var(--muted);max-width:46ch}
+.type-wrap{margin-top:14px}
+.type-row{display:grid;grid-template-columns:minmax(120px,160px) minmax(150px,230px) minmax(0,1fr);gap:8px 24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.type-row .label{font-size:11px;line-height:1.35;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+.type-row .meta{font-size:12px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
+.type-row .sample{min-width:0;font-family:var(--font-ui)}
+.type-row .sample.display{font-family:var(--font-display);font-weight:600;letter-spacing:-.025em}
+.demo-stack{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.btn{min-height:48px;border:0;border-radius:12px;padding:0 16px;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .14s ease-out,opacity .14s}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.secondary{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);min-height:44px;font-size:15px;font-weight:600}
+.btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.btn.primary:hover{filter:brightness(.94)}
+.btn.secondary:hover{border-color:var(--accent)}
+html[data-theme="dark"] .btn.primary:hover{filter:brightness(1.06)}
+.btn.static{cursor:default}
+.btn.static:active{transform:none}
+.btn.static:hover{filter:none}
+.btn.is-disabled{opacity:.48;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.015em;padding:4px 8px;border-radius:8px;background:var(--surface-2);color:var(--muted)}
+.badge.accent{color:var(--accent)}
+.field{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.field .flabel{font-size:15px;font-weight:600}
+.field input,.field textarea,.field select{border:0;background:transparent;outline:0;min-height:44px;width:100%;min-width:0;max-width:100%;padding:0}
+.field textarea{min-height:88px;resize:vertical;line-height:1.4}
+.field .hint{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.field .err{font-size:12px;color:var(--danger);font-weight:600}
+.field input:focus,.field textarea:focus,.field select:focus{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.notice{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:16px;display:flex;gap:12px}
+.notice .ico{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;flex:none}
+.notice b{display:block;font-size:15px}
+.notice p{font-size:13px;color:var(--muted);margin-top:2px}
+.option{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:12px}
+.option>div{min-width:0}
+.option .head{display:flex;justify-content:space-between;align-items:center}
+.option .choice{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:5px 10px}
+.option .neutral{font-size:12px;color:var(--muted)}
+.option h4{font-size:15px;font-family:var(--font-ui);font-weight:700;margin:0}
+.option p{font-size:15px;color:var(--muted)}
+.amountbox{background:var(--surface-2);border-radius:var(--r-sm);padding:12px}
+.amountbox .k{font-size:12px;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.amountbox .v{font-size:20px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em;margin-top:2px;overflow-wrap:anywhere}
+.hcard .big,.note-card .who,.rowcard .ref,.option h4,.option p{overflow-wrap:anywhere}
+.proto-wrap{display:grid;grid-template-columns:minmax(0,auto) minmax(260px,1fr);gap:32px;align-items:start;margin-top:24px}
+@media(max-width:860px){.proto-wrap{grid-template-columns:1fr}}
+.stage{display:flex;justify-content:center}
+.phone{width:var(--phone-w,393px);max-width:100%;background:#0C1918;border-radius:46px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.22);transition:width .25s var(--spring)}
+body[data-width="compact"]{--phone-w:320px}
+.screen{background:var(--canvas);border-radius:36px;overflow:hidden;height:780px;display:flex;flex-direction:column;position:relative;color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.4}
+.status{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:12px;font-weight:700;color:var(--ink)}
+.status .batt{width:24px;height:12px;border:1.5px solid var(--ink);border-radius:3px;padding:1.5px;display:inline-block;position:relative}
+.status .batt .fill{display:block;height:100%;width:78%;background:var(--ink);border-radius:1.5px}
+.status .batt::after{content:"";position:absolute;right:-4px;top:2.5px;width:2px;height:4px;border-radius:0 1px 1px 0;background:var(--ink)}
+.appbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 16px 8px;min-height:48px}
+.appbar h2{font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.1;letter-spacing:-.02em}
+.appbar .title-small{font-family:var(--font-display);font-weight:600;font-size:20px;line-height:1.1;letter-spacing:-.02em;text-align:center}
+.appbar .leading{display:flex;align-items:center;gap:8px;min-width:44px}
+.iconbtn{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--accent);display:inline-grid;place-items:center;border-radius:12px;cursor:pointer;font-size:15px;font-weight:600}
+.iconbtn:hover{background:var(--accent-soft)}
+.iconbtn:active{transform:scale(.96)}
+.body{flex:1;overflow-y:auto;padding:8px 16px 24px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+.bar{flex:none;border-top:1px solid var(--line);background:color-mix(in srgb,var(--canvas) 78%,transparent);backdrop-filter:blur(18px) saturate(160%);padding:10px 16px 18px;display:flex;flex-direction:column;gap:8px}
+.bar.solid{background:var(--surface)}
+.seg{display:flex;background:var(--surface-2);border-radius:10px;padding:2px;gap:2px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:8px;background:transparent;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface-2);border-radius:10px;padding:0 12px;min-height:44px;font-size:15px;color:var(--muted)}
+.search input{border:0;background:transparent;outline:0;flex:1;min-width:0;min-height:44px;color:var(--ink)}
+.search:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.search input:focus-visible{outline:0}
+.search svg{width:16px;height:16px;flex:none}
+.rowcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;width:100%}
+.rowcard:hover{border-color:var(--accent-line)}
+.rowcard:active{transform:scale(.99)}
+.rowcard .ref{font-size:15px;font-weight:700}
+.rowcard .cust{font-size:13px;color:var(--muted)}
+.rowcard .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+.rowcard .date{font-size:12px;color:var(--muted)}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:48px 16px}
+.empty .glyph{width:64px;height:64px;border-radius:18px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:20px;font-weight:700}
+.empty h3{font-family:var(--font-display);font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.empty p{font-size:15px;color:var(--muted);max-width:30ch}
+.section-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.hcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:6px}
+.hcard .big{font-family:var(--font-display);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.18}
+.hcard .sub{font-size:13px;color:var(--muted)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.note-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;display:flex;flex-direction:column;gap:6px}
+.note-card .who{font-weight:700;font-size:15px}
+.note-card .meta{font-size:12px;color:var(--muted)}
+.tiny{font-size:12px;color:var(--muted);line-height:1.4}
+.checkrow{display:flex;gap:8px;align-items:center;padding:4px 0;min-height:44px;cursor:pointer}
+.checkrow input{appearance:none;-webkit-appearance:none;width:44px;height:44px;flex:none;margin:0;position:relative;cursor:pointer;border:0;background:transparent}
+.checkrow input::before{content:"";position:absolute;left:11px;top:11px;width:22px;height:22px;border:2px solid var(--muted);border-radius:6px;background:var(--surface);box-sizing:border-box}
+.checkrow input:checked::before{background:var(--accent);border-color:var(--accent)}
+.checkrow input:checked::after{content:"";position:absolute;left:18px;top:17px;width:9px;height:5px;border-left:2.5px solid var(--on-accent);border-bottom:2.5px solid var(--on-accent);transform:rotate(-45deg)}
+.overlay{position:absolute;inset:0;background:rgba(6,18,17,.42);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:5;animation:fade .18s ease-out}
+.dialog{background:var(--surface);border-radius:20px;padding:20px;width:100%;max-width:320px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;animation:rise .24s var(--spring)}
+.dialog h3{font-family:var(--font-display);font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.dialog p{font-size:13px;color:var(--muted)}
+.dialog .acts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.menu{position:absolute;top:56px;right:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:flex;flex-direction:column;min-width:200px;z-index:6}
+.menu button{border:0;background:transparent;min-height:44px;text-align:left;padding:0 12px;border-radius:8px;font-size:15px;cursor:pointer}
+.menu button:hover{background:var(--surface-2)}
+.menu button.danger{color:var(--danger)}
+.toast{position:absolute;left:16px;right:16px;bottom:110px;background:var(--ink);color:var(--canvas);padding:12px 14px;border-radius:12px;font-size:13px;font-weight:600;text-align:center;z-index:7;animation:rise .24s var(--spring)}
+.photo-ph{height:140px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--muted);background:var(--surface-2);padding:12px}
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:16px}
+.side .card{display:flex;flex-direction:column;gap:8px}
+.side button{text-align:left}
+.maplist{margin:0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.45}
+.colophon{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:8px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;line-height:1.45;color:var(--muted)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+html[data-motion="reduced"] *{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}}
+@media(prefers-reduced-transparency:reduce){.bar{background:var(--surface);backdrop-filter:none}}
+@media(max-width:860px){
+  .top{grid-template-columns:1fr}
+  .controls{justify-content:flex-start}
+  .section-head{grid-template-columns:1fr;gap:4px}
+  .eyebrow{margin-top:0}
+  .font-pair{grid-template-columns:1fr}
+  .type-row{grid-template-columns:1fr;gap:4px}
+  .cols-2{grid-template-columns:1fr}
+}
+@media(max-width:480px){.page{padding:22px 14px 48px}.top h1{font-size:38px}.phone{border-radius:38px;padding:8px}.section-head{gap:4px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 128 128" role="img"><path d="M38 20h40l16 16v66a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z" fill="#F4FBF9"/><path d="M78 20v12a4 4 0 0 0 4 4h12" fill="#BFE6E0"/><rect x="44" y="56" width="40" height="8" rx="4" fill="#00635E"/><rect x="44" y="72" width="26" height="8" rx="4" fill="#63D7C9"/><path d="M47 92l7 7 13-15" fill="none" stroke="#00635E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>ScopeReceipt</h1>
+        <p class="tag">Arrival scope choices, kept with their exact local version.</p>
+      </div>
+    </div>
+    <div class="controls" role="group" aria-label="Preview controls">
+      <button class="pill" id="theme-toggle" aria-pressed="false" data-action="toggle-theme">Dark appearance</button>
+      <button class="pill" id="motion-toggle" aria-pressed="false" data-action="toggle-motion">Reduce motion</button>
+      <button class="pill" id="width-toggle" aria-pressed="false" data-action="toggle-width">320 pt compact</button>
+    </div>
+    <div class="hero-meta" aria-label="Document facts">
+      <span>Brand system 1.0</span><span>Fraunces + Bricolage Grotesque</span><span>Light and dark</span><span>Local only. No account.</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#brand">Brand</a><a href="#tokens">Tokens</a><a href="#type">Type</a><a href="#components">Components</a><a href="#motion">Motion</a><a href="#prototype">Interactive prototype</a><a href="#limits">Limits</a>
+  </nav>
+
+  <section class="block" id="brand">
+    <header class="section-head">
+      <p class="eyebrow">01 · Brand</p>
+      <div class="section-copy">
+        <h2>Calm proof in your hand.</h2>
+        <p class="lede">ScopeReceipt is a solo cleaner’s local record of what changed on arrival and the two quoted choices. The brand is precise and quiet: deep teal ink, a folded receipt mark, tabular amounts, and plain words about what the app cannot prove.</p>
+      </div>
+    </header>
+    <div class="grid cols-4">
+      <div class="card"><h3>Personality</h3><p>Calm, exact, protective. No sales energy. No approval theater.</p></div>
+      <div class="card"><h3>Mark</h3><p>A folded receipt with a check: the exact version is kept. The same mark appears in the app icon and help header.</p></div>
+      <div class="card"><h3>Voice</h3><p>Short verbs. Name the limit. Say what happened and what to do next: “Freeze local version”, “Crop the note, not the truth.”</p></div>
+      <div class="card"><h3>Promise</h3><p>Local first. One accent. Provenance always visible. Nothing resets by itself.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="tokens">
+    <header class="section-head">
+      <p class="eyebrow">02 · Tokens</p>
+      <div class="section-copy">
+        <h2>Light and dark, one teal accent.</h2>
+        <p class="lede">Semantic roles only. The accent carries action and focus. Text contrast is 7.1:1 on accent in both appearances. Borders stay hairline-light.</p>
+      </div>
+    </header>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section class="block" id="type">
+    <header class="section-head">
+      <p class="eyebrow">03 · Typography</p>
+      <div class="section-copy">
+        <h2>Two faces, one calm ledger.</h2>
+        <p class="lede">Fraunces carries the brand and section titles like a signed paper receipt. Bricolage Grotesque keeps controls, labels and tabular amounts precise. Body lines stay between 45 and 90 characters; caps labels always gain tracking.</p>
+      </div>
+    </header>
+    <div class="font-pair">
+      <article class="font-card">
+        <p class="eyebrow">Display · Brand voice</p>
+        <p class="face display">Fraunces</p>
+        <p class="glyphs" aria-hidden="true">Aa Bb Cc 0123 · “Proof, kept.”</p>
+        <p class="note">A soft variable serif for the wordmark, hero lines and section titles. Weight 600, optical sizing on, tracking −0.03em. It gives the local record the warmth of a signed paper receipt.</p>
+      </article>
+      <article class="font-card">
+        <p class="eyebrow">Interface · Working text</p>
+        <p class="face ui">Bricolage Grotesque</p>
+        <p class="glyphs" aria-hidden="true">Aa Bb Cc 0123 · “USD 265.00”</p>
+        <p class="note">A contemporary grotesque for controls, forms, labels, captions and amounts. Weights 400–700, tabular lining figures for money, and 0.08–0.10em tracking on short all-caps labels.</p>
+      </article>
+    </div>
+    <div class="type-wrap" id="type-specimens"></div>
+  </section>
+
+  <section class="block" id="components">
+    <header class="section-head">
+      <p class="eyebrow">04 · Components</p>
+      <div class="section-copy">
+        <h2>Shared pieces, real states.</h2>
+        <p class="lede">Primary action, secondary action, status badge, notice, amount box, and the neutral A/B comparison card. Press feedback starts on press. Reduced motion keeps a short fade.</p>
+        <p class="tiny" style="margin-top:10px">These are static specimens. Working controls live in the <a href="#prototype">interactive prototype</a>.</p>
+      </div>
+    </header>
+    <div class="grid cols-2">
+      <div class="card stack">
+        <h3>Actions</h3>
+        <div class="btn primary static">Freeze local version</div>
+        <div class="btn secondary static">Record outside reply</div>
+        <div class="btn primary is-disabled" aria-disabled="true">Save note</div>
+      </div>
+      <div class="card stack">
+        <h3>Status &amp; notice</h3>
+        <div><span class="badge accent">1 frozen locally</span> <span class="badge">Draft</span> <span class="badge">Photo needs attention</span></div>
+        <div class="notice"><div class="ico">i</div><div><b>Frozen locally</b><p>No remote approval service. Export is not proof of delivery or consent.</p></div></div>
+      </div>
+      <div class="option">
+        <div class="head"><span class="choice">Choice A</span><span class="neutral">Not selected</span></div>
+        <div><h4>Add the work</h4><p>Clean the oven interior.</p><p>Additional USD 45.00 · estimated 30 minutes</p></div>
+        <div class="amountbox"><div class="k">Revised quoted total</div><div class="v">USD 265.00</div></div>
+      </div>
+      <div class="option">
+        <div class="head"><span class="choice">Choice B</span><span class="neutral">Not selected</span></div>
+        <div><h4>Keep the original scope</h4><p>Oven interior remains excluded.</p><p>No additional work</p></div>
+        <div class="amountbox"><div class="k">Original quoted total</div><div class="v">USD 220.00</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="motion">
+    <header class="section-head">
+      <p class="eyebrow">05 · Motion</p>
+      <div class="section-copy">
+        <h2>Quiet motion, full control.</h2>
+        <p class="lede">Motion confirms a state change; it never decorates. Three springs, one press feedback, and a reduced-motion fade. Every token maps to the native <code>ReceiptMotion</code> enum, so the web companion and the app agree.</p>
+      </div>
+    </header>
+    <div class="grid cols-2">
+      <div class="card stack">
+        <h3>Motion tokens</h3>
+        <div class="type-row"><span class="label">Standard</span><span class="meta">320 ms · spring .22,1,.36,1 · damping 1.0</span><span class="sample">State changes that restructure content: list updates, choice selection, section reveals.</span></div>
+        <div class="type-row"><span class="label">Quick</span><span class="meta">180 ms · spring .33,1,.68,1 · damping 1.0</span><span class="sample">Small control feedback: save state, badge count, toggle.</span></div>
+        <div class="type-row"><span class="label">Momentum</span><span class="meta">280 ms · spring .22,1,.36,1 · damping 0.8</span><span class="sample">Only where a gesture carried momentum: swipe release, scroll settle. Slight bounce, never on taps.</span></div>
+        <div class="type-row"><span class="label">Press</span><span class="meta">140 ms · ease-out · scale 0.985</span><span class="sample">Starts on press, not release. Scale returns on release. No motion for disabled controls.</span></div>
+      </div>
+      <div class="card stack">
+        <h3>Rules</h3>
+        <ul class="maplist">
+          <li>Animate only <code>transform</code> and <code>opacity</code>. Never animate width, height, or layout properties.</li>
+          <li>Interruptible by default. CSS transitions beat keyframes for UI state.</li>
+          <li>Start on press, not release. The user feels the response before the action completes.</li>
+          <li>No bounce on taps. Bounce only for momentum-driven beats.</li>
+          <li>Reduced motion: replace springs with a short fade (80 ms). No scale, no slide.</li>
+          <li>Reduced transparency: solid bar, no blur. Hairline edge stays.</li>
+          <li>One motion at a time. No staggered lists, no choreographed entrances on data screens.</li>
+          <li>Press feedback never changes action semantics. A disabled button stays disabled.</li>
+        </ul>
+      </div>
+      <div class="card stack">
+        <h3>Reduced motion demo</h3>
+        <p class="tiny">Toggle “Reduce motion” above to see the difference. Springs become 80 ms fades; press scale becomes 1; scroll becomes instant.</p>
+        <div class="demo-stack">
+          <div class="btn primary static" style="transition:transform var(--motion-quick) var(--ease-quick),opacity var(--motion-quick) var(--ease-quick)">Spring → fade</div>
+          <div class="btn secondary static" style="transition:transform var(--motion-quick) var(--ease-quick),opacity var(--motion-quick) var(--ease-quick)">Press 0.985 → 1</div>
+        </div>
+      </div>
+      <div class="card stack">
+        <h3>Materials</h3>
+        <p class="tiny">Bottom action bars use <code>backdrop-filter: blur(18px) saturate(160%)</code> with a top hairline. Content scrolls beneath. Reduce Transparency swaps to a solid surface.</p>
+        <div class="bar" style="position:relative;border-radius:12px;margin-top:8px">
+          <div class="btn primary static" style="min-height:44px">Freeze local version</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="prototype">
+    <header class="section-head">
+      <p class="eyebrow">06 · Interactive prototype</p>
+      <div class="section-copy">
+        <h2>Walk the full Stage A flow.</h2>
+        <p class="lede">A working HTML prototype with synthetic data. Type in the form, try an invalid amount, freeze a version, record an outside reply, export, archive and delete. The phone is the 393 pt frame; switch to 320 pt to check compact wrapping.</p>
+      </div>
+    </header>
+    <div class="proto-wrap">
+      <div class="stage">
+        <div class="phone" id="phone">
+          <div class="screen" id="screen"></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="card">
+          <h3>Prototype controls</h3>
+          <p>Demo data is fictional. No customer photo is fabricated; the sample photo is an explicit placeholder.</p>
+          <button class="btn secondary" data-action="seed">Load sample job</button>
+          <button class="btn secondary" data-action="reset">Reset prototype</button>
+          <button class="btn secondary" data-action="screen-startup">Preview “cannot open records”</button>
+        </div>
+        <div class="card">
+          <h3>Screens in this prototype</h3>
+          <ol class="maplist">
+            <li>Jobs — empty, active, archived, search, no results</li>
+            <li>Request — draft summary, history, archive, delete</li>
+            <li>Draft editor — synthetic fill, amount validation, save state, photo placeholder</li>
+            <li>Review — neutral Choice A/B comparison, freeze</li>
+            <li>Frozen version — provenance, notes, export, reply</li>
+            <li>Outside reply — no preselection, gating, discard guard</li>
+            <li>Help &amp; privacy — device controls, delete all</li>
+            <li>Startup error — retry, never auto-reset</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>What this proves</h3>
+          <p>Layout, copy, states, focus behavior and flow logic in a real browser at 393 and 320 pt. It does not prove iOS rendering, VoiceOver, Dynamic Type or native storage.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="limits">
+    <header class="section-head">
+      <p class="eyebrow">07 · Limits</p>
+      <div class="section-copy">
+        <h2>Honest boundaries.</h2>
+        <p class="lede">This page is a design companion. The SwiftUI source owns real persistence, protection, PDF rendering and share-sheet behavior. Native compilation and device QA still require a Mac with Xcode. No remote approval, billing or cloud sync exists in Stage A.</p>
+      </div>
+    </header>
+  </section>
+  <footer class="colophon">
+    <span>ScopeReceipt · Brand and interface system 1.0</span>
+    <span>Fraunces and Bricolage Grotesque · SIL Open Font License</span>
+    <span>December 24, 2026 · Local only.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var ESC_MAP = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+  function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, function(c){ return ESC_MAP[c]; }); }
+  function moneyText(v){ return 'USD ' + Number(v).toFixed(2); }
+  function parseMoney(raw){
+    var t = String(raw==null?'':raw).trim();
+    if(!t) return {state:'empty', value:null};
+    if(!/^\d+(\.\d{1,2})?$/.test(t)) return {state:'invalid', value:null, problem:'Use digits and one decimal point, such as 45.00. No grouping separators.'};
+    return {state:'ok', value:Math.round(parseFloat(t)*100)/100};
+  }
+  function parseMinutes(raw){
+    var t = String(raw==null?'':raw).trim();
+    if(!/^\d+$/.test(t)) return {state:'invalid', value:null, problem:'Use whole estimated minutes from zero to 1,440.'};
+    var n = parseInt(t,10);
+    if(n<0 || n>1440) return {state:'invalid', value:null, problem:'Use whole estimated minutes from zero to 1,440.'};
+    return {state:'ok', value:n};
+  }
+
+  var state = {
+    screen:'jobs', archived:false, search:'', dialog:null, menu:false,
+    jobs:[], activeId:null, editor:null, reply:null, toast:null, toastTimer:null,
+    photoIndex:0
+  };
+  var idSeq = 0;
+  function newId(){ idSeq += 1; return 'job-'+idSeq; }
+
+  function emptyFields(){
+    return { ref:'', customer:'', baseline:'', original:'', condition:'', extraWork:'', extra:'', minutes:'0', exclusions:'', photos:[], notes:[] };
+  }
+  function blankJob(){
+    return { id:newId(), fields:emptyFields(), archived:false, versions:[] };
+  }
+  function syntheticFields(ref){
+    var f = emptyFields();
+    f.ref = ref || 'SYNTHETIC-027';
+    f.customer = 'Sample customer';
+    f.baseline = 'Move-out clean; oven interior is not included in the original quote.';
+    f.original = '220.00';
+    f.condition = 'Oven buildup requires additional work beyond the original scope.';
+    f.extraWork = 'Clean the oven interior.';
+    f.extra = '45.00';
+    f.minutes = '30';
+    f.exclusions = 'Oven interior remains excluded.';
+    return f;
+  }
+  function activeJob(){ return state.jobs.find(function(j){ return j.id===state.activeId; }) || null; }
+  function jobById(id){ return state.jobs.find(function(j){ return j.id===id; }) || null; }
+
+  function toast(msg){
+    state.toast = msg;
+    if(state.toastTimer) clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(function(){ state.toast=null; render(); }, 2200);
+  }
+
+  function openEditor(jobId, isNew){
+    var job = jobById(jobId);
+    if(!job) return;
+    state.activeId = jobId;
+    state.editor = { jobId:jobId, isNew:!!isNew, fields:JSON.parse(JSON.stringify(job.fields)), savedSnapshot:JSON.stringify(job.fields), error:null };
+    state.screen = 'editor';
+    render();
+  }
+  function editorDirty(){
+    if(!state.editor) return false;
+    return JSON.stringify(state.editor.fields) !== state.editor.savedSnapshot;
+  }
+  function editorProblems(fields){
+    var problems = [];
+    if(!fields.ref.trim()) problems.push('Add a job reference before freezing.');
+    var o = parseMoney(fields.original);
+    if(o.state==='invalid') problems.push(o.problem);
+    if(o.state==='empty') problems.push('Add the original quoted total.');
+    var x = parseMoney(fields.extra);
+    if(x.state==='invalid') problems.push(x.problem);
+    if(x.state==='empty') problems.push('Add the additional price for Choice A.');
+    var m = parseMinutes(fields.minutes);
+    if(m.state==='invalid') problems.push(m.problem);
+    return problems;
+  }
+
+  function renderSwatches(){
+    var vars = [
+      ['canvas','Canvas','Page and grouped background'],
+      ['surface','Surface','Cards, fields, sheets'],
+      ['surface-2','Surface 2','Insets, amount boxes, segments'],
+      ['ink','Ink','Primary text'],
+      ['muted','Muted','Secondary text (token, not arbitrary gray)'],
+      ['line','Hairline','Borders and dividers'],
+      ['accent','Accent','Action, focus, frozen state'],
+      ['on-accent','On accent','Primary button foreground'],
+      ['danger','Danger','Destructive and error text'],
+      ['ok','Success','Committed local state']
+    ];
+    var html = vars.map(function(v){
+      var val = '';
+      try{ val = getComputedStyle(document.documentElement).getPropertyValue('--'+v[0]).trim(); }catch(e){}
+      return '<div class="swatch"><div class="chip" style="background:var(--'+v[0]+')"></div><div class="meta"><b>'+v[1]+'</b><span>--'+v[0]+' · '+esc(val)+'</span><br><span>'+v[2]+'</span></div></div>';
+    }).join('');
+    $('#swatches').innerHTML = html;
+  }
+
+  function renderType(){
+    var rows = [
+      ['Display / 44', 'Fraunces · 600 · 44/48 · −0.03em', 'Scope request', 'display', 'font-size:44px;line-height:1.09;letter-spacing:-.03em'],
+      ['Title / 28', 'Fraunces · 600 · 28/34 · −0.02em', 'Review exact version', 'display', 'font-size:28px;line-height:1.21;letter-spacing:-.02em'],
+      ['Headline / 17', 'Bricolage Grotesque · 700 · 17/24', 'Choice A — add the work', '', 'font-size:17px;line-height:1.4;font-weight:700;letter-spacing:-.01em'],
+      ['Body / 15', 'Bricolage Grotesque · 400 · 15/22', 'Clean the oven interior before the move-out handoff.', '', 'font-size:15px;line-height:1.45;max-width:65ch'],
+      ['Subhead / 14', 'Bricolage Grotesque · 600 · 14/20', 'Additional USD 45.00 · estimated 30 minutes', '', 'font-size:14px;line-height:1.4;color:var(--muted)'],
+      ['Caption / 12', 'Bricolage Grotesque · 400 · 12/16', 'Frozen locally · device-reported time', '', 'font-size:12px;line-height:1.35;color:var(--muted)'],
+      ['Label / 12 caps', 'Bricolage Grotesque · 700 · +0.09em', 'Local version · device-reported time', '', 'font-size:12px;line-height:1.35;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)'],
+      ['Amount / tabular', 'Bricolage Grotesque · 700 · tnum', 'USD 265.00', '', 'font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums lining-nums']
+    ];
+    $('#type-specimens').innerHTML = rows.map(function(r){
+      return '<div class="type-row"><div class="label">'+r[0]+'</div><div class="meta">'+r[1]+'</div><div class="sample '+r[3]+'" style="'+r[4]+'">'+r[2]+'</div></div>';
+    }).join('');
+  }
+
+  function statusBar(){
+    return '<div class="status"><span>9:41</span><span class="batt" aria-hidden="true"><span class="fill"></span></span></div>';
+  }
+  function topBar(title, leading, trailing){
+    return '<div class="appbar"><div class="leading">'+(leading||'')+'</div><div class="'+(title.length>14?'title-small':'')+'">'+esc(title)+'</div><div>'+ (trailing||'<span style="display:inline-block;width:44px"></span>') +'</div></div>';
+  }
+  function backBtn(){ return '<button class="iconbtn" data-action="go-jobs" aria-label="Back to jobs">‹ Jobs</button>'; }
+  function closeBtn(label, action){ return '<button class="iconbtn" data-action="'+action+'" aria-label="'+esc(label)+'">✕</button>'; }
+
+  function jobsListHtml(){
+    var vis = state.jobs.filter(function(j){
+      if(j.archived !== state.archived) return false;
+      if(!state.search) return true;
+      var q = state.search.toLowerCase();
+      return (j.fields.ref+' '+j.fields.customer).toLowerCase().indexOf(q)!==-1;
+    });
+    if(!vis.length){
+      var isSearch = !!state.search;
+      var title = isSearch ? 'No matching jobs' : (state.archived ? 'No archived jobs' : 'A clear choice, before extra work');
+      var desc = isSearch ? 'Try another job reference or customer display name.' : (state.archived ? 'Archived jobs stay on this device. Open a job to return it to Active.' : 'Keep the original scope, arrival photos and two quoted options in one local record.');
+      var action = isSearch ? '<button class="btn secondary" data-action="clear-search">Clear search</button>' : (state.archived ? '<button class="btn secondary" data-action="show-active">Show active jobs</button>' : '<button class="btn primary" data-action="new-job">New request</button>');
+      return '<div class="empty"><div class="glyph" aria-hidden="true">▤</div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p>'+action+'</div>';
+    }
+    return vis.map(function(j){
+      var badge = j.versions.length ? '<span class="badge accent">'+j.versions.length+' frozen locally</span>' : '<span class="badge">Draft</span>';
+      return '<button class="rowcard" data-action="open-job" data-id="'+j.id+'"><span class="ref">'+esc(j.fields.ref || 'Untitled request')+'</span>'+(j.fields.customer?'<span class="cust">'+esc(j.fields.customer)+'</span>':'')+'<span class="foot">'+badge+'<span class="date">'+esc(j.versions.length ? j.versions[j.versions.length-1].createdAt : 'Today')+'</span></span></button>';
+    }).join('');
+  }
+
+  function renderJobs(){
+    var body = '<div class="seg" role="group" aria-label="Show jobs"><button data-action="segment" data-value="active" aria-pressed="'+(state.archived?'false':'true')+'">Active</button><button data-action="segment" data-value="archived" aria-pressed="'+(state.archived?'true':'false')+'">Archived</button></div>'
+      + '<label class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.6 10.6L14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="jobs-search" type="search" placeholder="Reference or customer" value="'+esc(state.search)+'" aria-label="Search jobs"></label>'
+      + '<div class="stack" id="jobs-list">'+jobsListHtml()+'</div>'
+      + '<p class="tiny">Stored on this device. Frozen locally does not mean sent, read or approved.</p>';
+    return statusBar()
+      + topBar('Jobs', '<button class="iconbtn" data-action="help" aria-label="Help and privacy">?</button>', '<button class="iconbtn" data-action="new-job" aria-label="New request">+</button>')
+      + '<div class="body">'+body+'</div>';
+  }
+
+  function renderRequest(){
+    var job = activeJob();
+    if(!job) return renderJobs();
+    var f = job.fields;
+    var history = job.versions.length ? job.versions.slice().reverse().map(function(v){
+      return '<button class="rowcard" data-action="open-version" data-v="'+v.number+'"><span class="ref">Version '+v.number+'</span><span class="cust">'+esc(v.createdAt)+'</span><span class="foot"><span class="badge accent">'+moneyText(v.total)+'</span><span class="date">'+(v.notes.length?v.notes.length+' note(s)':'No outside reply')+'</span></span></button>';
+    }).join('') : '<p class="tiny">No frozen versions yet.</p>';
+    var body = '<div class="hcard"><div class="big">'+esc(f.ref||'Untitled request')+'</div>'+(f.customer?'<div class="sub">'+esc(f.customer)+'</div>':'')+'<div><span class="badge accent">Local-only record</span></div></div>'
+      + '<div class="section-k">Current draft</div>'
+      + '<div class="stack"><div class="hcard"><div class="tiny">'+(f.baseline?esc(f.baseline):'Add the original scope and both options.')+'</div></div>'
+      + '<button class="btn secondary" data-action="edit-draft">Edit draft</button>'
+      + '<button class="btn primary" data-action="review">Review &amp; freeze</button></div>'
+      + '<div class="section-k">Frozen version history</div><div class="stack">'+history+'</div>'
+      + '<p class="tiny">Edits never rewrite a frozen version. Outside replies stay with the version you opened.</p>';
+    var menu = state.menu ? '<div class="menu" role="menu"><button role="menuitem" data-action="archive-job">'+(job.archived?'Unarchive job':'Archive job')+'</button><button role="menuitem" class="danger" data-action="ask-delete-job">Delete job</button></div>' : '';
+    return statusBar()
+      + topBar('Request', backBtn(), '<button class="iconbtn" data-action="toggle-menu" aria-label="Job actions" aria-haspopup="menu" aria-expanded="'+(state.menu?'true':'false')+'">⋯</button>')
+      + '<div class="body">'+body+'</div>'+menu;
+  }
+
+  function renderEditor(){
+    var ed = state.editor;
+    if(!ed) return renderJobs();
+    var f = ed.fields;
+    function field(label, key, opts){
+      opts = opts || {};
+      var value = f[key];
+      var control;
+      if(opts.multiline){
+        control = '<textarea data-field="'+key+'" aria-label="'+esc(label)+'" placeholder="'+esc(opts.prompt||'')+'">'+esc(value)+'</textarea>';
+      } else {
+        control = '<input data-field="'+key+'" aria-label="'+esc(label)+'" type="'+(opts.numeric?'text':'text')+'" inputmode="'+(opts.decimal?'decimal':'text')+'" placeholder="'+esc(opts.prompt||'')+'" value="'+esc(value)+'">';
+      }
+      var hint = '';
+      if(opts.limit) hint = '<div class="hint" data-count="'+key+'">'+(String(value).length)+' / '+opts.limit+' characters</div>';
+      if(opts.validated) hint += '<div class="err" data-err="'+key+'"'+(opts.error?'':' style="display:none"')+'>'+esc(opts.error||'')+'</div>';
+      return '<div class="field"><label class="flabel">'+esc(label)+'</label>'+control+hint+'</div>';
+    }
+    var o = parseMoney(f.original);
+    var x = parseMoney(f.extra);
+    var total = (o.state==='ok' && x.state==='ok') ? o.value + x.value : null;
+    var m = parseMinutes(f.minutes);
+    var problems = editorProblems(f);
+    var dirty = editorDirty();
+    var saveLabel = ed.isNew && JSON.stringify(f)===ed.savedSnapshot ? 'Not saved yet' : (dirty ? 'Unsaved changes' : 'Saved on this device');
+    var photos = f.photos.length ? f.photos.map(function(p,i){
+      return '<div class="stack"><div class="photo-ph">Synthetic photo placeholder<br>photo '+(i+1)+' · no customer photo is fabricated</div><div class="field" style="border:0;padding:0"><label class="flabel">Photo '+(i+1)+' caption</label><input data-photo-caption="'+i+'" aria-label="Photo '+(i+1)+' caption" placeholder="Describe what matters for this scope" value="'+esc(p.caption)+'"></div><button class="btn secondary" data-action="remove-photo" data-i="'+i+'">Remove photo '+(i+1)+'</button></div>';
+    }).join('') : '<p class="tiny">No photo selected. The native app supports camera, Photos picker and Files, six per version.</p>';
+    var body = '<div class="notice"><div class="ico" aria-hidden="true">i</div><div><b>Local-only draft</b><p>Record the scope, not access codes or unnecessary personal details.</p></div></div>'
+      + '<div class="section-k">Job</div>'
+      + field('Job reference','ref',{prompt:'Required before freezing',limit:80})
+      + field('Customer display name (optional)','customer',{prompt:'Use only the name you need',limit:160})
+      + '<div class="section-k">1 · Preserve the original quote</div>'
+      + field('Original scope','baseline',{multiline:true,prompt:'What was included in the original quote?',limit:4000})
+      + field('Original quoted total (USD)','original',{decimal:true,prompt:'0.00',validated:true,error:(o.state==='invalid'?o.problem:'')})
+      + '<p class="tiny">USD only. Use a decimal point; no grouping separators. This is a quoted amount, not a tax calculation or invoice.</p>'
+      + '<div class="section-k">2 · What changed on arrival?</div>'
+      + field('Unexpected condition','condition',{multiline:true,prompt:'What changed on arrival?',limit:4000})
+      + '<div class="section-k">Selected photos · '+f.photos.length+' of 6</div>'
+      + photos
+      + '<button class="btn secondary" data-action="add-photo">Choose one photo (synthetic placeholder)</button>'
+      + '<div class="section-k">3 · Choice A — add the work</div>'
+      + field('Additional work','extraWork',{multiline:true,prompt:'Describe only the extra work',limit:2000})
+      + field('Additional price (USD)','extra',{decimal:true,prompt:'0.00',validated:true,error:(x.state==='invalid'?x.problem:'')})
+      + field('Estimated additional minutes','minutes',{prompt:'0–1,440 whole minutes',validated:true,error:(m.state==='invalid'?m.problem:'')})
+      + '<div class="amountbox" id="totals-preview">'+(total!==null?'<div class="k">Revised quoted total</div><div class="v">'+moneyText(total)+'</div>':'<div class="tiny">Add both valid amounts to preview the revised quoted total.</div>')+'</div>'
+      + '<div class="section-k">4 · Choice B — keep original scope</div>'
+      + field('Original-scope exclusions','exclusions',{multiline:true,prompt:'What will remain excluded?',limit:2000})
+      + '<p class="tiny">Spell out what will not be done. Silence is not consent; a saved or exported request does not authorize extra work.</p>'
+      + (ed.isNew ? '<button class="btn secondary" data-action="ask-example">Use synthetic example</button><p class="tiny">Optional fictional oven example for testing. Never present example prices as a real quote.</p>' : '')
+      + (problems.length ? '<div class="notice"><div class="ico" aria-hidden="true">!</div><div><b>Not ready to freeze</b><p>'+esc(problems[0])+'</p></div></div>' : '');
+    return statusBar()
+      + topBar(ed.isNew?'New request':'Edit draft', '<button class="iconbtn" data-action="close-editor" aria-label="Close editor">Close</button>', '<button class="iconbtn" data-action="save-draft" aria-label="Save draft">Save</button>')
+      + '<div class="body">'+body+'</div>'
+      + '<div class="bar"><div class="tiny" id="save-state" style="'+(saveLabel==='Saved on this device'?'color:var(--accent);font-weight:600':'')+'">'+saveLabel+'</div>'
+      + '<button class="btn primary" id="review-btn" data-action="editor-review" '+(problems.length?'disabled':'')+'>Review &amp; freeze</button></div>';
+  }
+
+  function renderReview(){
+    var job = activeJob();
+    if(!job) return renderJobs();
+    var f = job.fields;
+    var o = parseMoney(f.original), x = parseMoney(f.extra);
+    var original = o.value || 0, extra = x.value || 0, total = original + extra;
+    var body = '<div class="notice"><div class="ico" aria-hidden="true">i</div><div><b>Review the exact local record</b><p>Check the job reference, both options and every selected photo. Freezing keeps this version unchanged; it does not send it or record a customer decision.</p></div></div>'
+      + '<div class="section-k">Job · version '+(job.versions.length+1)+'</div>'
+      + '<div class="hcard"><div class="big">'+esc(f.ref)+'</div>'+(f.customer?'<div class="sub">'+esc(f.customer)+'</div>':'')+'</div>'
+      + '<div class="section-k">Original quote</div><div class="stack"><p>'+esc(f.baseline)+'</p><div class="amountbox"><div class="k">Original quoted total</div><div class="v">'+moneyText(original)+'</div></div></div>'
+      + '<div class="section-k">Unexpected condition</div><p>'+esc(f.condition||'Not recorded.')+'</p>'
+      + '<div class="section-k">Compare both choices</div>'
+      + '<div class="option"><div class="head"><span class="choice">Choice A</span><span class="neutral">Not selected</span></div><div><h4>Add the work</h4><p>'+esc(f.extraWork||'Not recorded.')+'</p><p>Additional '+moneyText(extra)+' · estimated '+parseInt(f.minutes||'0',10)+' minutes</p></div><div class="amountbox"><div class="k">Revised quoted total</div><div class="v">'+moneyText(total)+'</div></div></div>'
+      + '<div class="option"><div class="head"><span class="choice">Choice B</span><span class="neutral">Not selected</span></div><div><h4>Keep the original scope</h4><p>'+esc(f.exclusions||'Not recorded.')+'</p><p>No additional work</p></div><div class="amountbox"><div class="k">Original quoted total</div><div class="v">'+moneyText(original)+'</div></div></div>'
+      + '<p class="tiny">Neither choice is selected or approved. Review the exact wording and total before freezing.</p>'
+      + '<div class="section-k">Selected photos · '+f.photos.length+'</div>'
+      + (f.photos.length ? f.photos.map(function(p,i){ return '<div class="stack"><div class="photo-ph">Synthetic photo placeholder · photo '+(i+1)+'</div><p class="tiny">'+esc(p.caption||'No caption recorded.')+'</p></div>'; }).join('') : '<p class="tiny">No photos selected for this version.</p>');
+    return statusBar()
+      + topBar('Review version', '<button class="iconbtn" data-action="close-review" aria-label="Close review">Close</button>', '')
+      + '<div class="body">'+body+'</div>'
+      + '<div class="bar"><button class="btn primary" data-action="freeze">Freeze local version</button></div>';
+  }
+
+  function currentVersion(){
+    var job = activeJob();
+    if(!job || !job.versions.length) return null;
+    return job.versions[job.versions.length-1];
+  }
+
+  function renderFrozen(){
+    var job = activeJob();
+    var v = currentVersion();
+    if(!job || !v) return renderJobs();
+    var notes = v.notes.length ? v.notes.map(function(n){
+      return '<div class="note-card"><div class="sheet-head"><span class="who">'+esc(n.choice)+'</span><span class="badge">Operator-recorded</span></div><div class="meta">'+esc(n.channel)+' · '+esc(n.at)+'</div><p style="font-size:15px">'+esc(n.note)+'</p></div>';
+    }).join('') : '<p class="tiny">No outside reply recorded for this version.</p>';
+    var body = '<div class="notice"><div class="ico" aria-hidden="true">✓</div><div><b>Frozen locally</b><p>'+esc(job.fields.ref)+' · version '+v.number+' · '+esc(v.createdAt)+'. Device-reported time. No remote approval service; export is not proof of delivery or consent.</p></div></div>'
+      + '<div class="section-k">Outside-reply notes</div><div class="stack">'+notes+'<button class="btn secondary" data-action="open-reply">Record outside reply</button></div>'
+      + '<div class="section-k">Original quote</div><div class="stack"><p>'+esc(job.fields.baseline)+'</p><div class="amountbox"><div class="k">Original quoted total</div><div class="v">'+moneyText(v.original)+'</div></div></div>'
+      + '<div class="section-k">Unexpected condition</div><p>'+esc(job.fields.condition)+'</p>'
+      + '<div class="option"><div class="head"><span class="choice">Choice A</span><span class="neutral">Not selected</span></div><div><h4>Add the work</h4><p>'+esc(job.fields.extraWork)+'</p><p>Additional '+moneyText(v.extra)+' · estimated '+v.minutes+' minutes</p></div><div class="amountbox"><div class="k">Revised quoted total</div><div class="v">'+moneyText(v.total)+'</div></div></div>'
+      + '<div class="option"><div class="head"><span class="choice">Choice B</span><span class="neutral">Not selected</span></div><div><h4>Keep the original scope</h4><p>'+esc(job.fields.exclusions)+'</p><p>No additional work</p></div><div class="amountbox"><div class="k">Original quoted total</div><div class="v">'+moneyText(v.original)+'</div></div></div>'
+      + '<p class="tiny">Notes are append-only operator records, not verified identity or remote decisions. To correct a note, append a clearly labeled correction. A new version starts without these notes.</p>';
+    return statusBar()
+      + topBar('Version '+v.number, '<button class="iconbtn" data-action="close-version" aria-label="Close version">Close</button>', '')
+      + '<div class="body">'+body+'</div>'
+      + '<div class="bar"><button class="btn primary" data-action="ask-export">Export exact version</button></div>';
+  }
+
+  function renderReply(){
+    var job = activeJob(); var v = currentVersion();
+    var r = state.reply;
+    if(!job || !v || !r) return renderFrozen();
+    var f = r.fields;
+    var hasEdits = !!(f.note || f.choice || f.channel || f.confirm);
+    var canSave = !!(f.choice && f.channel && f.confirm && f.note.trim() && f.note.length<=4000);
+    var body = '<div class="hcard"><div class="big">'+esc(job.fields.ref)+'</div><div class="sub">Version '+v.number+' · revised quote '+moneyText(v.total)+'</div></div>'
+      + '<div class="notice"><div class="ico" aria-hidden="true">▤</div><div><b>Not independently verified</b><p>You are recording what you heard or received outside this app. This does not create a remote customer approval.</p></div></div>'
+      + '<div class="section-k">What did the outside reply say?</div>'
+      + '<div class="field"><label class="flabel" for="reply-choice">Reported choice</label><select id="reply-choice" data-reply="choice"><option value="">Choose explicitly</option><option '+(f.choice==='Additional work requested'?'selected':'')+'>Additional work requested</option><option '+(f.choice==='Keep the original scope'?'selected':'')+'>Keep the original scope</option><option '+(f.choice==='Do not proceed yet'?'selected':'')+'>Do not proceed yet</option></select></div>'
+      + '<div class="field"><label class="flabel" for="reply-channel">Reply channel</label><select id="reply-channel" data-reply="channel"><option value="">Choose channel</option><option '+(f.channel==='Phone call'?'selected':'')+'>Phone call</option><option '+(f.channel==='Text message'?'selected':'')+'>Text message</option><option '+(f.channel==='In person'?'selected':'')+'>In person</option><option '+(f.channel==='Other'?'selected':'')+'>Other</option></select></div>'
+      + '<div class="field"><label class="flabel" for="reply-note">Your outside-reply note</label><textarea id="reply-note" data-reply="note" placeholder="Record what you heard or received" aria-label="Your outside-reply note">'+esc(f.note)+'</textarea><div class="hint" id="reply-count">'+f.note.length+' / 4,000 characters</div></div>'
+      + '<label class="checkrow"><input type="checkbox" data-reply="confirm" '+(f.confirm?'checked':'')+'><span style="font-size:15px">I checked the job, exact version and both options</span></label>'
+      + '<p class="tiny">The device-recorded time will be saved. Notes cannot be rewritten; append a correction if needed. No contact details or message screenshots are required.</p>';
+    return statusBar()
+      + topBar('Outside reply', '<button class="iconbtn" data-action="cancel-reply" aria-label="Cancel outside reply">Cancel</button>', '')
+      + '<div class="body">'+body+'</div>'
+      + '<div class="bar"><div class="tiny" id="reply-hint" style="'+(canSave?'display:none':'')+'">Choose a reply and channel, add a note, then confirm the exact version.</div>'
+      + '<button class="btn primary" id="reply-save" data-action="save-reply" '+(canSave?'':'disabled')+'>Save note</button></div>';
+  }
+
+  function renderHelp(){
+    var body = '<div class="hcard"><div style="display:flex;gap:12px;align-items:center"><div class="mark" style="width:40px;height:40px;border-radius:10px" aria-hidden="true"><svg viewBox="0 0 128 128"><path d="M38 20h40l16 16v66a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z" fill="#F4FBF9"/><rect x="44" y="56" width="40" height="8" rx="4" fill="#00635E"/><rect x="44" y="72" width="26" height="8" rx="4" fill="#63D7C9"/></svg></div><div><div style="font-weight:700">ScopeReceipt</div><div class="tiny">Arrival scope choices, kept with their exact local version.</div></div></div></div>'
+      + '<div class="section-k">Local-only Stage A</div>'
+      + '<p>ScopeReceipt helps you preserve two quoted scope choices before additional work. It does not schedule, invoice, collect payment or calculate tax.</p>'
+      + '<p style="font-weight:700">No remote approval service</p>'
+      + '<p>Frozen, exported and operator-recorded are distinct. None means independently verified customer approval, proof of identity, legal enforceability or guaranteed payment. Silence is not consent.</p>'
+      + '<div class="section-k">Privacy &amp; device storage</div>'
+      + '<p class="tiny">No account, analytics SDK, ad tracking or ScopeReceipt cloud synchronization. This version does not upload your job records to a ScopeReceipt server.</p>'
+      + '<p class="tiny">Device backups may include app data under your device settings. Files use complete OS data protection; unlock the device before reading or exporting.</p>'
+      + '<p class="tiny">Import only photos you may use. Imported sources may retain private metadata; share copies omit source EXIF/GPS. No markup or redaction tool is included.</p>'
+      + '<div class="section-k">Save, recover &amp; export</div>'
+      + '<p class="tiny">Tap Save draft before leaving. A failed save leaves your editing text on screen. Freeze after reviewing both options and all selected photos. Earlier versions never change.</p>'
+      + '<p class="tiny">Missing or inaccessible files block freeze and export; they are not silently omitted. Do not delete or reinstall the app to fix a storage error.</p>'
+      + '<p class="tiny">PDFs include readable text and selected image copies. JSON does not include image bytes and is not a backup or restore format.</p>'
+      + '<div class="section-k">Delete intentionally</div>'
+      + '<p class="tiny">Open a job, choose Job actions, then Delete job. Deleting a job cannot erase copies already shared or device backups immediately.</p>'
+      + '<div class="section-k">Device controls</div>'
+      + '<div class="stack"><button class="btn secondary" data-action="reconcile">Retry file recovery</button><button class="btn secondary" style="color:var(--danger);border-color:var(--danger)" data-action="ask-delete-all" '+(state.jobs.length?'':'disabled')+'>Delete all local job data</button></div>'
+      + '<p class="tiny">Deletion cannot remove copies you already shared or erase device backups immediately. Failed cleanup remains visible for retry.</p>';
+    return statusBar()
+      + topBar('Help & privacy', '', '<button class="iconbtn" data-action="close-help" aria-label="Done">Done</button>')
+      + '<div class="body">'+body+'</div>';
+  }
+
+  function renderStartup(){
+    var body = '<div class="empty"><div class="glyph" aria-hidden="true">!</div><h3>Your records were not reset</h3><p>Unlock this device and check available storage, then retry. Stored data was kept, not reset.</p>'
+      + '<div class="stack" style="width:100%;max-width:280px"><button class="btn primary" data-action="startup-retry">Retry opening records</button><button class="btn secondary" data-action="help">Help &amp; privacy</button></div></div>';
+    return statusBar() + topBar('ScopeReceipt','','') + '<div class="body">'+body+'</div>';
+  }
+
+  function renderDialog(){
+    if(!state.dialog) return '';
+    var d = state.dialog;
+    var acts = d.custom || ('<div class="acts"><button class="btn primary" style="'+(d.destructive?'background:var(--danger);color:#fff':'')+'" data-action="dialog-confirm">'+esc(d.confirmLabel)+'</button><button class="btn secondary" data-action="dialog-cancel">Cancel</button></div>');
+    return '<div class="overlay"><div class="dialog" role="dialog" aria-modal="true" aria-label="'+esc(d.title)+'"><h3>'+esc(d.title)+'</h3>'+(d.message?'<p>'+esc(d.message)+'</p>':'')+acts+'</div></div>';
+  }
+  function renderMenuExtra(){
+    return '';
+  }
+
+  var openerSel = null;
+  function dialogFocusables(){
+    var dlg = document.querySelector('#phone .overlay .dialog');
+    if(!dlg) return [];
+    return Array.prototype.filter.call(dlg.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'), function(el){ return !el.disabled && el.offsetParent !== null; });
+  }
+  function render(){
+    var html = '';
+    if(state.screen==='jobs') html = renderJobs();
+    else if(state.screen==='request') html = renderRequest();
+    else if(state.screen==='editor') html = renderEditor();
+    else if(state.screen==='review') html = renderReview();
+    else if(state.screen==='frozen') html = renderFrozen();
+    else if(state.screen==='reply') html = renderReply();
+    else if(state.screen==='help') html = renderHelp();
+    else if(state.screen==='startup') html = renderStartup();
+    else html = renderJobs();
+    html += renderDialog();
+    if(state.toast) html += '<div class="toast" role="status">'+esc(state.toast)+'</div>';
+    var screen = $('#screen');
+    var prevActive = document.activeElement;
+    var hadDialog = !!screen.querySelector('.overlay');
+    if(!hadDialog && state.dialog && prevActive && screen.contains(prevActive) && prevActive.dataset && prevActive.dataset.action){
+      openerSel = '[data-action="'+prevActive.dataset.action+'"]';
+      if(prevActive.dataset.id) openerSel += '[data-id="'+prevActive.dataset.id+'"]';
+    }
+    screen.innerHTML = html;
+    var dlg = screen.querySelector('.overlay');
+    if(dlg){
+      Array.prototype.forEach.call(screen.children, function(el){
+        if(el!==dlg && !el.classList.contains('toast')){ el.inert = true; el.setAttribute('aria-hidden','true'); }
+      });
+      if(!hadDialog){ var df = dialogFocusables(); if(df.length) df[0].focus(); }
+    } else if(hadDialog){
+      var target = openerSel ? document.querySelector('#screen '+openerSel) : null;
+      if(!target) target = screen.querySelector('button:not([disabled]), input, select, textarea');
+      if(target) target.focus();
+      openerSel = null;
+    }
+    screen.setAttribute('aria-label','ScopeReceipt interactive prototype');
+  }
+
+  function syncEditorDerived(){
+    if(state.screen!=='editor' || !state.editor) return;
+    var f = state.editor.fields;
+    var o = parseMoney(f.original), x = parseMoney(f.extra), m = parseMinutes(f.minutes);
+    var total = (o.state==='ok' && x.state==='ok') ? o.value + x.value : null;
+    var t = $('#totals-preview');
+    if(t) t.innerHTML = total!==null ? '<div class="k">Revised quoted total</div><div class="v">'+moneyText(total)+'</div>' : '<div class="tiny">Add both valid amounts to preview the revised quoted total.</div>';
+    function setErr(key,msg){
+      var el = document.querySelector('[data-err="'+key+'"]');
+      if(el){ el.textContent = msg || ''; if(!msg) el.style.display='none'; else el.style.display='block'; }
+    }
+    setErr('original', o.state==='invalid'?o.problem:'');
+    setErr('extra', x.state==='invalid'?x.problem:'');
+    setErr('minutes', m.state==='invalid'?m.problem:'');
+    [['ref',80],['customer',160],['baseline',4000],['condition',4000],['extraWork',2000],['exclusions',2000]].forEach(function(pair){
+      var el = document.querySelector('[data-count="'+pair[0]+'"]');
+      if(el && typeof f[pair[0]]==='string') el.textContent = f[pair[0]].length+' / '+pair[1]+' characters';
+    });
+    var stateEl = $('#save-state');
+    if(stateEl){
+      var dirty = editorDirty();
+      var label = state.editor.isNew && JSON.stringify(f)===state.editor.savedSnapshot ? 'Not saved yet' : (dirty ? 'Unsaved changes' : 'Saved on this device');
+      stateEl.textContent = label;
+      stateEl.style.color = label==='Saved on this device' ? 'var(--accent)' : 'var(--muted)';
+      stateEl.style.fontWeight = label==='Saved on this device' ? '600' : '400';
+    }
+    var btn = $('#review-btn');
+    if(btn) btn.disabled = editorProblems(f).length>0;
+  }
+
+  function syncReplyDerived(){
+    if(state.screen!=='reply' || !state.reply) return;
+    var f = state.reply.fields;
+    var canSave = !!(f.choice && f.channel && f.confirm && f.note.trim() && f.note.length<=4000);
+    var btn = $('#reply-save'); if(btn) btn.disabled = !canSave;
+    var hint = $('#reply-hint'); if(hint) hint.style.display = canSave ? 'none' : 'block';
+    var count = $('#reply-count'); if(count) count.textContent = f.note.length+' / 4,000 characters';
+  }
+
+  function editField(key, value){
+    if(!state.editor) return;
+    state.editor.fields[key] = value;
+    syncEditorDerived();
+  }
+  function saveDraft(){
+    if(!state.editor) return false;
+    var f = state.editor.fields;
+    var job = jobById(state.editor.jobId);
+    if(!job) return false;
+    var problems = editorProblems(f);
+    if(problems.length){
+      state.editor.error = problems[0];
+      toast(problems[0]);
+      return false;
+    }
+    job.fields = JSON.parse(JSON.stringify(f));
+    state.editor.savedSnapshot = JSON.stringify(f);
+    state.editor.isNew = false;
+    toast('Draft saved on this device.');
+    render();
+    return true;
+  }
+  function closeEditor(){
+    if(editorDirty()){
+      openDialog('Discard unsaved edits?','The last explicitly saved draft and any completed photo imports will stay on this device.','Discard unsaved edits',true,'discard-editor');
+    } else { state.screen = 'request'; render(); }
+  }
+  function editorReview(){
+    if(!state.editor) return;
+    var problems = editorProblems(state.editor.fields);
+    if(problems.length){ toast(problems[0]); return; }
+    var saved = saveDraft();
+    if(saved) { state.screen = 'review'; render(); }
+  }
+  function freeze(){
+    var job = activeJob();
+    if(!job) return;
+    var f = job.fields;
+    var o = parseMoney(f.original), x = parseMoney(f.extra);
+    var original = o.value || 0, extra = x.value || 0;
+    var now = new Date();
+    var stamp = now.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+' '+now.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+    job.versions.push({ number:job.versions.length+1, createdAt:stamp, original:original, extra:extra, total:original+extra, minutes:parseInt(f.minutes||'0',10), notes:[] });
+    state.screen = 'frozen';
+    toast('Version '+(job.versions.length)+' frozen locally.');
+    render();
+  }
+  function openDialog(title,message,confirmLabel,destructive,action){
+    state.dialog = { title:title, message:message, confirmLabel:confirmLabel, destructive:!!destructive, action:action };
+    render();
+  }
+  function confirmDialog(){
+    var d = state.dialog; state.dialog = null;
+    if(!d) return;
+    if(d.action==='discard-editor'){ state.editor=null; state.screen='request'; render(); }
+    else if(d.action==='discard-reply'){ state.reply=null; state.screen='frozen'; render(); }
+    else if(d.action==='delete-job'){
+      var id = state.activeId;
+      state.jobs = state.jobs.filter(function(j){ return j.id!==id; });
+      state.activeId=null; state.menu=false; state.screen='jobs'; toast('Job and its local files were removed.'); render();
+    }
+    else if(d.action==='delete-all'){
+      state.jobs=[]; state.activeId=null; state.editor=null; state.reply=null; state.screen='help'; toast('All local job data removed.'); render();
+    }
+    else if(d.action==='example'){
+      if(!state.editor) return;
+      state.editor.fields = syntheticFields(state.editor.fields.ref || 'SYNTHETIC-027');
+      render();
+      toast('Synthetic example loaded. Prices are made up.');
+    }
+    else if(d.action==='export'){
+      state.screen='frozen';
+      toast('Prepared locally. The system share sheet opens on device.');
+      render();
+    }
+    else if(d.action==='archive'){ render(); }
+  }
+  function askExport(){
+    var job = activeJob(); var v = currentVersion();
+    if(!job || !v) return;
+    var ops = '<div class="stack"><button class="btn secondary" data-action="export-pdf">Prepare readable PDF</button><button class="btn secondary" data-action="export-json">Prepare structured JSON</button>'+(job.fields.photos.length?'<button class="btn secondary" data-action="export-images">Share selected image copies</button>':'')+'<button class="btn secondary" data-action="dialog-cancel">Cancel</button></div>';
+    state.dialog = { title:'Export '+job.fields.ref+' · version '+v.number+'?', message:'PDF includes selected image copies; JSON references images but is not a restore archive. No delivery or approval is inferred from sharing.', custom:ops, action:'export' };
+    render();
+  }
+  function openReply(){
+    var v = currentVersion();
+    if(!v) return;
+    state.reply = { fields:{ choice:'', channel:'', note:'', confirm:false } };
+    state.screen='reply';
+    render();
+  }
+  function cancelReply(){
+    var r = state.reply;
+    if(r && (r.fields.note || r.fields.choice || r.fields.channel || r.fields.confirm)){
+      openDialog('Discard this unsaved note?','No outside reply will be saved. The frozen version and earlier notes will stay unchanged.','Discard note',true,'discard-reply');
+    } else { state.reply=null; state.screen='frozen'; render(); }
+  }
+  function saveReply(){
+    var r = state.reply; var v = currentVersion();
+    if(!r || !v) return;
+    var f = r.fields;
+    if(!(f.choice && f.channel && f.confirm && f.note.trim() && f.note.length<=4000)) return;
+    var at = new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+' '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+    v.notes.push({ choice:f.choice, channel:f.channel, note:f.note.trim(), at:'Nov 24, 2026 '+at.split(' ').slice(-1)[0] });
+    state.reply=null; state.screen='frozen'; toast('Operator-recorded note appended to this version.'); render();
+  }
+
+  function onPhoneClick(e){
+    var t = e.target.closest('[data-action]');
+    if(!t || !$('#phone').contains(t)) return;
+    var a = t.dataset.action;
+    if(a==='new-job'){ var j = blankJob(); state.jobs.unshift(j); openEditor(j.id, true); }
+    else if(a==='open-job'){ state.activeId = t.dataset.id; state.menu=false; state.screen='request'; render(); }
+    else if(a==='go-jobs'){ state.screen='jobs'; state.menu=false; render(); }
+    else if(a==='help'){ state.screen='help'; render(); }
+    else if(a==='close-help'){ state.screen='jobs'; render(); }
+    else if(a==='toggle-menu'){ state.menu = !state.menu; render(); }
+    else if(a==='archive-job'){ var job = activeJob(); if(job){ job.archived = !job.archived; state.menu=false; toast(job.archived?'Job archived.':'Job returned to Active.'); render(); } }
+    else if(a==='ask-delete-job'){ var jb = activeJob(); state.menu=false; openDialog('Delete this job and its local files?',(jb?jb.fields.ref:'')+'. All drafts, frozen versions, photos and outside-reply notes will be removed from this app. Copies you already shared are not deleted.','Delete job',true,'delete-job'); }
+    else if(a==='edit-draft'){ var eJob = activeJob(); if(eJob) openEditor(eJob.id,false); }
+    else if(a==='review'){ state.screen='review'; render(); }
+    else if(a==='segment'){ state.archived = t.dataset.value==='archived'; render(); }
+    else if(a==='clear-search'){ state.search=''; render(); }
+    else if(a==='show-active'){ state.archived=false; render(); }
+    else if(a==='open-version'){ state.screen='frozen'; render(); }
+    else if(a==='close-editor'){ closeEditor(); }
+    else if(a==='save-draft'){ saveDraft(); }
+    else if(a==='editor-review'){ editorReview(); }
+    else if(a==='add-photo'){ if(state.editor){ state.photoIndex+=1; state.editor.fields.photos.push({caption:''}); render(); } }
+    else if(a==='remove-photo'){ if(state.editor){ state.editor.fields.photos.splice(parseInt(t.dataset.i,10),1); render(); } }
+    else if(a==='ask-example'){ openDialog('Fill with a fictional example?','Replaces scope and amount fields, not selected photos. These are made-up prices, not advice.','Use synthetic example',false,'example'); }
+    else if(a==='close-review'){ state.screen='editor'; render(); }
+    else if(a==='freeze'){ freeze(); }
+    else if(a==='close-version'){ state.screen='jobs'; render(); }
+    else if(a==='open-reply'){ openReply(); }
+    else if(a==='cancel-reply'){ cancelReply(); }
+    else if(a==='save-reply'){ saveReply(); }
+    else if(a==='ask-export'){ askExport(); }
+    else if(a==='export-pdf' || a==='export-json' || a==='export-images'){ state.dialog=null; toast('Prepared locally. The system share sheet opens on device.'); render(); }
+    else if(a==='dialog-confirm'){ confirmDialog(); }
+    else if(a==='dialog-cancel'){ state.dialog=null; render(); }
+    else if(a==='ask-delete-all'){ openDialog('Delete all local job data?','Permanently remove every job, draft, frozen version, imported photo, outside-reply note and prepared export from this app. Shared copies are not affected.','Delete all local job data',true,'delete-all'); }
+    else if(a==='reconcile'){ toast('Existing records were kept. Recovery check finished.'); }
+    else if(a==='startup-retry'){ state.screen='jobs'; render(); }
+  }
+
+  function onPhoneInput(e){
+    var t = e.target;
+    if(t.id==='jobs-search'){ state.search = t.value; var list = $('#jobs-list'); if(list) list.innerHTML = jobsListHtml(); return; }
+    if(t.dataset && t.dataset.field && state.editor){ editField(t.dataset.field, t.value); return; }
+    if(t.dataset && t.dataset.photoCaption && state.editor){
+      var idx = parseInt(t.dataset.photoCaption,10);
+      if(state.editor.fields.photos[idx]) state.editor.fields.photos[idx].caption = t.value;
+      return;
+    }
+    if(t.dataset && t.dataset.reply && state.reply){ state.reply.fields[t.dataset.reply] = t.value; syncReplyDerived(); return; }
+  }
+  function onPhoneChange(e){
+    var t = e.target;
+    if(t.dataset && t.dataset.reply && state.reply){
+      state.reply.fields[t.dataset.reply] = t.type==='checkbox' ? t.checked : t.value;
+      syncReplyDerived();
+    }
+  }
+
+  function toggleAttr(sel, attr, values){
+    var el = $(sel);
+    var next = el.getAttribute(attr)===values[0] ? values[1] : values[0];
+    el.setAttribute(attr,next);
+    el.setAttribute('aria-pressed', next===values[1] ? 'true' : 'false');
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-action]');
+    if(!t) return;
+    if($('#phone').contains(t)) return;
+    var a = t.dataset.action;
+    if(a==='toggle-theme'){
+      var html = document.documentElement;
+      var next = html.getAttribute('data-theme')==='light' ? 'dark' : 'light';
+      html.setAttribute('data-theme',next);
+      var btn = $('#theme-toggle');
+      btn.setAttribute('aria-pressed', next==='dark' ? 'true' : 'false');
+      btn.textContent = next==='dark' ? 'Light appearance' : 'Dark appearance';
+      renderSwatches();
+    }
+    else if(a==='toggle-motion'){
+      toggleAttr('html','data-motion',['full','reduced']);
+      var mb = $('#motion-toggle');
+      mb.setAttribute('aria-pressed', document.documentElement.getAttribute('data-motion')==='reduced' ? 'true' : 'false');
+    }
+    else if(a==='toggle-width'){
+      var compact = document.body.getAttribute('data-width')==='compact';
+      document.body.setAttribute('data-width', compact ? 'regular' : 'compact');
+      $('#width-toggle').setAttribute('aria-pressed', compact ? 'false' : 'true');
+    }
+    else if(a==='seed'){
+      var job = blankJob();
+      job.fields = syntheticFields('SYNTHETIC-027');
+      state.jobs.unshift(job);
+      state.activeId = job.id;
+      state.screen='request'; toast('Sample job loaded. All data is synthetic.'); render();
+    }
+    else if(a==='reset'){
+      state.jobs=[]; state.activeId=null; state.editor=null; state.reply=null; state.dialog=null; state.menu=false;
+      state.screen='jobs'; state.archived=false; state.search=''; toast('Prototype reset.'); render();
+    }
+    else if(a==='screen-startup'){ state.screen='startup'; state.dialog=null; render(); }
+  });
+
+  document.addEventListener('keydown', function(e){
+    var dlg = document.querySelector('#phone .overlay');
+    if(!dlg) return;
+    if(e.key==='Escape'){ e.preventDefault(); state.dialog=null; render(); return; }
+    if(e.key==='Tab'){
+      var f = dialogFocusables(); if(!f.length) return;
+      var first = f[0], last = f[f.length-1];
+      var inside = dlg.contains(document.activeElement);
+      if(e.shiftKey && (!inside || document.activeElement===first)){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && (!inside || document.activeElement===last)){ e.preventDefault(); first.focus(); }
+    }
+  });
+  document.addEventListener('focusin', function(e){
+    var dlg = document.querySelector('#phone .overlay');
+    if(dlg && !dlg.contains(e.target)){ var f = dialogFocusables(); if(f.length) f[0].focus(); }
+  });
+
+  $('#phone').addEventListener('click', onPhoneClick);
+  $('#phone').addEventListener('input', onPhoneInput);
+  $('#phone').addEventListener('change', onPhoneChange);
+
+  renderSwatches();
+  renderType();
+  render();
+})();
+</script>
+</body>
+</html>

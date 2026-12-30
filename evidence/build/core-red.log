@@ -1,0 +1,27 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+[28 / 51] ScopeReceiptCore
+[30 / 53] ScopeReceiptCore
+error: SwiftCompile normal x86_64 failed with a nonzero exit code. Command line:     cd /home/kiki/appleDev/IOS
+    
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/ScopeTests.swift:5:27: error: cannot find type 'JobRecord' in scope
+  3 | @testable import ScopeReceiptCore
+  4 | 
+  5 | func validJob() throws -> JobRecord {
+    |                           `- error: cannot find type 'JobRecord' in scope
+  6 |     var job = JobRecord()
+  7 |     job.draft.reference = "MOVE-027 · synthetic"
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/ScopeTests.swift:19:53: error: cannot find type 'MediaAsset' in scope
+ 17 | }
+ 18 | 
+ 19 | func sampleAsset(jobID: UUID, id: UUID = UUID()) -> MediaAsset {
+    |                                                     `- error: cannot find type 'MediaAsset' in scope
+ 20 |     MediaAsset(id: id, jobID: jobID, origin: .files,
+ 21 |                sourcePath: "\(jobID.uuidString)/\(id.uuidString)/source",
+Failed frontend command:
+/home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/DerivedSources/test_anchor.swift /home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MoneyTests.swift /home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/ScopeTests.swift -target x86_64-unknown-linux-gnu -disable-objc-interop -I /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Products/Debug-linux-x86_64 -module-cache-path /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/ModuleCache.noindex -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/lib/swift/host/plugins/testing\#/home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /home/kiki/appleDev/IOS -enable-anonymous-context-mangled-names -file-compilation-dir /home/kiki/appleDev/IOS -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Products/Debug-linux-x86_64/include -Xcc -I/home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/DerivedSources-normal/x86_64 -Xcc -I/home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/DerivedSources/x86_64 -Xcc -I/home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name ScopeReceiptCoreTests -package-name scopereceipt -const-gather-protocols-file /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/ScopeReceiptCoreTests_const_extract_protocols.json -in-process-plugin-server-path /home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/lib/swift/host/plugins -plugin-path /home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/local/lib/swift/host/plugins -emit-module-doc-path /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/Modules/ScopeReceiptCoreTests.swiftdoc -emit-module-source-info-path /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/Modules/ScopeReceiptCoreTests.swiftsourceinfo -serialize-diagnostics-path /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/ScopeReceiptCoreTests-primary-emit-module.dia -emit-dependencies-path /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/ScopeReceiptCoreTests-primary-emit-module.d -parse-as-library -o /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/Modules/ScopeReceiptCoreTests.swiftmodule
+error: Build failed
+error: fatalError

@@ -1,0 +1,78 @@
+{
+  "retrieved_at": "2026-12-23T17:34:54.559205+07:00",
+  "source": "SR01",
+  "url": "https://www.servicem8.com/us/pricing",
+  "method": "Read-only origin HTML: five consecutive feature grid cells following each label; column order follows comparison header.",
+  "body_sha256": "60d2cd7fcdad6f79bb4dcf9694d5b22a25dc42e0c43a7aa0ec3a6231794361ed",
+  "features": [
+    {
+      "feature": "Photos & Videos",
+      "advertised_in_columns": [
+        "Free",
+        "Starter",
+        "Growing",
+        "Premium",
+        "Premium Plus"
+      ],
+      "checkmarks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "feature": "Online Quote Acceptance",
+      "advertised_in_columns": [
+        "Free",
+        "Starter",
+        "Growing",
+        "Premium",
+        "Premium Plus"
+      ],
+      "checkmarks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "feature": "Remote Client Signature",
+      "advertised_in_columns": [
+        "Free",
+        "Starter",
+        "Growing",
+        "Premium",
+        "Premium Plus"
+      ],
+      "checkmarks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "feature": "Quote Options",
+      "advertised_in_columns": [
+        "Free",
+        "Starter",
+        "Growing",
+        "Premium",
+        "Premium Plus"
+      ],
+      "checkmarks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "limitation": "Confirms advertised table mapping, not product behavior or checkout entitlement."
+}

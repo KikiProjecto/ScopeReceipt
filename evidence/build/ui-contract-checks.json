@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-12-30T08:41:34.426871+07:00",
+  "method": "Static source assertions and WCAG token arithmetic only",
+  "checks_passed": 13,
+  "checks": [
+    "Persistent input labels; default single-line initializer; multiline opt-in; minimum input height in source",
+    "Explicit enabled primary-button foreground/accent token pairs exceed 4.5:1 in both asset modes; not a device pixel audit",
+    "Primary press feedback is brief, has a reduced-motion alternative, and does not alter action semantics",
+    "Reusable quote comparison card keeps both choices neutral and reads as one neutral VoiceOver element",
+    "Job status badges pair text and symbol; color is supplementary",
+    "Outside-reply selections initially nil; all edited values participate in explicit-discard/swipe guard; bottom Save note and handler retain validation",
+    "New-request reveal resets filters only after matching saved ID exists; cancel does not unconditionally reset",
+    "Similar-request flow copies only reusable scope/exclusion text; no identity, pricing, visit notes or photo selection enters the new unsaved draft",
+    "9 native UI scenarios authored; 32 referenced control IDs found in app source (UI tests NOT RUN)",
+    "Version reply provenance/action precedes long summary; local-only meaning retained in source",
+    "Latest-only message entry, exact version lookup and reply code on history, detail and outside-note screens",
+    "Plain-text preview and sole share item use the same request text; no automatic clipboard, record export or reply write in this screen",
+    "Review/frozen summaries use adjacent neutral Choice A/B cards and success feedback fires only after freeze state changes"
+  ],
+  "enabled_primary_contrast": {
+    "Light": 7.132,
+    "Dark": 7.014
+  },
+  "authored_native_ui_scenarios": [
+    "testCreateFreezeRecordReplyAndDelete",
+    "testNewSavedRequestIsRevealedWhenStartedFromArchived",
+    "testCancelingUnsavedRequestPreservesArchivedFilter",
+    "testNewSavedRequestClearsNonmatchingSearch",
+    "testOutsideReplyCancelRequiresExplicitDiscard",
+    "testHelpExplainsNoRemoteApprovalAndNoDataUpload",
+    "testSimilarRequestCopiesOnlyReusableScopeAndStartsUnsaved",
+    "testCustomerPreviewUsesFrozenTextAndCloseLeavesReplyEmpty",
+    "testEarlierVersionKeepsRecordsButCannotStartNewMessage"
+  ],
+  "native_typecheck": "NOT RUN",
+  "native_ui_tests": "NOT RUN",
+  "device_accessibility": "NOT RUN"
+}

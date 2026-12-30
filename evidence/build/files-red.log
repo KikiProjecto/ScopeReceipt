@@ -1,0 +1,95 @@
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+[1 / 9] ScopeReceiptCoreTests-product
+[4 / 10] ScopeReceiptCoreTests-product
+error: SwiftCompile normal x86_64 /home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift failed with a nonzero exit code. Command line:     cd /home/kiki/appleDev/IOS
+    builtin-SwiftPerFileCompile MediaFileStoreTests.swift
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift:10:25: error: cannot find 'MediaFileStore' in scope
+ 8 |     @Test func journalRetainsReadyFilesUntilMetadataCommit() throws {
+ 9 |         let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+10 |         let store = try MediaFileStore(root: root)
+   |                         `- error: cannot find 'MediaFileStore' in scope
+11 |         let pending = PendingImport(jobID: UUID(), origin: .files)
+12 |         let incoming = root.appendingPathComponent("incoming.png")
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift:18:20: error: cannot find 'ProcessedImageInfo' in scope
+16 |             #expect(try Data(contentsOf: source) == Data([1, 2, 3]))
+17 |             try Data([4, 5]).write(to: derivative)
+18 |             return ProcessedImageInfo(sourceBytes: 3, pixelWidth: 10, pixelHeight: 10)
+   |                    `- error: cannot find 'ProcessedImageInfo' in scope
+19 |         }
+20 |         #expect(store.isDurable(asset))
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift:21:30: error: cannot find 'MediaFileStore' in scope
+19 |         }
+20 |         #expect(store.isDurable(asset))
+21 |         let relaunched = try MediaFileStore(root: root)
+   |                              `- error: cannot find 'MediaFileStore' in scope
+22 |         #expect(try relaunched.recover(pending) == asset)
+23 |         try relaunched.finish(pending)
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift:30:25: error: cannot find 'MediaFileStore' in scope
+28 |     @Test func incompleteOrFailedImportNeverLooksDurable() throws {
+29 |         let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+30 |         let store = try MediaFileStore(root: root)
+   |                         `- error: cannot find 'MediaFileStore' in scope
+31 |         let pending = PendingImport(jobID: UUID(), origin: .photoLibrary)
+32 |         try store.begin(pending)
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift:45:25: error: cannot find 'MediaFileStore' in scope
+43 |     @Test func referencedPhotoCannotBeDiscardedAndMissingFileIsNotDurable() throws {
+44 |         let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+45 |         let store = try MediaFileStore(root: root)
+   |                         `- error: cannot find 'MediaFileStore' in scope
+46 |         let pending = PendingImport(jobID: UUID(), origin: .files)
+47 |         let incoming = root.appendingPathComponent("incoming")
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift:50:31: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+48 |         try Data([1]).write(to: incoming)
+49 |         try store.begin(pending)
+50 |         let asset = try store.prepare(pending, incoming: incoming) { _, derivative in
+   |                               `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+51 |             try Data([9]).write(to: derivative)
+52 |             return .init(sourceBytes: 1, pixelWidth: 1, pixelHeight: 1)
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift:62:25: error: cannot find 'MediaFileStore' in scope
+60 |     @Test func unsafePathsAndOversizeSourcesFail() throws {
+61 |         let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+62 |         let store = try MediaFileStore(root: root)
+   |                         `- error: cannot find 'MediaFileStore' in scope
+63 |         for path in ["../private", "/tmp/leak", "a/b", "", "a/../b", "a/b/c/d"] {
+64 |             #expect(throws: (any Error).self) { try store.url(for: path) }
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift:67:29: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+65 |         }
+66 |         let incoming = root.appendingPathComponent("large")
+67 |         FileManager.default.createFile(atPath: incoming.path, contents: nil)
+   |                             `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+68 |         let handle = try FileHandle(forWritingTo: incoming)
+69 |         try handle.truncate(atOffset: 20 * 1_024 * 1_024 + 1)
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift:74:139: error: cannot infer contextual base in reference to member 'init'
+72 |         try store.begin(pending)
+73 |         #expect(throws: (any Error).self) {
+74 |             try store.prepare(pending, incoming: incoming) { _, _ in Issue.record("Processor must not see an over-limit source"); return .init(sourceBytes: 1, pixelWidth: 1, pixelHeight: 1) }
+   |                                                                                                                                           `- error: cannot infer contextual base in reference to member 'init'
+75 |         }
+76 |         #expect(try store.recover(pending) == nil)
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift:81:25: error: cannot find 'MediaFileStore' in scope
+79 |     @Test func deletionTargetsOneJobAndCleanupIsRetryable() throws {
+80 |         let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+81 |         let store = try MediaFileStore(root: root)
+   |                         `- error: cannot find 'MediaFileStore' in scope
+82 |         let a = PendingImport(jobID: UUID(), origin: .files), b = PendingImport(jobID: UUID(), origin: .files)
+83 |         try store.begin(a); try store.begin(b)
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+Failed frontend command:
+/home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/bin/swift-frontend -frontend -c /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/DerivedSources/test_anchor.swift -primary-file /home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift /home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MoneyTests.swift /home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/ScopeTests.swift -emit-dependencies-path /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/MediaFileStoreTests.d -emit-const-values-path /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/MediaFileStoreTests.swiftconstvalues -emit-reference-dependencies-path /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/MediaFileStoreTests.swiftdeps -serialize-diagnostics-path /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/MediaFileStoreTests.dia -target x86_64-unknown-linux-gnu -disable-objc-interop -I /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Products/Debug-linux-x86_64 -module-cache-path /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/ModuleCache.noindex -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/lib/swift/host/plugins/testing\#/home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /home/kiki/appleDev/IOS -enable-anonymous-context-mangled-names -file-compilation-dir /home/kiki/appleDev/IOS -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Products/Debug-linux-x86_64/include -Xcc -I/home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/DerivedSources-normal/x86_64 -Xcc -I/home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/DerivedSources/x86_64 -Xcc -I/home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name ScopeReceiptCoreTests -package-name scopereceipt -const-gather-protocols-file /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/ScopeReceiptCoreTests_const_extract_protocols.json -in-process-plugin-server-path /home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/lib/swift/host/plugins -plugin-path /home/kiki/.local/share/swiftly/toolchains/6.4.2/usr/local/lib/swift/host/plugins -parse-as-library -o /home/kiki/appleDev/IOS/ScopeReceipt/.build/out/Intermediates.noindex/ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/MediaFileStoreTests.o -index-unit-output-path /ScopeReceiptCore.build/Debug-linux-x86_64/ScopeReceiptCoreTests-p.build/Objects-normal/x86_64/MediaFileStoreTests.o -index-store-path /home/kiki/appleDev/IOS/ScopeReceipt/.build/out -index-system-modules
+[6 / 12] ScopeReceiptCoreTests-product
+error: Build failed
+error: fatalError

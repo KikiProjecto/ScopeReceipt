@@ -1,0 +1,85 @@
+name: ScopeReceipt
+options:
+  bundleIdPrefix: local.scopereceipt
+  deploymentTarget:
+    iOS: '18.0'
+  xcodeVersion: '16.0'
+  generateEmptyDirectories: false
+packages:
+  ScopeReceiptCore:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: '18.0'
+    TARGETED_DEVICE_FAMILY: '1'
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: '0.1.0'
+    CURRENT_PROJECT_VERSION: '1'
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  ScopeReceipt:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - Info.plist
+          - ScopeReceipt.entitlements
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: ScopeReceipt
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        NSCameraUsageDescription: Take a selected arrival-condition photo for this local scope record. No microphone or location access is requested.
+        UIApplicationSupportsIndirectInputEvents: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    entitlements:
+      path: App/ScopeReceipt.entitlements
+      properties:
+        com.apple.developer.default-data-protection: NSFileProtectionComplete
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.scopereceipt.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    dependencies:
+      - package: ScopeReceiptCore
+  ScopeReceiptTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [NativeTests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: local.scopereceipt.tests
+    dependencies:
+      - target: ScopeReceipt
+      - package: ScopeReceiptCore
+  ScopeReceiptUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: local.scopereceipt.uitests
+    dependencies:
+      - target: ScopeReceipt
+schemes:
+  ScopeReceipt:
+    build:
+      targets:
+        ScopeReceipt: all
+    test:
+      gatherCoverageData: true
+      targets:
+        - ScopeReceiptTests
+        - ScopeReceiptUITests

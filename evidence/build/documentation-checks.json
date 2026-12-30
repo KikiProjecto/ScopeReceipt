@@ -1,0 +1,30 @@
+[
+  {
+    "name": "model-config",
+    "url": "https://developer.apple.com/tutorials/data/documentation/swiftdata/modelconfiguration.json",
+    "http": 200,
+    "semantic_json": true,
+    "bytes": 32281
+  },
+  {
+    "name": "transferable",
+    "url": "https://developer.apple.com/tutorials/data/documentation/coretransferable/filerepresentation.json",
+    "http": 200,
+    "semantic_json": true,
+    "bytes": 17947
+  },
+  {
+    "name": "pdf-renderer",
+    "url": "https://developer.apple.com/tutorials/data/documentation/uikit/uigraphicspdfrenderer.json",
+    "http": 200,
+    "semantic_json": true,
+    "bytes": 62856
+  },
+  {
+    "name": "image-thumbnail",
+    "url": "https://developer.apple.com/tutorials/data/documentation/imageio/cgimagesourcecreatethumbnailatindex(_:_:_:).json",
+    "http": 200,
+    "semantic_json": true,
+    "bytes": 22624
+  }
+]

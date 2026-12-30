@@ -1,0 +1,127 @@
+Building for debugging...
+[Provisioning 1 / 5]
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+[4 / 27] ScopeReceiptCore
+[13 / 36] ScopeReceiptCore
+[14 / 36] ScopeReceiptCore
+[18 / 36] ScopeReceiptCoreTests-product
+/home/kiki/appleDev/IOS/ScopeReceipt/Sources/ScopeReceiptCore/ReceiptExport.swift:4:16: warning: immutable property will not be decoded because it is declared with an initial value which cannot be overwritten
+ 2 | 
+ 3 | public struct ReceiptExport: Codable, Sendable {
+ 4 |     public let schemaVersion: Int = 1
+   |                |- warning: immutable property will not be decoded because it is declared with an initial value which cannot be overwritten
+   |                |- note: set the initial value via the initializer or explicitly define a CodingKeys enum including a 'schemaVersion' case to silence this warning
+   |                `- note: make the property mutable instead
+ 5 |     public let currency: String = "USD"
+ 6 |     public let exportedAt: Date
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Sources/ScopeReceiptCore/ReceiptExport.swift:5:16: warning: immutable property will not be decoded because it is declared with an initial value which cannot be overwritten
+ 3 | public struct ReceiptExport: Codable, Sendable {
+ 4 |     public let schemaVersion: Int = 1
+ 5 |     public let currency: String = "USD"
+   |                |- warning: immutable property will not be decoded because it is declared with an initial value which cannot be overwritten
+   |                |- note: set the initial value via the initializer or explicitly define a CodingKeys enum including a 'currency' case to silence this warning
+   |                `- note: make the property mutable instead
+ 6 |     public let exportedAt: Date
+ 7 |     public let timestampBasis: String = "Device-reported times; not independently verified."
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Sources/ScopeReceiptCore/ReceiptExport.swift:7:16: warning: immutable property will not be decoded because it is declared with an initial value which cannot be overwritten
+ 5 |     public let currency: String = "USD"
+ 6 |     public let exportedAt: Date
+ 7 |     public let timestampBasis: String = "Device-reported times; not independently verified."
+   |                |- warning: immutable property will not be decoded because it is declared with an initial value which cannot be overwritten
+   |                |- note: set the initial value via the initializer or explicitly define a CodingKeys enum including a 'timestampBasis' case to silence this warning
+   |                `- note: make the property mutable instead
+ 8 |     public let limitations: String = "Structured export, not a restore or backup archive. No proof of delivery, identity, legal enforceability or payment. Source images may contain private metadata and are not included."
+ 9 |     public let decisionProvenance: String = "Operator-recorded. Not independently verified. No remote approval service exists in Stage A."
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Sources/ScopeReceiptCore/ReceiptExport.swift:8:16: warning: immutable property will not be decoded because it is declared with an initial value which cannot be overwritten
+ 6 |     public let exportedAt: Date
+ 7 |     public let timestampBasis: String = "Device-reported times; not independently verified."
+ 8 |     public let limitations: String = "Structured export, not a restore or backup archive. No proof of delivery, identity, legal enforceability or payment. Source images may contain private metadata and are not included."
+   |                |- warning: immutable property will not be decoded because it is declared with an initial value which cannot be overwritten
+   |                |- note: set the initial value via the initializer or explicitly define a CodingKeys enum including a 'limitations' case to silence this warning
+   |                `- note: make the property mutable instead
+ 9 |     public let decisionProvenance: String = "Operator-recorded. Not independently verified. No remote approval service exists in Stage A."
+10 |     public let version: ScopeVersion
+
+/home/kiki/appleDev/IOS/ScopeReceipt/Sources/ScopeReceiptCore/ReceiptExport.swift:9:16: warning: immutable property will not be decoded because it is declared with an initial value which cannot be overwritten
+ 7 |     public let timestampBasis: String = "Device-reported times; not independently verified."
+ 8 |     public let limitations: String = "Structured export, not a restore or backup archive. No proof of delivery, identity, legal enforceability or payment. Source images may contain private metadata and are not included."
+ 9 |     public let decisionProvenance: String = "Operator-recorded. Not independently verified. No remote approval service exists in Stage A."
+   |                |- warning: immutable property will not be decoded because it is declared with an initial value which cannot be overwritten
+   |                |- note: set the initial value via the initializer or explicitly define a CodingKeys enum including a 'decisionProvenance' case to silence this warning
+   |                `- note: make the property mutable instead
+10 |     public let version: ScopeVersion
+11 |     public let outsideReplyNotes: [ExternalReplyNote]
+[23 / 41] ScopeReceiptCore
+[25 / 41] ScopeReceiptCore
+[26 / 41] ScopeReceiptCore-product
+[26 / 41] ScopeReceiptCoreTests-product
+[30 / 41] ScopeReceiptCoreTests-product
+[34 / 42] ScopeReceiptCoreTests-product
+[38 / 45] ScopeReceiptCoreTests-test-runner
+[42 / 45] ScopeReceiptCoreTests-test-runner
+[46 / 46] ScopeReceiptCoreTests-test-runner
+Build complete! (10.38 secs)
+Test Suite 'All tests' started at 2026-12-23 17:49:57.368
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-23 17:49:57.380
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-23 17:49:57.380
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'All tests' passed at 2026-12-23 17:49:57.380
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.2 (288a2328ff84644)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite MoneyTests started.
+◇ Suite ScopeTests started.
+◇ Test rejectsInvalidOrOverflow(_:) started.
+◇ Test decodingCannotBypassMoneyValidation() started.
+◇ Test emptyDraftIsSavableButNotFreezable() started.
+◇ Test captionOrderAndMediaAreFrozen() started.
+◇ Test missingUncommittedCrossJobOrDuplicatePhotoBlocksFreeze() started.
+◇ Test exactCheckedSum() started.
+◇ Test jsonRoundTripAndExportKeepProvenance() started.
+◇ Test snapshotDoesNotChangeAndNotesStayOnOriginalVersion() started.
+◇ Test notesRequireExistingVersionAndChoiceIsExplicit() started.
+◇ Test tooManyPhotosAndUnknownSchemaAreRejected() started.
+◇ Test graphemeLimitsAndDurationAreExact() started.
+◇ Test acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "-1" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "+1" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1.001" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1." to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → ".5" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1,000" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "$2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "USD 2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "EUR 2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1e2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "NaN" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "١٢" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100000.01" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "9223372036854775807" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "0" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "0.01" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "220" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "220.0" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "220.00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "100000.00" to acceptsExactUSD(_:) started.
+✔ Test captionOrderAndMediaAreFrozen() passed after 0.003 seconds.
+✔ Test missingUncommittedCrossJobOrDuplicatePhotoBlocksFreeze() passed after 0.003 seconds.
+✔ Test exactCheckedSum() passed after 0.003 seconds.
+✔ Test decodingCannotBypassMoneyValidation() passed after 0.003 seconds.
+✔ Test notesRequireExistingVersionAndChoiceIsExplicit() passed after 0.003 seconds.
+✔ Test snapshotDoesNotChangeAndNotesStayOnOriginalVersion() passed after 0.003 seconds.
+✔ Test tooManyPhotosAndUnknownSchemaAreRejected() passed after 0.003 seconds.
+✔ Test acceptsExactUSD(_:) with 6 test cases passed after 0.003 seconds.
+✔ Test emptyDraftIsSavableButNotFreezable() passed after 0.004 seconds.
+✔ Test graphemeLimitsAndDurationAreExact() passed after 0.004 seconds.
+✔ Test rejectsInvalidOrOverflow(_:) with 16 test cases passed after 0.005 seconds.
+✔ Suite MoneyTests passed after 0.005 seconds.
+✔ Test jsonRoundTripAndExportKeepProvenance() passed after 0.006 seconds.
+✔ Suite ScopeTests passed after 0.006 seconds.
+✔ Test run with 12 tests in 2 suites passed after 0.007 seconds.

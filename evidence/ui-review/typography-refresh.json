@@ -1,0 +1,412 @@
+{
+  "generated_at": "2026-12-24T14:26:17+07:00",
+  "pass": "ui-typography refresh — two-face pairing and full layout refresh",
+  "html": {
+    "path": "docs/design/scopereceipt-design-system.html",
+    "sha256": "2bca31cd387bc89bc579cbec7b225030f3d86c699e97dd2f9ba89b739d68f000",
+    "bytes": 75938,
+    "fonts_loaded": [
+      "Fraunces:loaded",
+      "Bricolage Grotesque:loaded"
+    ],
+    "font_pair": {
+      "display": "Fraunces (variable serif, weight 600)",
+      "interface": "Bricolage Grotesque (weights 400–700)"
+    },
+    "flow_checks": {
+      "passed": 37,
+      "failed": 0,
+      "runtime_exceptions": []
+    },
+    "ui_audit": {
+      "states": 10,
+      "controls_under_44": 0,
+      "dead_buttons": 0,
+      "placeholder_glyphs": 0,
+      "focus_ring": "3px solid",
+      "audited_state_sizes": "22 / 15 / 12 pt; populated job lists add 13 pt"
+    },
+    "rendered_copy_sweep": {
+      "issues": {},
+      "checks": [
+        "straight apostrophes",
+        "straight double quotes",
+        "three periods",
+        "double spaces",
+        "spaced double hyphens"
+      ],
+      "note": "Collected from rendered innerText across initial page and scripted flow states."
+    },
+    "visual_review": [
+      "desktop 1400 × 1000 hero, typography, components and prototype sections",
+      "mobile 390 × 844 hero and typography section"
+    ],
+    "visual_evidence": [
+      "evidence/ui-review/typography-html-hero.png",
+      "evidence/ui-review/typography-html-type.png",
+      "evidence/ui-review/typography-html-components.png",
+      "evidence/ui-review/typography-html-prototype.png",
+      "evidence/ui-review/typography-html-mobile.png",
+      "evidence/ui-review/typography-html-mobile-type.png"
+    ],
+    "sections": 7
+  },
+  "font_files": {
+    "Fraunces-VF.ttf": {
+      "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+      "bytes": 360440
+    },
+    "BricolageGrotesque-VF.ttf": {
+      "sha256": "413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682",
+      "bytes": 408496
+    },
+    "OFL-Fraunces.txt": {
+      "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+      "bytes": 4391
+    },
+    "OFL-BricolageGrotesque.txt": {
+      "sha256": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba",
+      "bytes": 4403
+    }
+  },
+  "figcraft": {
+    "path": "docs/design/ScopeReceipt-Design-System.figcraft",
+    "sha256": "0b14d1bebadf0de32afd9fdfa0b5d4b7e2ed2536ac99b467681105a8a79005de",
+    "bytes": 91673,
+    "pages": 5,
+    "page_names": [
+      "01 Brand & Logo",
+      "02 Components",
+      "03 App Screens",
+      "04 Library Masters",
+      "05 Typography & Layouts"
+    ],
+    "nodes": 1077,
+    "nodes_excluding_pages": 1072,
+    "node_types": {
+      "page": 5,
+      "component": 35,
+      "vector": 66,
+      "rectangle": 111,
+      "componentSet": 10,
+      "instance": 75,
+      "text": 448,
+      "frame": 327
+    },
+    "component_sets": 10,
+    "components": 35,
+    "instances": 75,
+    "frames": 327,
+    "text_layers": 448,
+    "vectors": 66,
+    "rectangles": 111,
+    "text_styles": 17,
+    "styles": [
+      {
+        "id": "S:1",
+        "name": "Display/Hero",
+        "family": "Fraunces",
+        "weight": "SemiBold",
+        "size": 44.0,
+        "line_height": 52.0,
+        "letter_spacing_px": -1.1
+      },
+      {
+        "id": "S:2",
+        "name": "Heading/Section",
+        "family": "Fraunces",
+        "weight": "SemiBold",
+        "size": 24.0,
+        "line_height": 32.0,
+        "letter_spacing_px": -0.4
+      },
+      {
+        "id": "S:3",
+        "name": "Display/Strong",
+        "family": "Fraunces",
+        "weight": "SemiBold",
+        "size": 32.0,
+        "line_height": 39.0,
+        "letter_spacing_px": -0.7
+      },
+      {
+        "id": "S:4",
+        "name": "Title/Bold",
+        "family": "Bricolage Grotesque",
+        "weight": "Bold",
+        "size": 20.0,
+        "line_height": 26.0,
+        "letter_spacing_px": -0.2
+      },
+      {
+        "id": "S:5",
+        "name": "Headline/SemiBold",
+        "family": "Bricolage Grotesque",
+        "weight": "SemiBold",
+        "size": 17.0,
+        "line_height": 22.0,
+        "letter_spacing_px": -0.1
+      },
+      {
+        "id": "S:6",
+        "name": "Body/Regular",
+        "family": "Bricolage Grotesque",
+        "weight": "Regular",
+        "size": 15.0,
+        "line_height": 21.0,
+        "letter_spacing_px": 0.0
+      },
+      {
+        "id": "S:7",
+        "name": "Subhead/SemiBold",
+        "family": "Bricolage Grotesque",
+        "weight": "SemiBold",
+        "size": 14.0,
+        "line_height": 20.0,
+        "letter_spacing_px": 0.0
+      },
+      {
+        "id": "S:8",
+        "name": "Subhead/Regular",
+        "family": "Bricolage Grotesque",
+        "weight": "Regular",
+        "size": 14.0,
+        "line_height": 20.0,
+        "letter_spacing_px": 0.0
+      },
+      {
+        "id": "S:9",
+        "name": "Caption/Regular",
+        "family": "Bricolage Grotesque",
+        "weight": "Regular",
+        "size": 12.0,
+        "line_height": 16.0,
+        "letter_spacing_px": 0.0
+      },
+      {
+        "id": "S:10",
+        "name": "Label/SemiBold",
+        "family": "Bricolage Grotesque",
+        "weight": "SemiBold",
+        "size": 12.0,
+        "line_height": 16.0,
+        "letter_spacing_px": 0.8
+      },
+      {
+        "id": "S:11",
+        "name": "Wordmark/Hero",
+        "family": "Fraunces",
+        "weight": "SemiBold",
+        "size": 44.0,
+        "line_height": 52.0,
+        "letter_spacing_px": -1.1
+      },
+      {
+        "id": "S:12",
+        "name": "Wordmark/Inline",
+        "family": "Fraunces",
+        "weight": "SemiBold",
+        "size": 24.0,
+        "line_height": 32.0,
+        "letter_spacing_px": -0.4
+      },
+      {
+        "id": "S:13",
+        "name": "Wordmark/Stacked",
+        "family": "Fraunces",
+        "weight": "SemiBold",
+        "size": 22.0,
+        "line_height": 28.0,
+        "letter_spacing_px": -0.3
+      },
+      {
+        "id": "S:14",
+        "name": "Amount/Tabular",
+        "family": "Bricolage Grotesque",
+        "weight": "Bold",
+        "size": 22.0,
+        "line_height": 28.0,
+        "letter_spacing_px": -0.2
+      },
+      {
+        "id": "S:15",
+        "name": "Button/Label",
+        "family": "Bricolage Grotesque",
+        "weight": "SemiBold",
+        "size": 15.0,
+        "line_height": 20.0,
+        "letter_spacing_px": 0.0
+      },
+      {
+        "id": "S:16",
+        "name": "Badge/Label",
+        "family": "Bricolage Grotesque",
+        "weight": "SemiBold",
+        "size": 12.0,
+        "line_height": 16.0,
+        "letter_spacing_px": 0.0
+      },
+      {
+        "id": "S:17",
+        "name": "UI/Display",
+        "family": "Bricolage Grotesque",
+        "weight": "Bold",
+        "size": 32.0,
+        "line_height": 39.0,
+        "letter_spacing_px": -0.5
+      }
+    ],
+    "variables": 31,
+    "collections": 2,
+    "bound_nodes": 808,
+    "bound_variables": 18,
+    "interactions": 6,
+    "flows": [
+      {
+        "name": "Jobs to frozen",
+        "start": 633,
+        "description": ""
+      }
+    ],
+    "font_report": {
+      "fonts_available": [
+        "Fraunces",
+        "Bricolage Grotesque"
+      ],
+      "missing": [],
+      "embedded_font_files": 0,
+      "note": "Fraunces and Bricolage Grotesque are host-installed variable fonts; the companion references them and does not embed them."
+    },
+    "typography_layouts_page": {
+      "page_id": 864,
+      "root_id": 865,
+      "width": 1440,
+      "height": 3282,
+      "sections": [
+        "header and meta card",
+        "font pair cards",
+        "17-row live role ramp",
+        "measure, rhythm and hierarchy cards",
+        "board, section and phone layout anatomy",
+        "footer"
+      ]
+    },
+    "exports": {
+      "brand-logo.png": {
+        "sha256": "26078768004807df67f807c660ca37eeb185677abc3e670dedf2620ba7e548a5",
+        "bytes": 640595,
+        "width": 1440,
+        "height": 2851,
+        "mode": "RGBA"
+      },
+      "components.png": {
+        "sha256": "2875e5d6752ce59061b12f3fd815f9715ea120032ee368cab3b2fb3bc910f30f",
+        "bytes": 483564,
+        "width": 1440,
+        "height": 2268,
+        "mode": "RGBA"
+      },
+      "typography-layouts.png": {
+        "sha256": "8e053c00400cc1d569d6f6f42cfd759e5c612fdd69c15dcb97551296e6bf3ca8",
+        "bytes": 925346,
+        "width": 1440,
+        "height": 3282,
+        "mode": "RGBA"
+      },
+      "screen-jobs-light.png": {
+        "sha256": "371b0f9395a94ac90625208cd3c5ab2b08510821520b319bb15b2b7b5ab16a82",
+        "bytes": 63075,
+        "width": 393,
+        "height": 852,
+        "mode": "RGBA"
+      },
+      "screen-jobs-dark.png": {
+        "sha256": "7aa2458c86b30b605b9785501c7786b51f3053a5feeb87be95a5c27104819f1b",
+        "bytes": 63371,
+        "width": 393,
+        "height": 852,
+        "mode": "RGBA"
+      },
+      "screen-review-light.png": {
+        "sha256": "82be2724e8160d3991aff44ed07e28c561f37c17a4969b78ebba0814986a0444",
+        "bytes": 82192,
+        "width": 393,
+        "height": 852,
+        "mode": "RGBA"
+      },
+      "screen-frozen-light.png": {
+        "sha256": "73e187c0d3d8640c9b322841ed27ef17f76b454f03b8fde0d52f90a5420b1656",
+        "bytes": 62073,
+        "width": 393,
+        "height": 852,
+        "mode": "RGBA"
+      }
+    },
+    "open_type_features": {
+      "layer_count": 10,
+      "features": {
+        "tnum": true
+      },
+      "style": "Amount/Tabular (S:14)"
+    },
+    "style_changes": [
+      "All 17 text styles use Fraunces or Bricolage Grotesque",
+      "S:3 renamed Display/Bold to Display/Strong (Fraunces SemiBold 32/39)",
+      "S:17 UI/Display added (Bricolage Grotesque Bold 32/39, tracking -0.5 px)",
+      "S:16 Badge/Label tracking set to 0",
+      "Brand page typography copy and ramp labels updated",
+      "Amount layers (10) set to tabular figures"
+    ]
+  },
+  "ui_typography_rules_applied": [
+    "Curly quotes and apostrophes in visible HTML and companion copy; rendered-copy sweep found zero straight artefacts",
+    "Real en dashes for ranges, em dashes for breaks, one-character ellipses; no double hyphens or triple periods",
+    "One space after punctuation; no double spaces",
+    "All-caps labels tracked 6.7% at 12 px (+0.8 px) and never longer than a short label",
+    "Kerning on (CSS font-feature-settings kern 1); ligatures available; tabular lining figures for amounts",
+    "Body measure capped near 65ch inside the 45–90ch range; body line-height 120–145% of point size",
+    "Left-aligned text; no justification; at most three hierarchy levels (eyebrow, section title, body)",
+    "Bold or italic, never both; no underlines on headings or body, only subtle 1 px offset 2 px links in HTML",
+    "Two families with consistent roles; no monospaced body, no decorative script"
+  ],
+  "limits": [
+    "Native SwiftUI source was not changed for fonts; platform Dynamic Type roles remain the documented exception.",
+    "Native build, iOS rendering, VoiceOver, Dynamic Type, presenter playback and desktop-app pointer/key input were not run on this Linux host.",
+    "Companion fonts are host-installed and not embedded; HTML loads local OFL font files.",
+    "FigCraft typography page was inspected through downscaled crops of the 1440 × 3282 export; 100% pixel-level glyph access is not claimed."
+  ],
+  "motion_refresh": {
+    "html_section": "#motion (05 · Motion)",
+    "tokens": {
+      "standard": "320 ms, spring response 0.4 s, damping 1.0",
+      "quick": "180 ms, spring response 0.3 s, damping 1.0",
+      "momentum": "280 ms, spring response 0.35 s, damping 0.8",
+      "press": "140 ms, ease-out, scale 0.985",
+      "reduced_motion": "80 ms, linear fade"
+    },
+    "rules": [
+      "animate only transform and opacity",
+      "interruptible by default",
+      "start on press not release",
+      "no bounce on taps",
+      "reduced motion short fade no scale",
+      "reduce transparency solid bar",
+      "one motion at a time",
+      "press feedback never changes semantics"
+    ],
+    "css_variables": [
+      "--motion-standard",
+      "--motion-quick",
+      "--motion-momentum",
+      "--ease-standard",
+      "--ease-quick",
+      "--ease-out",
+      "--ease-in",
+      "--press-scale",
+      "--press-duration",
+      "--reduced-motion-duration"
+    ],
+    "design_system_md": "Motion and materials section expanded with token table and rules",
+    "native_source": "ReceiptMotion enum (standard 0.4/1.0, quick 0.3/1.0, momentum 0.35/0.8, resolve with reduced motion fade 0.12s)"
+  }
+}

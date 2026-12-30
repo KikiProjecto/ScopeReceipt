@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-30T08:41:34.632968+07:00",
+  "artifact": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/ScopeReceipt-UI.figcraft",
+  "sha256": "6abcdab6aaf45940e805b460feb657006bbc16ec142a95837d2a0ac2a344d98b",
+  "method": "Read-only native ZIP/schema, ownership, untransformed local bounds, interaction targets, theme routes, exported PNG dimensions",
+  "pages": 4,
+  "nodes": 1368,
+  "node_types": {
+    "page": 4,
+    "component": 12,
+    "text": 842,
+    "componentSet": 1,
+    "frame": 190,
+    "instance": 313,
+    "vector": 6
+  },
+  "light_states": 28,
+  "dark_states": 28,
+  "adaptive_specimens": 3,
+  "components_page_top_level": 8,
+  "variables": 14,
+  "text_styles": 5,
+  "interactions": 171,
+  "containment_errors": [],
+  "destination_errors": [],
+  "cross_theme_routes": [],
+  "scroll_exception": "Vertical content may exceed a frame only when that parent explicitly has vertical/both overflow. Scroll playback unverified.",
+  "native_runtime": "NOT RUN",
+  "presenter_playback": "NOT RUN",
+  "font_pixel_accessibility_checks": "Not established by this script; see separate MCP font report and visual review ledger."
+}

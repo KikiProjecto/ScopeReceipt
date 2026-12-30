@@ -1,0 +1,34 @@
+{
+  "scenarios": 4,
+  "inherited_arithmetic_checks": 56,
+  "base_year": {
+    "new_trials": 300.0,
+    "new_paid_starts": 120.0,
+    "gross_billings": 11999.82450717379,
+    "refund_allowance": 359.99473521521367,
+    "platform_fee": 1745.9744657937863,
+    "after_store_proceeds": 9893.855306164789,
+    "cash_operating_costs": 3549.4621386298545,
+    "cash_contribution_before_founder_labor": 6344.393167534935,
+    "founder_hours": 456.78836530846604,
+    "economic_surplus_after_recurring_labor": -16495.025097888367,
+    "startup_economic_cost": 13000.0,
+    "year_one_after_startup_economic_cost": -29495.025097888367,
+    "month_12_active_payers_expected": 87.3466141976244,
+    "fully_loaded_acquisition_cost_per_start": 75.0
+  },
+  "cohort_gate": {
+    "classification": "Hypothetical one-cohort, first-month billed immediately; no CAC/LTV observed.",
+    "support_adjusted_contribution_per_paid_month_before_fixed_cost": 8.4155,
+    "loaded_marketing_acquisition_per_start": 75.0,
+    "onboarding_per_start": 12.5,
+    "failed_and_successful_trial_intake_allocated_per_start": 6.25,
+    "all_trial_service_allocated_per_start": 0.5,
+    "initial_cohort_cost_per_start": 94.25,
+    "expected_six_month_contribution_before_fixed_cost": 43.49834762538719,
+    "six_month_marketing_acquisition_ceiling_after_initial_service": 24.24834762538719,
+    "first_whole_cohort_month_to_payback_within_120": 19,
+    "six_month_gate_passes": false,
+    "warning": "Includes churn, support and allocated trial/onboarding costs; excludes fixed overhead, tax and startup amortization. A passing result would not prove business profitability. These costs are already in annual scenarios and must not be added twice."
+  }
+}

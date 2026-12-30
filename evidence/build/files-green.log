@@ -1,0 +1,91 @@
+Building for debugging...
+[Using on-disk description]
+[3 / 16] ScopeReceiptCore
+[12 / 20] ScopeReceiptCore
+[15 / 21] ScopeReceiptCore
+[15 / 21] ScopeReceiptCoreTests-product
+/home/kiki/appleDev/IOS/ScopeReceipt/Tests/ScopeReceiptCoreTests/MediaFileStoreTests.swift:67:29: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+65 |         }
+66 |         let incoming = root.appendingPathComponent("large")
+67 |         FileManager.default.createFile(atPath: incoming.path, contents: nil)
+   |                             `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+68 |         let handle = try FileHandle(forWritingTo: incoming)
+69 |         try handle.truncate(atOffset: 20 * 1_024 * 1_024 + 1)
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[19 / 22] ScopeReceiptCoreTests-product
+[26 / 28] ScopeReceiptCoreTests-test-runner
+[29 / 29] ScopeReceiptCoreTests-test-runner
+Build complete! (2.56 secs)
+Test Suite 'All tests' started at 2026-12-23 17:52:40.118
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-23 17:52:40.120
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-23 17:52:40.120
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'All tests' passed at 2026-12-23 17:52:40.120
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.2 (288a2328ff84644)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite MediaFileStoreTests started.
+◇ Suite ScopeTests started.
+◇ Suite MoneyTests started.
+◇ Test referencedPhotoCannotBeDiscardedAndMissingFileIsNotDurable() started.
+◇ Test incompleteOrFailedImportNeverLooksDurable() started.
+◇ Test missingUncommittedCrossJobOrDuplicatePhotoBlocksFreeze() started.
+◇ Test captionOrderAndMediaAreFrozen() started.
+◇ Test unsafePathsAndOversizeSourcesFail() started.
+◇ Test emptyDraftIsSavableButNotFreezable() started.
+◇ Test snapshotDoesNotChangeAndNotesStayOnOriginalVersion() started.
+◇ Test journalRetainsReadyFilesUntilMetadataCommit() started.
+◇ Test tooManyPhotosAndUnknownSchemaAreRejected() started.
+◇ Test jsonRoundTripAndExportKeepProvenance() started.
+◇ Test acceptsExactUSD(_:) started.
+◇ Test notesRequireExistingVersionAndChoiceIsExplicit() started.
+◇ Test graphemeLimitsAndDurationAreExact() started.
+◇ Test exactCheckedSum() started.
+◇ Test decodingCannotBypassMoneyValidation() started.
+◇ Test deletionTargetsOneJobAndCleanupIsRetryable() started.
+◇ Test rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "0" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "0.01" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "220" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "220.0" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "220.00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100000.00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "-1" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "+1" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1.001" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1." to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → ".5" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1,000" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "$2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "USD 2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "EUR 2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1e2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "NaN" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "١٢" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100000.01" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "9223372036854775807" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999" to rejectsInvalidOrOverflow(_:) started.
+✔ Test captionOrderAndMediaAreFrozen() passed after 0.004 seconds.
+✔ Test snapshotDoesNotChangeAndNotesStayOnOriginalVersion() passed after 0.004 seconds.
+✔ Test emptyDraftIsSavableButNotFreezable() passed after 0.004 seconds.
+✔ Test notesRequireExistingVersionAndChoiceIsExplicit() passed after 0.004 seconds.
+✔ Test missingUncommittedCrossJobOrDuplicatePhotoBlocksFreeze() passed after 0.004 seconds.
+✔ Test exactCheckedSum() passed after 0.004 seconds.
+✔ Test acceptsExactUSD(_:) with 6 test cases passed after 0.004 seconds.
+✔ Test tooManyPhotosAndUnknownSchemaAreRejected() passed after 0.004 seconds.
+✔ Test decodingCannotBypassMoneyValidation() passed after 0.004 seconds.
+✔ Test rejectsInvalidOrOverflow(_:) with 16 test cases passed after 0.004 seconds.
+✔ Test jsonRoundTripAndExportKeepProvenance() passed after 0.004 seconds.
+✔ Suite MoneyTests passed after 0.005 seconds.
+✔ Test graphemeLimitsAndDurationAreExact() passed after 0.004 seconds.
+✔ Suite ScopeTests passed after 0.005 seconds.
+✔ Test unsafePathsAndOversizeSourcesFail() passed after 0.008 seconds.
+✔ Test deletionTargetsOneJobAndCleanupIsRetryable() passed after 0.008 seconds.
+✔ Test incompleteOrFailedImportNeverLooksDurable() passed after 0.009 seconds.
+✔ Test journalRetainsReadyFilesUntilMetadataCommit() passed after 0.044 seconds.
+✔ Test referencedPhotoCannotBeDiscardedAndMissingFileIsNotDurable() passed after 0.047 seconds.
+✔ Suite MediaFileStoreTests passed after 0.047 seconds.
+✔ Test run with 17 tests in 3 suites passed after 0.048 seconds.

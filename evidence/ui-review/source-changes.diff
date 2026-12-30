@@ -1,0 +1,885 @@
+--- baseline/App/ScopeReceiptApp.swift
++++ current/App/ScopeReceiptApp.swift
+@@ -19,7 +19,7 @@
+                         } description: {
+                             Text("Unlock this device and check available storage, then retry. \(startupError)")
+                         } actions: {
+-                            Button("Retry opening records", action: open).buttonStyle(.borderedProminent)
++                            Button("Retry opening records", action: open).buttonStyle(ReceiptPrimaryButtonStyle())
+                             Button("Help & privacy") { showHelp = true }
+                         }
+                         .navigationTitle("ScopeReceipt")
+--- baseline/App/Features/JobsView.swift
++++ current/App/Features/JobsView.swift
+@@ -7,7 +7,7 @@
+     @State private var showHelp = false
+     @State private var archived = false
+     @State private var search = ""
+-    @State private var error: ErrorMessage?
++    @State private var creatingJobID: UUID?
+ 
+     private var visibleJobs: [JobRecord] {
+         store.jobs.filter { job in
+@@ -31,14 +31,27 @@
+                         Text("Active").tag(false)
+                         Text("Archived").tag(true)
+                     }.pickerStyle(.segmented)
++                        .accessibilityIdentifier("jobs.visibility")
+                 }
+                 if visibleJobs.isEmpty {
+                     ContentUnavailableView {
+                         Label(search.isEmpty ? (archived ? "No archived jobs" : "A clear choice, before extra work") : "No matching jobs", systemImage: "doc.text.image")
+                     } description: {
+-                        Text(search.isEmpty ? "Keep the original scope, arrival photos and two quoted options in one local record." : "Try another job reference or customer display name.")
++                        Text(search.isEmpty
++                             ? (archived ? "Archived jobs stay on this device. Open a job to return it to Active." : "Keep the original scope, arrival photos and two quoted options in one local record.")
++                             : "Try another job reference or customer display name.")
+                     } actions: {
+-                        if !archived && search.isEmpty { Button("New request") { newJob = JobRecord() }.buttonStyle(.borderedProminent) }
++                        if !search.isEmpty {
++                            Button("Clear search") { search = "" }
++                                .accessibilityIdentifier("jobs.search.clear")
++                        } else if archived {
++                            Button("Show active jobs") { archived = false }
++                                .accessibilityIdentifier("jobs.show-active")
++                        } else {
++                            Button("New request", action: beginNewRequest)
++                                .buttonStyle(ReceiptPrimaryButtonStyle())
++                                .accessibilityIdentifier("jobs.new.empty")
++                        }
+                     }
+                     .listRowBackground(Color.clear)
+                 } else {
+@@ -56,6 +69,7 @@
+                                     }
+                                 }.padding(.vertical, 8)
+                             }
++                            .accessibilityIdentifier("jobs.row.\(job.id.uuidString)")
+                         }
+                     } footer: { Text("Stored on this device. Frozen locally does not mean sent, read or approved.") }
+                 }
+@@ -65,16 +79,33 @@
+             .toolbar {
+                 ToolbarItem(placement: .topBarLeading) {
+                     Button("Help & privacy", systemImage: "questionmark.circle") { showHelp = true }
++                        .accessibilityIdentifier("jobs.help")
+                 }
+                 ToolbarItem(placement: .topBarTrailing) {
+-                    Button("New request", systemImage: "plus") { newJob = JobRecord() }
++                    Button("New request", systemImage: "plus", action: beginNewRequest)
++                        .accessibilityIdentifier("jobs.new.toolbar")
+                 }
+             }
+-            .sheet(item: $newJob) { job in
++            .sheet(item: $newJob, onDismiss: revealCreatedRequest) { job in
+                 NavigationStack { JobEditorView(store: store, initial: job, isNew: true) }
+             }
+             .sheet(isPresented: $showHelp) { HelpView(store: store) }
+         }
++    }
++
++    private func beginNewRequest() {
++        let job = JobRecord()
++        creatingJobID = job.id
++        newJob = job
++    }
++
++    private func revealCreatedRequest() {
++        defer { creatingJobID = nil }
++        // A saved/imported new request is always active. Reveal it even if creation began
++        // in Archived or a nonmatching search. Canceling an unsaved request keeps filters.
++        guard let creatingJobID, store.jobs.contains(where: { $0.id == creatingJobID }) else { return }
++        archived = false
++        search = ""
+     }
+ 
+     private func status(_ job: JobRecord) -> some View {
+--- baseline/App/Features/JobDetailView.swift
++++ current/App/Features/JobDetailView.swift
+@@ -72,8 +72,10 @@
+                                 do { try store.archive(jobID) } catch { self.error = ErrorMessage(error) }
+                             }
+                             Button("Delete job", systemImage: "trash", role: .destructive) { deleting = true }
++                                .accessibilityIdentifier("job.delete.open")
+                                 .disabled(store.importJobID == jobID)
+                         } label: { Label("Job actions", systemImage: "ellipsis.circle") }
++                        .accessibilityIdentifier("job.actions")
+                     }
+                 }
+                 .sheet(isPresented: $editing) { NavigationStack { JobEditorView(store: store, initial: job, isNew: false) } }
+@@ -81,7 +83,7 @@
+                 .confirmationDialog("Delete this job and its local files?", isPresented: $deleting, titleVisibility: .visible) {
+                     Button("Delete job", role: .destructive) {
+                         do { try store.delete(jobID); dismiss() } catch { self.error = ErrorMessage(error) }
+-                    }
++                    }.accessibilityIdentifier("job.delete.confirm")
+                 } message: { Text("\(job.draft.reference.isEmpty ? "Untitled request" : job.draft.reference). All drafts, frozen versions, photos and outside-reply notes will be removed from this app. Copies you already shared are not deleted.") }
+             } else { ContentUnavailableView("Job unavailable", systemImage: "doc.questionmark", description: Text("Return to Jobs to open another record.")) }
+         }
+--- baseline/App/Features/JobEditorView.swift
++++ current/App/Features/JobEditorView.swift
+@@ -51,36 +51,40 @@
+                 Text("Record the scope, not access codes or unnecessary personal details.").font(.footnote).foregroundStyle(.secondary)
+             }
+             Section("Job") {
+-                TextField("Job reference", text: $draft.reference).textInputAutocapitalization(.characters)
++                ReceiptInput(title: "Job reference", prompt: "Required before freezing", text: $draft.reference, limit: 80, identifier: "editor.reference")
++                    .textInputAutocapitalization(.characters)
+                     .accessibilityHint("Required to freeze. Up to 80 characters.")
+-                TextField("Customer display name (optional)", text: $draft.customerName).textContentType(.nickname)
+-            }
+-            Section {
+-                scopeField("Original scope", text: $draft.baseline, limit: 4_000)
+-                amountField("Original quoted total (USD)", text: $originalInput)
++                ReceiptInput(title: "Customer display name (optional)", prompt: "Use only the name you need", text: $draft.customerName, limit: 160, identifier: "editor.customer")
++                    .textContentType(.nickname)
++            }
++            Section {
++                scopeField("Original scope", prompt: "What was included in the original quote?", text: $draft.baseline, limit: 4_000, identifier: "editor.original-scope")
++                amountField("Original quoted total (USD)", text: $originalInput, identifier: "editor.original-amount")
+             } header: { Text("1 · Preserve the original quote") }
+                 footer: { Text("USD only. Use a decimal point; no grouping separators. This is a quoted amount, not a tax calculation or invoice.") }
+             Section {
+-                scopeField("Unexpected condition", text: $draft.unexpectedCondition, limit: 4_000)
++                scopeField("Unexpected condition", prompt: "What changed on arrival?", text: $draft.unexpectedCondition, limit: 4_000, identifier: "editor.condition")
+             } header: { Text("2 · What changed on arrival?") }
+             photosSection
+             Section {
+-                scopeField("Additional work", text: $draft.extraWork, limit: 2_000)
+-                amountField("Additional price (USD)", text: $extraInput)
+-                TextField("Estimated additional minutes", text: $minuteInput).keyboardType(.numberPad)
++                scopeField("Additional work", prompt: "Describe only the extra work", text: $draft.extraWork, limit: 2_000, identifier: "editor.extra-work")
++                amountField("Additional price (USD)", text: $extraInput, identifier: "editor.extra-amount")
++                ReceiptInput(title: "Estimated additional minutes", prompt: "0–1,440 whole minutes", text: $minuteInput, identifier: "editor.extra-minutes")
++                    .keyboardType(.numberPad)
+                     .accessibilityHint("Whole minutes from zero to 1,440. An estimate, not a guarantee.")
+                 if let original = try? Money.parse(originalInput), let extra = try? Money.parse(extraInput), let total = try? original.adding(extra) {
+                     QuotedAmount(label: "Revised quoted total", amount: total, emphasized: true).padding(.vertical, 8)
+                 }
+             } header: { Text("3 · Choice A — add the work") }
+             Section {
+-                scopeField("Original-scope exclusions", text: $draft.exclusions, limit: 2_000)
++                scopeField("Original-scope exclusions", prompt: "What will remain excluded?", text: $draft.exclusions, limit: 2_000, identifier: "editor.exclusions")
+                 if let original = try? Money.parse(originalInput) { QuotedAmount(label: "Keep the original quoted total", amount: original) }
+             } header: { Text("4 · Choice B — keep original scope") }
+                 footer: { Text("Spell out what will not be done. Silence is not consent; a saved or exported request does not authorize extra work.") }
+             if isNew && initial.versions.isEmpty {
+                 Section {
+                     Button("Use synthetic example") { showExample = true }
++                        .accessibilityIdentifier("editor.example.open")
+                 } footer: { Text("Optional fictional oven example for testing. Never present example prices as a real quote.") }
+             }
+         }
+@@ -90,10 +94,12 @@
+         .navigationBarTitleDisplayMode(.inline)
+         .toolbar {
+             ToolbarItem(placement: .cancellationAction) {
+-                Button("Close") { if dirty { showDiscard = true } else { dismiss() } }.disabled(importing)
++                Button("Close") { if dirty { showDiscard = true } else { dismiss() } }
++                    .disabled(importing).accessibilityIdentifier("editor.close")
+             }
+             ToolbarItem(placement: .confirmationAction) {
+                 Button("Save draft") { save() }.disabled(importing)
++                    .accessibilityIdentifier("editor.save")
+             }
+             ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { hideKeyboard() } }
+         }
+@@ -107,19 +113,26 @@
+                             .frame(minHeight: 44)
+                     }
+                 } else {
++                    Label(job == nil ? "Not saved yet" : (dirty ? "Unsaved changes" : "Saved on this device"),
++                          systemImage: job == nil || dirty ? "pencil" : "checkmark.circle")
++                        .font(.footnote).foregroundStyle(.secondary)
++                        .accessibilityIdentifier("editor.save-state")
+                     Button {
+                         if save() { showReview = true }
+-                    } label: { Label("Review & freeze", systemImage: "doc.text.magnifyingglass").frame(maxWidth: .infinity, minHeight: 44) }
+-                        .buttonStyle(.borderedProminent)
++                    } label: { Label("Review & freeze", systemImage: "doc.text.magnifyingglass").frame(maxWidth: .infinity) }
++                        .buttonStyle(ReceiptPrimaryButtonStyle())
++                        .accessibilityIdentifier("editor.review")
+                 }
+             }.padding(.horizontal, 16).padding(.vertical, 8).background(.bar)
+         }
+         .interactiveDismissDisabled(dirty || importing)
+         .confirmationDialog("Discard unsaved edits?", isPresented: $showDiscard, titleVisibility: .visible) {
+             Button("Discard unsaved edits", role: .destructive) { dismiss() }
++                .accessibilityIdentifier("editor.discard.confirm")
+         } message: { Text("The last explicitly saved draft and any completed photo imports will stay on this device.") }
+         .confirmationDialog("Fill with a fictional example?", isPresented: $showExample, titleVisibility: .visible) {
+             Button("Use synthetic example") { fillExample() }
++                .accessibilityIdentifier("editor.example.confirm")
+         } message: { Text("Replaces scope and amount fields, not selected photos. These are made-up prices, not advice.") }
+         .alert(item: $error) { item in Alert(title: Text(item.title), message: Text(item.detail), dismissButton: .default(Text("Keep editing"))) }
+         .onChange(of: photoSelection) { _, selection in
+@@ -151,9 +164,7 @@
+                     if let asset = job?.media.first(where: { $0.id == photo.assetID }) {
+                         PhotoPreview(asset: asset, root: store.mediaFiles.root)
+                     }
+-                    TextField("Photo \(index + 1) caption", text: $draft.photos[index].caption, axis: .vertical)
+-                        .lineLimit(1...5)
+-                    Text("\(photo.caption.count) / 500 characters").font(.caption).foregroundStyle(.secondary)
++                    ReceiptInput(title: "Photo \(index + 1) caption", prompt: "Describe what matters for this scope", text: $draft.photos[index].caption, lines: 1...5, limit: 500, identifier: "editor.photo.\(photo.id).caption")
+                     HStack(spacing: 16) {
+                         Button("Move up", systemImage: "arrow.up") { draft.photos.swapAt(index, index - 1) }
+                             .labelStyle(.iconOnly).disabled(index == 0).frame(minWidth: 44, minHeight: 44)
+@@ -163,7 +174,8 @@
+                             .accessibilityLabel("Move photo \(index + 1) down")
+                         Spacer()
+                         Button("Remove selection", systemImage: "minus.circle") { draft.photos.remove(at: index) }
+-                            .font(.subheadline).frame(minHeight: 44)
++                            .font(.subheadline).frame(minHeight: ReceiptDesign.controlHeight)
++                            .accessibilityLabel("Remove photo \(index + 1) selection")
+                     }.buttonStyle(.borderless)
+                 }.padding(.vertical, 8)
+             }
+@@ -180,24 +192,39 @@
+             }
+             PhotosPicker(selection: $photoSelection, matching: .images, preferredItemEncoding: .current) {
+                 Label("Choose one photo", systemImage: "photo.on.rectangle")
+-            }.disabled(!canAddPhoto)
++            }.disabled(!canAddPhoto).accessibilityIdentifier("editor.photos.choose")
+             Button("Take a photo", systemImage: "camera") {
+                 if save() { showCamera = true }
+-            }.disabled(!canAddPhoto)
++            }.disabled(!canAddPhoto).accessibilityIdentifier("editor.photos.camera")
+             Button("Import image file", systemImage: "folder") { if save() { showFiles = true } }.disabled(!canAddPhoto)
++                .accessibilityIdentifier("editor.photos.files")
++            if !canAddPhoto && !store.isImporting {
++                Text("Six photos or pending selections are already selected. Remove or dismiss one to add another.")
++                    .font(.footnote).foregroundStyle(.secondary)
++            }
+         } header: { Text("Selected photos · \(draft.photos.count) of 6") }
+             footer: { Text("Only these photos go into this version. JPEG, PNG or HEIC still images; 20 MiB and 40 megapixels maximum. Cloud-only photos may fail offline. Imported source bytes may retain metadata; exports use stripped share copies. Remove private details before importing.") }
+     }
+ 
+-    private func scopeField(_ title: String, text: Binding<String>, limit: Int) -> some View {
++    private func scopeField(_ title: String, prompt: String, text: Binding<String>, limit: Int, identifier: String) -> some View {
++        ReceiptInput(title: title, prompt: prompt, text: text, lines: 3...10, limit: limit, identifier: identifier)
++    }
++
++    private func amountField(_ title: String, text: Binding<String>, identifier: String) -> some View {
+         VStack(alignment: .leading, spacing: 8) {
+-            TextField(title, text: text, axis: .vertical).lineLimit(3...10)
+-            Text("\(text.wrappedValue.count) / \(limit) characters")
+-                .font(.caption).foregroundStyle(text.wrappedValue.count > limit ? Color.red : Color.secondary)
+-        }.padding(.vertical, 4)
+-    }
+-    private func amountField(_ title: String, text: Binding<String>) -> some View {
+-        TextField(title, text: text).keyboardType(.decimalPad).monospacedDigit()
++            ReceiptInput(title: title, prompt: "0.00", text: text, identifier: identifier)
++                .keyboardType(.decimalPad).monospacedDigit()
++            if let problem = amountProblem(text.wrappedValue) {
++                Label(problem, systemImage: "exclamationmark.circle")
++                    .font(.footnote).foregroundStyle(.red)
++            }
++        }
++    }
++
++    private func amountProblem(_ text: String) -> String? {
++        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
++        do { _ = try Money.parse(text); return nil }
++        catch { return error.localizedDescription }
+     }
+ 
+     @discardableResult private func save() -> Bool {
+--- baseline/App/Features/ReviewView.swift
++++ current/App/Features/ReviewView.swift
+@@ -27,12 +27,13 @@
+                     } else if let failure {
+                         ContentUnavailableView {
+                             Label("Draft needs attention", systemImage: "pencil.and.list.clipboard")
+-                        } description: { Text(failure) } actions: { Button("Return to draft") { dismiss() }.buttonStyle(.borderedProminent) }
++                        } description: { Text(failure) } actions: { Button("Return to draft") { dismiss() }.buttonStyle(ReceiptPrimaryButtonStyle())
++                            .accessibilityIdentifier("review.return-to-draft") }
+                     } else { ProgressView("Checking durable files…") }
+                 }
+                 .navigationTitle("Review version")
+                 .navigationBarTitleDisplayMode(.inline)
+-                .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
++                .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() }.accessibilityIdentifier("review.close") } }
+                 .safeAreaInset(edge: .bottom) {
+                     if preview != nil {
+                         Button {
+@@ -41,8 +42,9 @@
+                                 guard latest.draft == preview?.content else { throw ScopeError.invalid("The draft changed. Close and review the current draft before freezing.") }
+                                 frozenID = try store.freeze(jobID).id
+                             } catch { self.error = ErrorMessage(error, title: "Version not frozen") }
+-                        } label: { Label("Freeze local version", systemImage: "doc.badge.plus").frame(maxWidth: .infinity, minHeight: 44) }
+-                            .buttonStyle(.borderedProminent).padding(16).background(.bar)
++                        } label: { Label("Freeze local version", systemImage: "doc.badge.plus").frame(maxWidth: .infinity) }
++                            .buttonStyle(ReceiptPrimaryButtonStyle()).padding(16).background(.bar)
++                            .accessibilityIdentifier("review.freeze")
+                     }
+                 }
+             }
+--- baseline/App/Features/VersionDetailView.swift
++++ current/App/Features/VersionDetailView.swift
+@@ -22,10 +22,9 @@
+             if let version {
+                 List {
+                     Section {
+-                        Notice(title: "Frozen locally", detail: "Version \(version.number) · \(version.createdAt.deviceDisplay). Device-reported time. No remote approval service; export is not proof of delivery or consent.", symbol: "doc.text")
++                        Notice(title: "Frozen locally", detail: "\(version.content.reference) · version \(version.number) · \(version.createdAt.deviceDisplay). Device-reported time. No remote approval service; export is not proof of delivery or consent.", symbol: "doc.text")
+                             .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+                     }
+-                    ScopeSummary(version: version, mediaRoot: store.mediaFiles.root)
+                     Section("Outside-reply notes") {
+                         if notes.isEmpty { Text("No outside reply recorded for this version.").foregroundStyle(.secondary) }
+                         ForEach(notes) { note in
+@@ -37,7 +36,9 @@
+                             }.padding(.vertical, 8)
+                         }
+                         Button("Record outside reply", systemImage: "note.text.badge.plus") { reply = true }
++                            .accessibilityIdentifier("version.reply")
+                     }
++                    ScopeSummary(version: version, mediaRoot: store.mediaFiles.root)
+                     Section {
+                         Text("Notes are append-only operator records, not verified identity or remote decisions. To correct a note, append a clearly labeled correction. A new version starts without these notes.")
+                             .font(.footnote).foregroundStyle(.secondary)
+@@ -47,9 +48,10 @@
+                 .navigationBarTitleDisplayMode(.inline)
+                 .safeAreaInset(edge: .bottom) {
+                     Button { exportOptions = true } label: {
+-                        if exporting { ProgressView("Preparing export…").frame(maxWidth: .infinity, minHeight: 44) }
+-                        else { Label("Export exact version", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 44) }
+-                    }.buttonStyle(.borderedProminent).disabled(exporting).padding(16).background(.bar)
++                        if exporting { ProgressView("Preparing export…").frame(maxWidth: .infinity) }
++                        else { Label("Export exact version", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
++                    }.buttonStyle(ReceiptPrimaryButtonStyle()).disabled(exporting).padding(16).background(.bar)
++                        .accessibilityIdentifier("version.export")
+                 }
+                 .confirmationDialog("Export \(version.content.reference) · version \(version.number)?", isPresented: $exportOptions, titleVisibility: .visible) {
+                     Button("Prepare readable PDF") { prepare(version, pdf: true) }
+@@ -64,7 +66,7 @@
+             }
+         }
+         .toolbar {
+-            if showsClose { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
++            if showsClose { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() }.accessibilityIdentifier("version.close") } }
+         }
+         .sheet(item: $shareItem) { item in ActivitySheet(items: item.urls, completion: {}) }
+         .alert(item: $error) { item in Alert(title: Text(item.title), message: Text(item.detail), dismissButton: .default(Text("OK"))) }
+--- baseline/App/Features/ReplyNoteView.swift
++++ current/App/Features/ReplyNoteView.swift
+@@ -11,6 +11,9 @@
+     @State private var note = ""
+     @State private var confirmed = false
+     @State private var error: ErrorMessage?
++    @State private var showDiscard = false
++    private var hasEdits: Bool { !note.isEmpty || choice != nil || channel != nil || confirmed }
++    private var canSave: Bool { choice != nil && channel != nil && confirmed && !note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && note.count <= 4_000 }
+ 
+     var body: some View {
+         Form {
+@@ -25,30 +28,57 @@
+                     Text("Choose explicitly").tag(ReplyChoice?.none)
+                     ForEach(ReplyChoice.allCases, id: \.self) { Text($0.title).tag(Optional($0)) }
+                 }
++                .accessibilityIdentifier("reply.choice")
+                 Picker("Reply channel", selection: $channel) {
+                     Text("Choose channel").tag(ReplyChannel?.none)
+                     ForEach(ReplyChannel.allCases, id: \.self) { Text($0.title).tag(Optional($0)) }
+                 }
+-                TextField("Your outside-reply note", text: $note, axis: .vertical).lineLimit(4...12)
+-                Text("\(note.count) / 4,000 characters").font(.caption).foregroundStyle(.secondary)
++                .accessibilityIdentifier("reply.channel")
++                ReceiptInput(title: "Your outside-reply note", prompt: "Record what you heard or received", text: $note, lines: 4...12, limit: 4_000, identifier: "reply.note")
+             }
+             Section {
+                 Toggle("I checked the job, exact version and both options", isOn: $confirmed)
++                    .accessibilityIdentifier("reply.confirm-version")
+             } footer: { Text("The device-recorded time will be saved. Notes cannot be rewritten; append a correction if needed. No contact details or message screenshots are required.") }
+         }
+         .navigationTitle("Outside reply")
+         .navigationBarTitleDisplayMode(.inline)
+         .toolbar {
+-            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+-            ToolbarItem(placement: .confirmationAction) {
+-                Button("Save note") {
+-                    guard let choice, let channel else { return }
+-                    do { try store.addReply(jobID: jobID, versionID: version.id, choice: choice, channel: channel, note: note); dismiss() }
+-                    catch { self.error = ErrorMessage(error, title: "Note not saved") }
+-                }.disabled(choice == nil || channel == nil || !confirmed || note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || note.count > 4_000)
++            ToolbarItem(placement: .cancellationAction) {
++                Button("Cancel") { if hasEdits { showDiscard = true } else { dismiss() } }
++                    .accessibilityIdentifier("reply.cancel")
+             }
+         }
+-        .interactiveDismissDisabled(!note.isEmpty || choice != nil)
++        .scrollDismissesKeyboard(.interactively)
++        .safeAreaInset(edge: .bottom) {
++            VStack(spacing: 8) {
++                if !canSave {
++                    Text("Choose a reply and channel, add a note, then confirm the exact version.")
++                        .font(.footnote).foregroundStyle(.secondary)
++                        .frame(maxWidth: .infinity, alignment: .leading)
++                }
++                Button { saveNote() } label: {
++                    Text("Save note").frame(maxWidth: .infinity)
++                }
++                    .buttonStyle(ReceiptPrimaryButtonStyle())
++                    .disabled(!canSave)
++                    .accessibilityIdentifier("reply.save")
++            }
++            .padding(.horizontal, 16).padding(.vertical, 8).background(.bar)
++        }
++        .interactiveDismissDisabled(hasEdits)
++        .confirmationDialog("Discard this unsaved note?", isPresented: $showDiscard, titleVisibility: .visible) {
++            Button("Discard note", role: .destructive) { dismiss() }
++                .accessibilityIdentifier("reply.discard.confirm")
++        } message: { Text("No outside reply will be saved. The frozen version and earlier notes will stay unchanged.") }
+         .alert(item: $error) { item in Alert(title: Text(item.title), message: Text(item.detail), dismissButton: .default(Text("Keep editing"))) }
+     }
++
++    private func saveNote() {
++        guard canSave, let choice, let channel else { return }
++        do {
++            try store.addReply(jobID: jobID, versionID: version.id, choice: choice, channel: channel, note: note)
++            dismiss()
++        } catch { self.error = ErrorMessage(error, title: "Note not saved") }
++    }
+ }
+--- baseline/App/Design/ReceiptDesign.swift
++++ current/App/Design/ReceiptDesign.swift
+@@ -3,6 +3,8 @@
+ 
+ enum ReceiptDesign {
+     static let accent = Color("AccentColor")
++    static let controlHeight: CGFloat = 44
++    static let sectionRadius: CGFloat = 16
+ }
+ 
+ struct Notice: View {
+@@ -16,7 +18,7 @@
+         }
+         .frame(maxWidth: .infinity, alignment: .leading)
+         .padding(16)
+-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
++        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: ReceiptDesign.sectionRadius))
+         .accessibilityElement(children: .combine)
+     }
+ }
+@@ -35,6 +37,62 @@
+     }
+ }
+ 
++/// Persistent visible labels survive filled fields, editing and large text settings.
++/// Native text styles and controls remain responsible for Dynamic Type and input behavior.
++struct ReceiptInput: View {
++    let title: String
++    let prompt: String
++    @Binding var text: String
++    var lines: ClosedRange<Int> = 1...1
++    var limit: Int? = nil
++    let identifier: String
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 8) {
++            Text(title).font(.subheadline.weight(.medium))
++                .accessibilityHidden(true) // The input repeats this exact label for VoiceOver.
++            Group {
++                if lines.upperBound == 1 {
++                    TextField(prompt, text: $text)
++                } else {
++                    TextField(prompt, text: $text, axis: .vertical).lineLimit(lines)
++                }
++            }
++                .font(.body)
++                .frame(minHeight: ReceiptDesign.controlHeight)
++                .accessibilityLabel(title)
++                .accessibilityIdentifier(identifier)
++            if let limit {
++                Text(text.count > limit
++                     ? "\(text.count) / \(limit) characters. Remove \(text.count - limit) to save."
++                     : "\(text.count) / \(limit) characters")
++                    .font(.caption)
++                    .foregroundStyle(text.count > limit ? Color.red : Color.secondary)
++            }
++        }
++        .padding(.vertical, 4)
++    }
++}
++
++/// Uses the standard Button interaction while keeping foreground contrast explicit in
++/// both asset modes. No custom gesture or motion competes with native navigation.
++struct ReceiptPrimaryButtonStyle: ButtonStyle {
++    @Environment(\.isEnabled) private var isEnabled
++
++    func makeBody(configuration: Configuration) -> some View {
++        configuration.label
++            .font(.headline)
++            .multilineTextAlignment(.center)
++            .fixedSize(horizontal: false, vertical: true)
++            .padding(.horizontal, 16)
++            .padding(.vertical, 12)
++            .frame(minHeight: 48)
++            .foregroundStyle(Color("OnAccentColor"))
++            .background(ReceiptDesign.accent, in: RoundedRectangle(cornerRadius: 12))
++            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.4)
++    }
++}
++
+ struct ErrorMessage: Identifiable {
+     let id = UUID()
+     let title: String
+--- baseline/UITests/ScopeReceiptUITests.swift
++++ current/UITests/ScopeReceiptUITests.swift
+@@ -2,49 +2,156 @@
+ 
+ final class ScopeReceiptUITests: XCTestCase {
+     @MainActor func testCreateFreezeRecordReplyAndDelete() throws {
++        let app = launchApp()
++        openSyntheticReview(in: app, reference: "SYNTHETIC-27")
++        let revisedAmount = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "USD 265.00")).firstMatch
++        scrollTo(revisedAmount, in: app) // QuotedAmount combines its caption and value; List content can be offscreen.
++        XCTAssertTrue(revisedAmount.exists)
++        app.buttons["review.freeze"].tap()
++        XCTAssertTrue(app.buttons["version.export"].waitForExistence(timeout: 5))
++        let reply = app.buttons["version.reply"]
++        scrollTo(reply, in: app)
++        reply.tap()
++        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Not independently verified")).firstMatch.waitForExistence(timeout: 5))
++        let choice = app.buttons["reply.choice"]
++        let channel = app.buttons["reply.channel"]
++        XCTAssertTrue(choice.waitForExistence(timeout: 5))
++        XCTAssertTrue(channel.exists)
++        XCTAssertTrue(choice.label.contains("Choose explicitly") || (choice.value as? String) == "Choose explicitly")
++        XCTAssertTrue(channel.label.contains("Choose channel") || (channel.value as? String) == "Choose channel")
++        XCTAssertFalse(app.buttons["reply.save"].isEnabled)
++        choice.tap()
++        app.buttons["Additional work requested"].tap()
++        channel.tap()
++        app.buttons["Phone call"].tap()
++        let note = app.descendants(matching: .any).matching(identifier: "reply.note").firstMatch
++        scrollTo(note, in: app)
++        note.tap()
++        note.typeText("Synthetic phone reply recorded by the operator")
++        XCTAssertFalse(app.buttons["reply.save"].isEnabled, "A written note must not bypass exact-version confirmation")
++        let confirmation = app.switches["reply.confirm-version"]
++        scrollTo(confirmation, in: app)
++        confirmation.tap()
++        let saveNote = app.buttons["reply.save"]
++        XCTAssertTrue(saveNote.isEnabled)
++        saveNote.tap()
++        XCTAssertTrue(app.staticTexts["Synthetic phone reply recorded by the operator"].firstMatch.waitForExistence(timeout: 5))
++        app.buttons["version.close"].tap()
++        app.buttons["editor.close"].tap()
++        app.staticTexts["SYNTHETIC-27"].firstMatch.tap()
++        app.buttons["job.actions"].tap()
++        app.buttons["job.delete.open"].tap()
++        app.buttons["Cancel"].tap()
++        XCTAssertTrue(app.staticTexts["SYNTHETIC-27"].firstMatch.exists)
++        app.buttons["job.actions"].tap()
++        app.buttons["job.delete.open"].tap()
++        app.buttons["job.delete.confirm"].tap()
++        XCTAssertTrue(app.buttons["jobs.new.empty"].waitForExistence(timeout: 5))
++        XCTAssertFalse(app.staticTexts["SYNTHETIC-27"].exists)
++    }
++
++    @MainActor func testNewSavedRequestIsRevealedWhenStartedFromArchived() {
++        let app = launchApp()
++        let visibility = app.segmentedControls["jobs.visibility"]
++        visibility.buttons["Archived"].tap()
++        createSavedDraft(in: app, reference: "VISIBLE-AFTER-ARCHIVE")
++        XCTAssertTrue(app.staticTexts["VISIBLE-AFTER-ARCHIVE"].firstMatch.waitForExistence(timeout: 5))
++        XCTAssertTrue(visibility.buttons["Active"].isSelected)
++    }
++
++    @MainActor func testCancelingUnsavedRequestPreservesArchivedFilter() {
++        let app = launchApp()
++        let visibility = app.segmentedControls["jobs.visibility"]
++        visibility.buttons["Archived"].tap()
++        app.buttons["jobs.new.toolbar"].tap()
++        XCTAssertTrue(app.textFields["editor.reference"].waitForExistence(timeout: 5))
++        app.buttons["editor.close"].tap()
++        XCTAssertTrue(app.buttons["jobs.show-active"].waitForExistence(timeout: 5))
++        XCTAssertTrue(visibility.buttons["Archived"].isSelected)
++    }
++
++    @MainActor func testNewSavedRequestClearsNonmatchingSearch() {
++        let app = launchApp()
++        app.swipeDown() // Reveal the native searchable field if initially collapsed.
++        let search = app.searchFields.firstMatch
++        XCTAssertTrue(search.waitForExistence(timeout: 5))
++        search.tap()
++        search.typeText("never-matches-this-request")
++        if app.keyboards.buttons["Search"].exists { app.keyboards.buttons["Search"].tap() }
++        createSavedDraft(in: app, reference: "REVEALED-NEW-REQUEST")
++        XCTAssertTrue(app.staticTexts["REVEALED-NEW-REQUEST"].firstMatch.waitForExistence(timeout: 5))
++        XCTAssertFalse(app.staticTexts["No matching jobs"].exists)
++    }
++
++    @MainActor func testOutsideReplyCancelRequiresExplicitDiscard() {
++        let app = launchApp()
++        openSyntheticReview(in: app, reference: "NOTE-DISCARD")
++        app.buttons["review.freeze"].tap()
++        let reply = app.buttons["version.reply"]
++        XCTAssertTrue(app.buttons["version.export"].waitForExistence(timeout: 5))
++        scrollTo(reply, in: app)
++        reply.tap()
++        let note = app.descendants(matching: .any).matching(identifier: "reply.note").firstMatch
++        scrollTo(note, in: app)
++        note.tap()
++        note.typeText("Unsaved operator note")
++        app.buttons["reply.cancel"].tap()
++        XCTAssertTrue(app.buttons["reply.discard.confirm"].waitForExistence(timeout: 5))
++        app.buttons["Cancel"].tap()
++        XCTAssertTrue(note.exists, "Canceling the discard must leave the editing buffer intact")
++        XCTAssertEqual(note.value as? String, "Unsaved operator note")
++        app.buttons["reply.cancel"].tap()
++        app.buttons["reply.discard.confirm"].tap()
++        XCTAssertTrue(app.buttons["version.export"].waitForExistence(timeout: 5))
++        XCTAssertFalse(app.staticTexts["Unsaved operator note"].exists)
++    }
++
++    @MainActor func testHelpExplainsNoRemoteApprovalAndNoDataUpload() {
++        let app = launchApp()
++        app.buttons["jobs.help"].tap()
++        XCTAssertTrue(app.staticTexts["Local-only Stage A"].waitForExistence(timeout: 5))
++        XCTAssertTrue(app.staticTexts["No remote approval service"].exists)
++    }
++
++    @MainActor private func launchApp() -> XCUIApplication {
+         let app = XCUIApplication()
+         app.launchArguments = ["--uitest-memory"]
+         app.launch()
+-        app.buttons["New request"].tap()
+-        let reference = app.textFields["Job reference"]
+-        XCTAssertTrue(reference.waitForExistence(timeout: 5))
+-        reference.tap(); reference.typeText("SYNTHETIC-27")
+-        let example = app.buttons["Use synthetic example"]
++        XCTAssertTrue(app.buttons["jobs.new.toolbar"].waitForExistence(timeout: 5))
++        return app
++    }
++
++    @MainActor private func createSavedDraft(in app: XCUIApplication, reference: String) {
++        app.buttons["jobs.new.toolbar"].tap()
++        let input = app.textFields["editor.reference"]
++        XCTAssertTrue(input.waitForExistence(timeout: 5))
++        input.tap()
++        input.typeText(reference)
++        app.buttons["editor.save"].tap()
++        XCTAssertTrue(app.staticTexts["Saved on this device"].firstMatch.waitForExistence(timeout: 5))
++        app.buttons["editor.close"].tap()
++    }
++
++    @MainActor private func openSyntheticReview(in app: XCUIApplication, reference: String) {
++        app.buttons["jobs.new.toolbar"].tap()
++        let input = app.textFields["editor.reference"]
++        XCTAssertTrue(input.waitForExistence(timeout: 5))
++        input.tap()
++        input.typeText(reference)
++        let example = app.buttons["editor.example.open"]
+         scrollTo(example, in: app)
+         example.tap()
+-        app.buttons.matching(identifier: "Use synthetic example").lastMatch.tap()
+-        app.buttons["Save draft"].tap()
+-        app.buttons["Review & freeze"].tap()
+-        XCTAssertTrue(app.staticTexts["USD 265.00"].firstMatch.waitForExistence(timeout: 5))
+-        app.buttons["Freeze local version"].tap()
+-        XCTAssertTrue(app.staticTexts["Frozen locally"].firstMatch.waitForExistence(timeout: 5))
+-        scrollTo(app.buttons["Record outside reply"], in: app)
+-        app.buttons["Record outside reply"].tap()
+-        XCTAssertTrue(app.staticTexts["Not independently verified"].firstMatch.exists)
+-        app.buttons["Cancel"].tap()
+-        app.buttons["Close"].tap()
+-        app.buttons["Close"].tap()
+-        app.staticTexts["SYNTHETIC-27"].firstMatch.tap()
+-        app.buttons["Job actions"].tap()
+-        app.buttons["Delete job"].tap()
+-        app.buttons["Cancel"].tap()
+-        XCTAssertTrue(app.staticTexts["SYNTHETIC-27"].firstMatch.exists)
++        app.buttons["editor.example.confirm"].tap()
++        app.buttons["editor.save"].tap()
++        app.buttons["editor.review"].tap()
++        XCTAssertTrue(app.buttons["review.freeze"].waitForExistence(timeout: 5))
+     }
+ 
+     @MainActor private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
+-        for _ in 0..<12 {
++        for _ in 0..<16 {
+             if element.exists && element.isHittable { return }
+             app.swipeUp()
+         }
+         XCTAssertTrue(element.isHittable, "Expected control did not become hittable")
+     }
+-
+-    @MainActor func testHelpExplainsNoRemoteApprovalAndNoDataUpload() {
+-        let app = XCUIApplication()
+-        app.launchArguments = ["--uitest-memory"]
+-        app.launch()
+-        app.buttons["Help & privacy"].tap()
+-        XCTAssertTrue(app.staticTexts["Local-only Stage A"].waitForExistence(timeout: 5))
+-        XCTAssertTrue(app.staticTexts["No remote approval service"].exists)
+-    }
+ }
+--- baseline/scripts/verify.sh
++++ current/scripts/verify.sh
+@@ -6,11 +6,17 @@
+   set +u; source "$HOME/.local/share/swiftly/env.sh"; set -u
+ fi
+ mkdir -p evidence/build
++python3 scripts/record_portable_run.py start
++trap 'code=$?; if [[ $code -ne 0 ]]; then python3 scripts/record_portable_run.py fail; fi' EXIT
+ swift --version | tee evidence/build/swift-version.txt
+ swift test 2>&1 | tee evidence/build/swift-test.log
+ swift build -c release 2>&1 | tee evidence/build/swift-release.log
+ xcodegen generate 2>&1 | tee evidence/build/xcodegen.log
+ find App NativeTests UITests -name '*.swift' -print0 | xargs -0 swiftc -frontend -parse > evidence/build/apple-syntax.log 2>&1
+ python3 scripts/check_configuration.py
++python3 scripts/check_ui_contracts.py | tee evidence/build/ui-contract-checks.json
++python3 scripts/check_design_artifact.py | tee evidence/build/design-structure-checks.json
+ python3 research-models/economics.py > evidence/build/economics-check.json
++python3 scripts/record_portable_run.py finish
++python3 research-models/verify_package.py
+ printf '\nPortable checks complete. Apple parsing above is SYNTAX ONLY. Native compilation/device QA NOT RUN.\n'
+--- baseline/docs/engineering/build-ledger.md
++++ current/docs/engineering/build-ledger.md
+@@ -10,3 +10,18 @@
+ - Portable RED→GREEN: core money/snapshots/provenance suite12 tests, file durability/relaunch suite brings total17, import-session stale/cancel regression brings total19. Compilation errors for missing types captured in corresponding *-red.log; actual green Swift runs captured separately.
+ - Native persistence/UI tests authored before implementation but cannot execute without Apple SDK. XcodeGen project generated; all Apple source parses with Swift frontend (syntax only).
+ - Ruling: cancel is available while a cloud/photo provider is loading; file preparation itself completes atomically before dismissal. Stable import IDs prevent a late canceled load from clearing a newer import. Portable tests pin this race.
++
++## UI/UX continuation and corrections — 2026-12-23T21:32:26.145844+07:00
++
++- Canonical `avery-apple` and reference files were found; earlier absence statements were discovery errors, not current limits. Live FigCraft MCP is operational.
++- Applied native-source form/cancellation/reveal/provenance fixes, explicit primary foreground assets and six authored UI scenarios. One completed independent review supplied two fixed findings; later changes received parent self-review.
++- Delivered 28 light + 28 dark linked preset states, three adaptive specimens, component library and PNGs. Saved/reopened final native master and matched copy bytes; no missing font families, none embedded.
++- Current verification is `scripts/verify.sh` plus `research-models/verify_package.py`. The previous no-scaffold checker and its results remain historical; no claim of iOS SDK/runtime success.
++- [Design coverage](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/design-coverage.md), [review/failure ledger](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/reviews/ui-review.md), [implementation verification](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/evidence/implementation-verification.json).
++
++## Final continuation verification — 2026-12-23T21:42:04.429787+07:00
++
++- Final stable portable run: 25 tests / five suites, portable release build, generated Xcode project, syntax-only Apple parsing, configuration/UI/design/package checks pass. The XCTest zero-test header is not the Swift Testing result; the log separately records all 25 passing tests.
++- Parent self-review also repaired the quoted-amount UI-test selector/scroll assumption. Native XCTest/UI tests remain NOT RUN.
++- Exact immutable-baseline comparison saved; no Git history was invented. Design master/delivery hashes still match.
++- Actual FigCraft export preview/render delivered inline. Native SDK/device/accessibility gates remain open; no release-ready claim or external distribution.
+--- baseline/docs/engineering/skills-and-tools.md
++++ current/docs/engineering/skills-and-tools.md
+@@ -1,11 +1,27 @@
+-# Applied skills and tool limits
++# Applied skills, references and tool limits
+ 
+-Applicable locally installed skills used: writing-plans, executing-plans/test-driven-development, Apple Design, Avery design-system, Avery UI/UX, Avery absolute rules, SwiftUI Pro and Swift Testing Expert. The local skill root is `~/.agents/skills` → `~/.xingchi/skill-index`.
++Updated 2026-12-23T21:32:26.145844+07:00; this corrects earlier tool-discovery notes rather than rewriting historical planning evidence.
+ 
+-The exact `/avery-apple` skill was not found. Avery's entrypoints exist, but their referenced gate/routing files are missing in this installation; no claim those references executed. Native platform conventions override web-specific layout/motion recipes.
++## Applied guidance
+ 
+-Used tools: shell/filesystem, existing Swiftly Swift6.4.2, XcodeGen2.49.0, Python/offline model checks, two bounded native-adapter implementation agents and one fresh independent read-only source reviewer. Used official Apple DocC JSON after web search returned empty output and Context7 reported quota exceeded. No dependency/framework was added to compensate. No Mac is linked in T3. No Apple SDK/xcodebuild/native device runtime is available.
++Read the Apple Design skill, the three installed Avery foundation entrypoints (`avery-design-absolute-rules`, `avery-design-system`, `avery-uiux`), FigCraft UI/UX execution guidance and the canonical **avery-apple** entrypoint. The exact Apple skill exists at `/home/kiki/.claude/skills/avery-apple/SKILL.md` (canonical workspace target); it was missed by the flattened `~/.agents/skills` inventory earlier. Several reference files also exist in the canonical workspace despite being absent beside the flattened index copies.
+ 
+-HTML preview/render is used only for an explicitly labeled implementation/specimen overview—not a screenshot of a running iPhone app. No server needed. Unrelated MCP tools (billing, accounts, Blender/model generation, deploy, external notifications) were not invoked just to meet a tool-count request; they are not needed for this scope and may have costs/side effects.
++Canonical Avery workflow/readiness, code-first routing, gates/troubleshooting, typography/layout and mistake-prevention references informed this continuation. Native platform conventions override incompatible universal web/font/motion recipes. No managed skill, provider config, hook or other agent project was edited.
+ 
+-The original ten research workstreams were complete and were not restarted. Actual provider token/billing events were not exposed; usage and charges are unknown, not zero and not invented.
++- [Companion consultation](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/evidence/ui-review/avery-skill-consultation.json): inventory purpose/scope/trigger review, not execution of every workflow.
++- [Public reference consultation](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/evidence/ui-review/avery-resource-consultation.json): all 447 catalog/guide URLs received one bounded public GET. 378 readable excerpts, 58 limited responses, 9 HTTP failures and 2 failed accesses. **Excerpts/statuses are not full-document reading, live UI testing or asset-license clearance.** Historical catalog observations remain separate.
++- [Selected current Apple API records](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/evidence/ui-review/apple-doc-checks.json): ButtonStyle, isEnabled and TextField. These check documentation presence/guidance, not app compilation.
++
++Only matching engineering/design guidance was applied. “Every skill/tool executed” would be false and would introduce unrelated workflows. The exact all-resources/full-runtime Avery acceptance is **not certified** by URL counts. No external web/React component, paid asset, custom font file or animation library was added.
++
++## Actual tooling
++
++Shell/filesystem, Swiftly Swift 6.4.2, XcodeGen 2.49, Python/Pillow offline artifact checks, and **live FigCraft MCP** were used. FigCraft native batches edited frames/components/variables/links; native save/reopen and final PNG exports succeeded. Historical statements that FigCraft was unavailable do not describe the current session.
++
++The continuation inherited one completed bounded read-only code review (two findings fixed); it did not restart research agents. The local code-review-graph MCP named by `/home/kiki/AGENTS.md` is not exposed in this toolset; source inspection and tests were used instead. Context7 quota had been exceeded; web.run returned no usable content for bounded Apple queries, so exact official DocC records were fetched directly. No inference of a search result or successful native API use is made from that access.
++
++Linux has no Xcode/Apple SDK/iOS simulator/runtime. Native unit/UI tests, SwiftUI/UIKit/SwiftData compilation, camera/share/PDF behavior, locked-device protection, backup/restore and VoiceOver/Dynamic Type remain unverified. See the [native runbook](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/validation/native-qa-runbook.md).
++
++The gallery/inline visual uses actual FigCraft exports labeled **design companion, not native iOS screenshots**. No server, publication, deployment, analytics, billing, account mutation, purchase or outreach was performed. Unrelated MCP services were not invoked for tool-count theater.
++
++No provider token/billing events were exposed. Usage and actual charges are unknown, not zero; no estimates substituted for billing.
+--- baseline/docs/validation/native-qa-runbook.md
++++ current/docs/validation/native-qa-runbook.md
+@@ -14,7 +14,7 @@
+ - JobStoreWriteFailureTests: read-only DB write rejected without an invented saved job.
+ - MediaTests: still encodings/orientations, exact limits, unsupported/corrupt/animated media, metadata removal, no-overwrite paths, camera cancellation/fallback.
+ - ReceiptPDFTests: long text/Unicode/multi-page, selected photos, missing/corrupt media failures, JSON/provenance and safe protected publication/image exports.
+-- ScopeReceiptUITests: synthetic create/review/freeze/history, outside-note labeling, cancellation and help. UI tests are authored scenarios, not observed passing behavior.
++- ScopeReceiptUITests: six authored scenarios: synthetic create → review → freeze → explicit outside-reply save → cancel/confirm deletion; saved creation from Archived; unsaved creation preserves Archived; saved creation clears nonmatching search; outside-note discard preserves buffer until confirmed; help/local-only meaning. UI tests are not observed passing behavior. Native menu pickers, combined accessibility labels, keyboard avoidance and search-active navigation need exact SDK/runtime checks.
+ 
+ ## Manual simulator/device matrix
+ 1. At default, largest accessibility text and 320pt-like compact content width, light/dark, Increase Contrast, Reduce Motion/Transparency and RTL: all labels/amounts/options readable; controls44pt; no gesture-only deletion; keyboard dismissal; VoiceOver order and choice clarity.
+--- baseline/README.md
++++ current/README.md
+@@ -4,7 +4,7 @@
+ 
+ **Status: approved Stage A implemented as native iOS source. Portable Swift tests pass; Xcode project generates. Native iOS compilation, simulator/device execution and release readiness are NOT verified on this Linux host.** This is not a shipped app or proven profitable business.
+ 
+-Project location: `/home/kiki/appleDev/IOS/ScopeReceipt/` (the requested `~/appleDev/IOS/<new project>/`). Separate from Afterkeep; no Afterkeep code has been repurposed.
++Project location: `/home/kiki/Developments/appleDev/IOS/ScopeReceipt/`. The compatibility symlink `/home/kiki/appleDev/IOS/ScopeReceipt` points here. Separate from Afterkeep; no Afterkeep code has been repurposed.
+ 
+ ## Implemented Stage A
+ - Local jobs, editable drafts, archive/search, synthetic sample and explicit saves.
+@@ -21,16 +21,25 @@
+ ## Run the portable verification here
+ 
+ ```sh
+-cd /home/kiki/appleDev/IOS/ScopeReceipt
++cd /home/kiki/Developments/appleDev/IOS/ScopeReceipt
+ ./scripts/verify.sh
+ ```
+ 
+-Uses the existing Swiftly Swift 6.4.2 toolchain when `swift` is not on PATH. Runs actual portable tests/release compilation, Xcode generation, Apple-source **syntax-only parsing**, configuration/preservation checks and deterministic research-model arithmetic. No iOS execution is inferred.
++Uses the existing Swiftly Swift 6.4.2 toolchain when `swift` is not on PATH. Runs actual portable tests/release compilation, Xcode generation, Apple-source **syntax-only parsing**, configuration/preservation checks, static UI/design contracts and deterministic research-model arithmetic. A hash-bound run receipt prevents old logs from being mistaken for verification of changed source. No iOS execution is inferred.
+ 
+-- [Implementation verification](/home/kiki/appleDev/IOS/ScopeReceipt/evidence/implementation-verification.json)
+-- [Portable test log](/home/kiki/appleDev/IOS/ScopeReceipt/evidence/build/swift-test.log)
+-- [Configuration checks](/home/kiki/appleDev/IOS/ScopeReceipt/evidence/build/configuration-checks.json)
+-- [Acceptance matrix](/home/kiki/appleDev/IOS/ScopeReceipt/docs/validation/acceptance-matrix.md)
++- [Implementation verification](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/evidence/implementation-verification.json)
++- [Portable test log](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/evidence/build/swift-test.log)
++- [Configuration checks](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/evidence/build/configuration-checks.json)
++- [Acceptance matrix](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/validation/acceptance-matrix.md)
++
++## UI/UX design and review
++
++- [Editable FigCraft design](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/ScopeReceipt-UI.figcraft): 28 light states, 28 dark counterparts, three compact/enlarged-text specimens and reusable components.
++- [Design gallery](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/design-gallery.html) and [coverage / intentional limits](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/design-coverage.md).
++- [Source review and fixes](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/reviews/ui-review.md).
++- Persistent form labels, inline amount errors, saved/unsaved feedback, safe cancellation, accessible control IDs and an explained bottom Save note action are implemented in SwiftUI source.
++
++These are source and static design deliverables—not iOS screenshots, a running presenter, or a claim that native accessibility/UI tests passed.
+ 
+ ## Build on an actual Mac
+ 
+@@ -49,12 +58,12 @@
+ 
+ ## Architecture & build record
+ 
+-- [Approved design (historical proposal text retained)](/home/kiki/appleDev/IOS/ScopeReceipt/docs/superpowers/specs/2026-12-23-scopereceipt-design.md)
+-- [Implementation plan](/home/kiki/appleDev/IOS/ScopeReceipt/docs/superpowers/plans/2026-12-23-stage-a-implementation.md)
+-- [Integration contract](/home/kiki/appleDev/IOS/ScopeReceipt/docs/engineering/interfaces.md)
+-- [Build ledger / decisions](/home/kiki/appleDev/IOS/ScopeReceipt/docs/engineering/build-ledger.md)
+-- [Native QA runbook](/home/kiki/appleDev/IOS/ScopeReceipt/docs/validation/native-qa-runbook.md)
+-- [Architecture notes](/home/kiki/appleDev/IOS/ScopeReceipt/docs/engineering/architecture.md)
++- [Approved design (historical proposal text retained)](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/superpowers/specs/2026-12-23-scopereceipt-design.md)
++- [Implementation plan](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/superpowers/plans/2026-12-23-stage-a-implementation.md)
++- [Integration contract](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/engineering/interfaces.md)
++- [Build ledger / decisions](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/engineering/build-ledger.md)
++- [Native QA runbook](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/validation/native-qa-runbook.md)
++- [Architecture notes](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/engineering/architecture.md)
+ 
+ SwiftData stores schema-versioned aggregates with explicit saves/rollback; image bytes live separately behind a journal. Job deletion commits a cleanup tombstone before removing files. No automatic store reset. Complete OS file protection is configured, not a custom encryption scheme. Native backup/restore and locked-device behavior remain unverified.
+ 
+@@ -64,12 +73,12 @@
+ 
+ The ten-stream study is complete; it was not restarted. Research supports a **bounded validation experiment**, not market whitespace or guaranteed profitability. Proposed USD19/month pricing is unvalidated and **no billing is implemented**. Base modeled first-year results after recurring founder labor are negative; the acquisition-recovery gate fails under current assumptions.
+ 
+-- [Focused research](/home/kiki/appleDev/IOS/ScopeReceipt/docs/research/research-brief.md)
+-- [Sources](/home/kiki/appleDev/IOS/ScopeReceipt/docs/research/sources.md)
+-- [Economics](/home/kiki/appleDev/IOS/ScopeReceipt/docs/research/economics.md)
+-- [Validation / stop criteria](/home/kiki/appleDev/IOS/ScopeReceipt/docs/validation/validation-protocol.md)
++- [Focused research](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/research/research-brief.md)
++- [Sources](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/research/sources.md)
++- [Economics](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/research/economics.md)
++- [Validation / stop criteria](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/validation/validation-protocol.md)
+ - [Original all-ten report](/home/kiki/Developments/appleDev/research/ios-opportunities-2026-12-23/deliverables/deep-research-ios-app-opportunities-2026-12-23.md)
+ 
+ No interviews, real client records, field trials, purchases, accounts, deployment, payments, campaigns or outreach were performed. Firecrawl was unavailable. Context7 quota was exceeded; official Apple DocC JSON was retrieved directly for bounded API checks. Actual provider token/billing totals were not exposed and are not invented.
+ 
+-Historical planning evidence is preserved separately: [planning verification](/home/kiki/appleDev/IOS/ScopeReceipt/evidence/planning-verification.json). Its no-scaffold assertions describe the earlier stage, not the current source tree.
++Historical planning evidence is preserved separately: [planning verification](/home/kiki/Developments/appleDev/IOS/ScopeReceipt/evidence/planning-verification.json). Its no-scaffold assertions describe the earlier stage, not the current source tree.

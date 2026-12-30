@@ -1,0 +1,412 @@
+{
+  "project": "ScopeReceipt (working name)",
+  "as_of": "2026-12-23",
+  "timezone": "Asia/Jakarta",
+  "classification": "Focused follow-up to completed ten-stream study, not a new market census or demand validation.",
+  "sources": [
+    {
+      "id": "SR01",
+      "title": "ServiceM8 USA pricing",
+      "publisher": "ServiceM8",
+      "url": "https://www.servicem8.com/us/pricing",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "vendor_offer",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "Free USD0/month for one user and 30 new jobs/month. Origin pricing-grid HTML shows photos, quote options, online acceptance and remote signatures checked in all five plan columns, including Free.",
+      "limitations": "Advertised table mapping, not hands-on entitlement/behavior or checkout verification. Job and messaging allowances apply.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:03.878675+07:00",
+        "status": 200,
+        "final_url": "https://www.servicem8.com/us/pricing",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes_read": 231779,
+        "body_sha256": "60d2cd7fcdad6f79bb4dcf9694d5b22a25dc42e0c43a7aa0ec3a6231794361ed",
+        "truncated_at_limit": false,
+        "text_checks": {
+          "30 Jobs": true,
+          "Prices are in USD": true,
+          "Quote Options": true,
+          "Online Quote Acceptance": true
+        },
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      },
+      "additional_evidence_path": "/home/kiki/appleDev/IOS/ScopeReceipt/evidence/servicem8-feature-audit.json"
+    },
+    {
+      "id": "SR02",
+      "title": "Maidily pricing",
+      "publisher": "Maidily",
+      "url": "https://www.maidily.com/pricing/",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "vendor_offer",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "Advertises Free at 10 jobs/month, Start USD29/month at 50 jobs, Grow USD49/month at 150 jobs; unlimited users.",
+      "limitations": "Monthly versus annual billing and job packs matter. Revised-scope feature tier is not established.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:03.879402+07:00",
+        "status": 200,
+        "final_url": "https://www.maidily.com/pricing/",
+        "content_type": "text/html",
+        "bytes_read": 85054,
+        "body_sha256": "00e011778c037632baa17d996f1fbda884d74f193a2d2c77a26506007cdc9cf1",
+        "truncated_at_limit": false,
+        "text_checks": {
+          "10 jobs/month": true,
+          "50 jobs": true,
+          "Two-way": true
+        },
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR03",
+      "title": "Maidily specialty cleaning",
+      "publisher": "Maidily",
+      "url": "https://www.maidily.com/solutions/specialty-cleaning/",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "vendor_workflow_claim",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "Advertises arrival/before-after photos and sending a revised quote for customer approval when scope expands.",
+      "limitations": "Overlapping advertised capability, not hands-on verification or proof of retention, revenue or demand.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:03.879872+07:00",
+        "status": 200,
+        "final_url": "https://www.maidily.com/solutions/specialty-cleaning/",
+        "content_type": "text/html",
+        "bytes_read": 67801,
+        "body_sha256": "1de41cb4fe6f80c2907487276ec6183d6b9938f01821e860fe684e20e2056e63",
+        "truncated_at_limit": false,
+        "text_checks": {
+          "Before Photos on Arrival": true,
+          "Adjust Scope as Needed": true,
+          "revised quote": true
+        },
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR04",
+      "title": "eMaids Service Agreement",
+      "publisher": "eMaids",
+      "url": "https://emaidsinc.com/eMaids%20ServiceAgreement.pdf",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "operator_document",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "Describes photos to assess additional cleaning time and notifying clients of scope/rate changes. Its photo-use policy stresses confidentiality.",
+      "limitations": "A franchised operator document is not a representative solo-buyer sample. It does not authorize ScopeReceipt or any outside service to receive client photos.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:03.880385+07:00",
+        "status": 200,
+        "final_url": "https://emaidsinc.com/eMaids%20ServiceAgreement.pdf",
+        "content_type": "application/pdf",
+        "bytes_read": 151113,
+        "body_sha256": "f670d32510c4357bd1a8af3b47e935ff613efdd3b97ae16b27a087111a7216a7",
+        "truncated_at_limit": false,
+        "text_checks": {},
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR05",
+      "title": "Pre-Sale & Listing Cleaning in Nashville",
+      "publisher": "Maid Cleaning Nashville",
+      "url": "https://www.maidcleaningnashville.com/pre-sale-house-cleaning-nashville/",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "operator_workflow_claim",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "Defines normal-condition base scope separately from extras and approved condition-based charges.",
+      "limitations": "Self-published operator marketing; no measured exception frequency, loss amount or software budget. Fresh extraction was partial.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:04.195417+07:00",
+        "status": 200,
+        "final_url": "https://www.maidcleaningnashville.com/pre-sale-house-cleaning-nashville/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes_read": 263102,
+        "body_sha256": "e7d9a3e9dbb3317501e82b32e47a72d289aea8e7593a1f44b4b403ab0cf10261",
+        "truncated_at_limit": false,
+        "text_checks": {
+          "approved condition-based charges": true,
+          "normal cleaning conditions": true
+        },
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR06",
+      "title": "Preserving model data across launches",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/documentation/swiftdata/preserving-your-apps-model-data-across-launches",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "official_api",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "SwiftData supplies model persistence, model containers and contexts, including explicit save.",
+      "limitations": "Does not guarantee atomicity with app-managed image files or remove the need for migration/crash tests.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:04.324802+07:00",
+        "status": 200,
+        "final_url": "https://developer.apple.com/documentation/swiftdata/preserving-your-apps-model-data-across-launches",
+        "content_type": "text/html",
+        "bytes_read": 19257,
+        "body_sha256": "a98e4364c6ae884318474e7a747fd326ea96de9ad1978914b3c1a17b227c4573",
+        "truncated_at_limit": false,
+        "text_checks": {},
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR07",
+      "title": "Bringing Photos picker to your SwiftUI app",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/documentation/photokit/bringing-photos-picker-to-your-swiftui-app",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "official_api",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "PhotosPicker assets load asynchronously; cloud-only assets can fail offline. File-based loading is recommended for large assets.",
+      "limitations": "A selected placeholder is not yet a durable imported photo. No local native execution performed.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:04.372027+07:00",
+        "status": 200,
+        "final_url": "https://developer.apple.com/documentation/photokit/bringing-photos-picker-to-your-swiftui-app",
+        "content_type": "text/html",
+        "bytes_read": 18915,
+        "body_sha256": "c1462dce3af8353582e3203f6a77640c4e22d87ee5ab76af41156052fe0c2b73",
+        "truncated_at_limit": false,
+        "text_checks": {},
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR08",
+      "title": "Selecting Photos and Videos in iOS",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/documentation/photokit/selecting-photos-and-videos-in-ios",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "official_api",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "System picker can provide selected assets without broad photo-library permission; loading and metadata have caveats.",
+      "limitations": "Camera capture permissions are separate; imported bytes may be transcoded rather than camera originals.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:04.635932+07:00",
+        "status": 200,
+        "final_url": "https://developer.apple.com/documentation/photokit/selecting-photos-and-videos-in-ios",
+        "content_type": "text/html",
+        "bytes_read": 18824,
+        "body_sha256": "9e2a650a81f012eb718b42202a73f397d61f0332b105a81fedaa045fb661dc3d",
+        "truncated_at_limit": false,
+        "text_checks": {},
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR09",
+      "title": "UIGraphicsPDFRenderer",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicspdfrenderer",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "official_api",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "UIKit provides PDF generation and multi-page drawing through UIGraphicsPDFRenderer.",
+      "limitations": "A proposed rendering engine, not tested export pagination or accessibility. Initial mistyped endpoint was excluded.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:04.841221+07:00",
+        "status": 200,
+        "final_url": "https://developer.apple.com/documentation/uikit/uigraphicspdfrenderer",
+        "content_type": "text/html",
+        "bytes_read": 18414,
+        "body_sha256": "1efb846e2cf23a0f2941afb698f42fb1bde7ea749d2da0e581f592f2251165e4",
+        "truncated_at_limit": false,
+        "text_checks": {},
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR10",
+      "title": "URLSession background configuration",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/background(withidentifier:)",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "official_api",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "Background transfers are system-managed. User force-quit cancels transfers and prevents automatic relaunch until the user reopens the app.",
+      "limitations": "No guarantee of immediate upload, receipt delivery or customer approval. Retry correctness still requires device testing.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:05.071980+07:00",
+        "status": 200,
+        "final_url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/background(withidentifier:)",
+        "content_type": "text/html",
+        "bytes_read": 19171,
+        "body_sha256": "c44c49d549a1dfbff5cd5c3f1383be3aa2d9bdd5c3f88fbde39bbc3553bd7afa",
+        "truncated_at_limit": false,
+        "text_checks": {},
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR11",
+      "title": "Xcode SDK and system requirements",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/support/xcode/",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "official_tooling",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "Xcode support is tied to supported macOS releases; the local Linux host has no verified native Apple build toolchain.",
+      "limitations": "Exact build-host Xcode/macOS versions must be recorded when a Mac is available. No version is pinned from this extraction.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:05.231393+07:00",
+        "status": 200,
+        "final_url": "https://developer.apple.com/xcode/system-requirements",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes_read": 144430,
+        "body_sha256": "9519a2fb6572498655628b894b8a5eda497da05bebb8045945103a27d6c64036",
+        "truncated_at_limit": false,
+        "text_checks": {
+          "Supported macOS Versions": true
+        },
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR12",
+      "title": "App Review Guidelines",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "official_platform_policy",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "Digital-software purchases and physical services have separate payment provisions. Beta distribution and privacy requirements also need review.",
+      "limitations": "No blanket B2B or physical-service exemption for the app subscription. Policy can change; no legal advice or App Review guarantee.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:05.319539+07:00",
+        "status": 200,
+        "final_url": "https://developer.apple.com/app-store/review/guidelines/",
+        "content_type": "text/html",
+        "bytes_read": 240879,
+        "body_sha256": "0461aafcb3fc8ee98370795c25aaab653ea5a2460421dfd65bf3055d815a9df7",
+        "truncated_at_limit": false,
+        "text_checks": {
+          "In-App Purchase": true,
+          "Goods and Services Outside of the App": true,
+          "Beta Testing": true
+        },
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR13",
+      "title": "App Store Small Business Program",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/app-store/small-business-program/",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "official_commercial_terms",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "Reduced 15% commission depends on program eligibility and enrollment.",
+      "limitations": "Not confirmed for this founder. The 30% model is stress sensitivity, not an assertion of actual commission.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:05.382376+07:00",
+        "status": 200,
+        "final_url": "https://developer.apple.com/app-store/small-business-program/",
+        "content_type": "text/html",
+        "bytes_read": 115224,
+        "body_sha256": "6c44085a21e1958b325bdfa617cc24814bfecebf43eba8f78919d51420b2c8eb",
+        "truncated_at_limit": false,
+        "text_checks": {
+          "15%": true,
+          "Associated Developer Accounts": true
+        },
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR14",
+      "title": "Offering account deletion in your app",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/support/offering-account-deletion-in-your-app/",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "official_platform_policy",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "Apps supporting account creation must support initiating account deletion in-app. Associated data and subscriptions require careful handling.",
+      "limitations": "The local-only stage creates no account; server-stage deletion and retention must be built before external operation.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:05.547576+07:00",
+        "status": 200,
+        "final_url": "https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes_read": 134699,
+        "body_sha256": "8457e18843cc64aae8a58fdd5da317943ed9f89c358f6534affe4c048f25b1bc",
+        "truncated_at_limit": false,
+        "text_checks": {
+          "initiate deletion": true,
+          "associated": true
+        },
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    },
+    {
+      "id": "SR15",
+      "title": "Testing Apple In-App Purchases with sandbox",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/documentation/storekit/testing-in-app-purchases-with-sandbox",
+      "accessed_date": "2026-12-23",
+      "source_publication_date": null,
+      "classification": "official_api_and_distribution",
+      "collection_surface": "Exa primary-page extraction; optional direct urllib transport/content-marker audit",
+      "supports": "Development and TestFlight in-app purchases use sandbox and do not establish actual payment.",
+      "limitations": "Sandbox transactions must never be counted toward the paid-customer gate.",
+      "hands_on_product_test": false,
+      "direct_audit": {
+        "attempted_at": "2026-12-23T17:27:05.563795+07:00",
+        "status": 200,
+        "final_url": "https://developer.apple.com/documentation/storekit/testing-in-app-purchases-with-sandbox",
+        "content_type": "text/html",
+        "bytes_read": 19061,
+        "body_sha256": "37b927a8420a495e6eb71f4cdb516040642e658f89961a452ce97e6214c277d1",
+        "truncated_at_limit": false,
+        "text_checks": {
+          "TestFlight": false
+        },
+        "note": "Transport/content markers only, not hands-on product verification; missing markers can mean a JavaScript shell."
+      }
+    }
+  ],
+  "excluded_attempts": [
+    {
+      "url": "https://developer.apple.com/documentation/uikit/uipdfrenderer",
+      "reason": "Mistyped class URL; did not return substantive documentation. Corrected to SR09."
+    }
+  ],
+  "tool_limitations": [
+    "Firecrawl CLI missing and FIRECRAWL_API_KEY unset; Firecrawl was not executed.",
+    "Context7 resolve returned monthly quota exceeded. Official Apple pages used instead.",
+    "web.run calls returned no usable source text in this continuation; Exa/Tavily primary extraction used.",
+    "Tavily guideline query initially returned only introductory content; not counted as payment-section verification."
+  ],
+  "prior_study_root": "/home/kiki/Developments/appleDev/research/ios-opportunities-2026-12-23"
+}

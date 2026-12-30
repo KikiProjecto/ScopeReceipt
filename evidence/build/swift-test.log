@@ -1,0 +1,207 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 6] ScopeReceiptCore
+[3 / 14] ScopeReceiptCore
+[9 / 14] ScopeReceiptCore-product
+[9 / 14] ScopeReceiptCoreTests-product
+[13 / 20] ScopeReceiptCoreTests-test-runner
+[18 / 18] ScopeReceiptCoreTests-test-runner
+Build complete! (2.06 secs)
+Test Suite 'All tests' started at 2026-12-30 08:41:17.231
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-30 08:41:17.238
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-30 08:41:17.238
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'All tests' passed at 2026-12-30 08:41:17.238
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.2 (288a2328ff84644)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite ProtectedFilesTests started.
+◇ Suite DerivativeImageMetadataPolicyTests started.
+◇ Suite MoneyTests started.
+◇ Suite MediaFileStoreTests started.
+◇ Suite ScopeTests started.
+◇ Suite IntegrityRegressionTests started.
+◇ Suite ImportActivityTests started.
+◇ Test ensureRealDirectoryCreatesMissingPathsAndRefusesUnsafeLeaves() started.
+◇ Test metadataHelpersRecognizeRealEntriesLinksAndSpecialFiles() started.
+◇ Suite CustomerRequestTests started.
+◇ Test cleanupTargetsValidateAncestorsAndReturnLinkLeavesWithoutFollowingThem() started.
+◇ Test exactValidationMessages() started.
+◇ Test treeValidationAcceptsRealNestedEntriesAndRejectsLinksOrSpecialEntries() started.
+◇ Test realDirectoryRequirementsRejectMissingLinksAndNonDirectories() started.
+◇ Test exactCheckedSum() started.
+◇ Test decodingCannotBypassMoneyValidation() started.
+◇ Test groupedFormsHaveExactCents() started.
+◇ Test jsonRoundTripAndExportKeepProvenance() started.
+◇ Test rejectsInvalidOrOverflow(_:) started.
+◇ Test cleanupSkipsMissingRootsAndUnlinksLeafSymlinksWithoutFollowing() started.
+◇ Test snapshotDoesNotChangeAndNotesStayOnOriginalVersion() started.
+◇ Test incompleteOrFailedImportNeverLooksDurable() started.
+◇ Test referencedPhotoCannotBeDiscardedAndMissingFileIsNotDurable() started.
+◇ Test symlinkedOrNonDirectoryStorageRootsAreRejected() started.
+◇ Test draftRemovalDoesNotRemoveHistoricalPhoto() started.
+◇ Test malformedDecodedVersionCannotPassIntegrity() started.
+◇ Test captionOrderAndMediaAreFrozen() started.
+◇ Test absurdMediaDimensionRecordsRejectWithoutOverflow() started.
+◇ Test graphemeLimitsAndDurationAreExact() started.
+◇ Test missingUncommittedCrossJobOrDuplicatePhotoBlocksFreeze() started.
+◇ Test acceptsExactUSD(_:) started.
+◇ Test linkedJournalsFailClosedForReadsWritesAndCleanup() started.
+◇ Test exportFiltersNotesFromOtherVersions() started.
+◇ Test wrongSchemaOrCorruptBytesAreNeverTreatedAsEmptyJob() started.
+◇ Test readyJournalDoesNotPublishIncompleteOrSymlinkedStaging() started.
+◇ Test notesRequireExistingVersionAndChoiceIsExplicit() started.
+◇ Test pendingImportIntegrityRejectsNonFiniteDateAndOversizedFailure() started.
+◇ Test deletionTargetsOneJobAndCleanupIsRetryable() started.
+◇ Test pendingImportBlocksVersionAndZeroStillRequiresExplicitAmount() started.
+◇ Test oldLoadAndConcurrentStartAreRejected() started.
+◇ Test tooManyPhotosAndUnknownSchemaAreRejected() started.
+◇ Test emptyDraftIsSavableButNotFreezable() started.
+◇ Test journalRetainsReadyFilesUntilMetadataCommit() started.
+◇ Test unsafePathsAndOversizeSourcesFail() started.
+◇ Test similarRequestStartingPointCopiesOnlyReusableScopeText() started.
+◇ Test readyJournalRecoversUnmovedStaging() started.
+◇ Test pendingImportCannotReuseCommittedMediaID() started.
+◇ Test linkedStagingPathsAndProcessorOutputsAreRejected() started.
+◇ Test rejectsNonDictionaryOrNonTechnicalNestedContent() started.
+◇ Test rejectsUnlistedExifField(_:) started.
+◇ Test duplicateStartForSamePendingIsRejectedWhilePreparing() started.
+◇ Test acceptsAllowedTechnicalTIFFAndExifFields() started.
+◇ Test technicalValueBounds() started.
+◇ Test tagWalkRequiresAllowedNamespaceNameAndValue() started.
+◇ Test linkedFinalPhotoFilesAreNeitherDurableNorRecovered() started.
+◇ Test rejectsEveryPrivateDictionaryKeyName() started.
+◇ Test rejectsUnlistedTIFFField(_:) started.
+◇ Test acceptsBenignSynthesizedTopLevelKeys() started.
+◇ Test case passing 1 argument text → "" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "-1" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "+1" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "0" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "1.001" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "0.01" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "1." to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "220" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "220.0" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "220.00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → ".5" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100000.00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "1,000" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "1,00.5" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1,000.00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "1,0000" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "12,345" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "12,34,567" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1,50" to acceptsExactUSD(_:) started.
+◇ Test staleCompletionCannotClearNewSession() started.
+◇ Test case passing 1 argument text → "0,25" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "1," to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → ",5" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100000,00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "$2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100,000.00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "USD 2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100,000" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "EUR 2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1,234.5" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "1234,50" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "1e2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test zeroIsExplicitAndMultilineScopeIsNotAbbreviated() started.
+◇ Test case passing 1 argument text → "NaN" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "١٢" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100000.01" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "123,456" to rejectsInvalidOrOverflow(_:) started.
+◇ Test messageUsesFrozenPricesAndBothOptionsWithoutChangingHistory() started.
+◇ Test staleMissingAndForeignVersionsCannotBecomeNewRequests() started.
+◇ Test case passing 1 argument text → "1,234.50.1" to rejectsInvalidOrOverflow(_:) started.
+◇ Test requestOmitsPrivateFieldsEvenAfterAnOutsideReply() started.
+◇ Test case passing 1 argument text → "9223372036854775807" to rejectsInvalidOrOverflow(_:) started.
+◇ Test pathologicalCombiningMarksFailWithoutCuttingTheQuote() started.
+◇ Test case passing 1 argument text → "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100,000.01" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100000,01" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1,2345.00" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1234,56.00" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1,234,56.00" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument field → "DateTimeOriginal" to rejectsUnlistedExifField(_:) started.
+◇ Test case passing 1 argument text → "1,234.567" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument field → "DateTimeDigitized" to rejectsUnlistedExifField(_:) started.
+◇ Test case passing 1 argument field → "LensModel" to rejectsUnlistedExifField(_:) started.
+◇ Test case passing 1 argument field → "UserComment" to rejectsUnlistedExifField(_:) started.
+◇ Test case passing 1 argument field → "FNumber" to rejectsUnlistedExifField(_:) started.
+◇ Test case passing 1 argument field → "ExposureTime" to rejectsUnlistedExifField(_:) started.
+◇ Test case passing 1 argument field → "SubsecTime" to rejectsUnlistedExifField(_:) started.
+◇ Test case passing 1 argument field → "BodySerialNumber" to rejectsUnlistedExifField(_:) started.
+✔ Test decodingCannotBypassMoneyValidation() passed after 0.221 seconds.
+✔ Test exactCheckedSum() passed after 0.221 seconds.
+◇ Test case passing 1 argument field → "Make" to rejectsUnlistedTIFFField(_:) started.
+◇ Test case passing 1 argument field → "Model" to rejectsUnlistedTIFFField(_:) started.
+◇ Test case passing 1 argument field → "Software" to rejectsUnlistedTIFFField(_:) started.
+◇ Test case passing 1 argument field → "DateTime" to rejectsUnlistedTIFFField(_:) started.
+◇ Test case passing 1 argument field → "ImageDescription" to rejectsUnlistedTIFFField(_:) started.
+◇ Test case passing 1 argument field → "Artist" to rejectsUnlistedTIFFField(_:) started.
+◇ Test case passing 1 argument field → "HostComputer" to rejectsUnlistedTIFFField(_:) started.
+◇ Test case passing 1 argument field → "TileWidth" to rejectsUnlistedTIFFField(_:) started.
+✔ Test groupedFormsHaveExactCents() passed after 0.223 seconds.
+✔ Test exactValidationMessages() passed after 0.223 seconds.
+✔ Test snapshotDoesNotChangeAndNotesStayOnOriginalVersion() passed after 0.223 seconds.
+✔ Test jsonRoundTripAndExportKeepProvenance() passed after 0.223 seconds.
+✔ Test realDirectoryRequirementsRejectMissingLinksAndNonDirectories() passed after 0.223 seconds.
+✔ Test metadataHelpersRecognizeRealEntriesLinksAndSpecialFiles() passed after 0.223 seconds.
+✔ Test draftRemovalDoesNotRemoveHistoricalPhoto() passed after 0.223 seconds.
+✔ Test rejectsInvalidOrOverflow(_:) with 28 test cases passed after 0.223 seconds.
+✔ Test malformedDecodedVersionCannotPassIntegrity() passed after 0.225 seconds.
+✔ Test absurdMediaDimensionRecordsRejectWithoutOverflow() passed after 0.225 seconds.
+✔ Test ensureRealDirectoryCreatesMissingPathsAndRefusesUnsafeLeaves() passed after 0.225 seconds.
+✔ Test captionOrderAndMediaAreFrozen() passed after 0.225 seconds.
+✔ Test missingUncommittedCrossJobOrDuplicatePhotoBlocksFreeze() passed after 0.226 seconds.
+✔ Test graphemeLimitsAndDurationAreExact() passed after 0.226 seconds.
+✔ Test acceptsExactUSD(_:) with 16 test cases passed after 0.226 seconds.
+✔ Test exportFiltersNotesFromOtherVersions() passed after 0.226 seconds.
+✔ Test wrongSchemaOrCorruptBytesAreNeverTreatedAsEmptyJob() passed after 0.226 seconds.
+✔ Test symlinkedOrNonDirectoryStorageRootsAreRejected() passed after 0.226 seconds.
+✔ Test notesRequireExistingVersionAndChoiceIsExplicit() passed after 0.226 seconds.
+✔ Test pendingImportIntegrityRejectsNonFiniteDateAndOversizedFailure() passed after 0.226 seconds.
+✔ Test cleanupTargetsValidateAncestorsAndReturnLinkLeavesWithoutFollowingThem() passed after 0.227 seconds.
+✔ Test pendingImportBlocksVersionAndZeroStillRequiresExplicitAmount() passed after 0.226 seconds.
+✔ Test oldLoadAndConcurrentStartAreRejected() passed after 0.226 seconds.
+✔ Test tooManyPhotosAndUnknownSchemaAreRejected() passed after 0.227 seconds.
+✔ Test emptyDraftIsSavableButNotFreezable() passed after 0.230 seconds.
+✔ Test treeValidationAcceptsRealNestedEntriesAndRejectsLinksOrSpecialEntries() passed after 0.237 seconds.
+✔ Test incompleteOrFailedImportNeverLooksDurable() passed after 0.237 seconds.
+✔ Test deletionTargetsOneJobAndCleanupIsRetryable() passed after 0.264 seconds.
+✔ Test similarRequestStartingPointCopiesOnlyReusableScopeText() passed after 0.264 seconds.
+✔ Test pendingImportCannotReuseCommittedMediaID() passed after 0.264 seconds.
+✔ Test referencedPhotoCannotBeDiscardedAndMissingFileIsNotDurable() passed after 0.265 seconds.
+✔ Test rejectsNonDictionaryOrNonTechnicalNestedContent() passed after 0.264 seconds.
+✔ Test rejectsUnlistedExifField(_:) with 8 test cases passed after 0.264 seconds.
+✔ Test duplicateStartForSamePendingIsRejectedWhilePreparing() passed after 0.266 seconds.
+✔ Test technicalValueBounds() passed after 0.265 seconds.
+✔ Test acceptsAllowedTechnicalTIFFAndExifFields() passed after 0.266 seconds.
+✔ Test tagWalkRequiresAllowedNamespaceNameAndValue() passed after 0.265 seconds.
+✔ Test unsafePathsAndOversizeSourcesFail() passed after 0.266 seconds.
+✔ Test rejectsEveryPrivateDictionaryKeyName() passed after 0.266 seconds.
+✔ Test rejectsUnlistedTIFFField(_:) with 8 test cases passed after 0.266 seconds.
+✔ Test acceptsBenignSynthesizedTopLevelKeys() passed after 0.266 seconds.
+✔ Test staleCompletionCannotClearNewSession() passed after 0.186 seconds.
+✔ Test zeroIsExplicitAndMultilineScopeIsNotAbbreviated() passed after 0.180 seconds.
+✔ Test messageUsesFrozenPricesAndBothOptionsWithoutChangingHistory() passed after 0.175 seconds.
+✔ Test staleMissingAndForeignVersionsCannotBecomeNewRequests() passed after 0.174 seconds.
+✔ Test requestOmitsPrivateFieldsEvenAfterAnOutsideReply() passed after 0.174 seconds.
+✔ Test linkedJournalsFailClosedForReadsWritesAndCleanup() passed after 0.269 seconds.
+✔ Suite MoneyTests passed after 0.270 seconds.
+✔ Suite ProtectedFilesTests passed after 0.270 seconds.
+✔ Suite ScopeTests passed after 0.270 seconds.
+✔ Suite IntegrityRegressionTests passed after 0.271 seconds.
+✔ Suite ImportActivityTests passed after 0.270 seconds.
+✔ Test pathologicalCombiningMarksFailWithoutCuttingTheQuote() passed after 0.116 seconds.
+✔ Suite CustomerRequestTests passed after 0.271 seconds.
+✔ Suite DerivativeImageMetadataPolicyTests passed after 0.271 seconds.
+✔ Test cleanupSkipsMissingRootsAndUnlinksLeafSymlinksWithoutFollowing() passed after 0.276 seconds.
+✔ Test journalRetainsReadyFilesUntilMetadataCommit() passed after 0.345 seconds.
+✔ Test linkedFinalPhotoFilesAreNeitherDurableNorRecovered() passed after 0.350 seconds.
+✔ Test readyJournalDoesNotPublishIncompleteOrSymlinkedStaging() passed after 0.371 seconds.
+✔ Test readyJournalRecoversUnmovedStaging() passed after 0.402 seconds.
+✔ Test linkedStagingPathsAndProcessorOutputsAreRejected() passed after 0.430 seconds.
+✔ Suite MediaFileStoreTests passed after 0.431 seconds.
+✔ Test run with 56 tests in 8 suites passed after 0.432 seconds.

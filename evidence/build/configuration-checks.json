@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "Camera-only usage text; selected picker requires no blanket library/contact/location/mic permission",
+    "Complete default data-protection entitlement; no tracking/collection declaration; required-reason declarations present (policy audit still required)",
+    "App, unit/UI test source membership; local-only package, iOS18, Swift6 strict settings",
+    "Shared native scheme includes both unit and UI test targets",
+    "No app-network/billing/cloud SDK code; explicit local persistence, rollback, deletion tombstone and provenance markers",
+    "AppStorage validates app-owned storage tree and store files before SwiftData opens; links/special entries fail without record reset",
+    "1024px opaque app icon and asset JSON parse",
+    "ScopeReceipt product/config/test files (71) contain no Afterkeep references; historical sibling snapshot is informational only"
+  ],
+  "checks_passed": 8,
+  "native_typecheck": "NOT RUN: no Apple SDK/xcodebuild",
+  "native_runtime": "NOT RUN",
+  "afterkeep_isolation": {
+    "scanned_files": 71,
+    "afterkeep_references": []
+  },
+  "afterkeep_historical_snapshot": {
+    "captured_at": "2026-12-23T17:25:31.117623+07:00",
+    "files": 113
+  }
+}

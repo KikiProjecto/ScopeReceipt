@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A synthetic workflow comparison for an arrival scope change, not a customer study or product claim.">
+  <meta name="robots" content="noindex">
+  <title>Scope change · workflow comparison</title>
+  <style>
+    :root{color-scheme:light;--ink:#182a28;--muted:#60716d;--paper:#f4f5f1;--card:#fff;--line:#dce3dd;--green:#176b57;--green-soft:#e3f1eb;--amber:#8a4d00;--amber-soft:#fff2d9;--radius:18px;--shadow:0 16px 46px #152c2520;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:var(--green)}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #087e68;outline-offset:3px}main{max-width:1120px;margin:auto;padding:28px 22px 56px}.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:10;background:#fff;padding:10px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin:0 0 8px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;line-height:1.04;max-width:18ch;margin-bottom:14px}h2{font-size:24px;letter-spacing:-.025em;line-height:1.15;margin-bottom:8px}h3{font-size:17px;margin-bottom:6px}.lede{font-size:18px;max-width:62ch;color:#43534f}.warning{background:var(--amber-soft);border:1px solid #efd7aa;border-radius:14px;padding:14px 16px;color:#4b3514;margin:22px 0 26px}.warning strong{display:block;margin-bottom:2px}.scenario{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.tag{white-space:nowrap;background:#edf1ee;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:#40524d}.tag.good{background:var(--green-soft);color:#145540}.case{background:#f6f8f5;border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin:14px 0 18px}.case b{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}.case p{margin:0}.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}.num{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:12px;font-weight:750;color:var(--muted)}.steps p{margin:1px 0 0}.steps small{display:block;color:var(--muted);font-size:13px}.receipt{border:1px solid #cfe2d8;background:#f7fbf8;border-radius:14px;padding:14px;margin-top:14px}.receipt-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.receipt-top strong{font-size:14px}.version{font-size:12px;font-weight:700;color:var(--green)}.choice{border-top:1px solid #dce9e1;padding-top:10px;margin-top:10px}.choice strong{display:block}.choice span{font-variant-numeric:tabular-nums}.choice p{font-size:14px;margin:3px 0 0}.state{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#eef2ef;color:#33423e;font-size:13px}.state b{color:var(--green)}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 24px}.controls label{display:flex;align-items:center;gap:8px;font-weight:650}.controls select,.controls button{min-height:44px;border:1px solid #aab9b0;border-radius:11px;background:#fff;color:var(--ink);padding:0 12px}.controls button{background:var(--green);border-color:var(--green);color:white;font-weight:700;cursor:pointer}.controls button:hover{background:#105743}.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.metric{border-top:1px solid var(--line);padding-top:10px}.metric b{display:block;font-size:20px;letter-spacing:-.03em}.metric span{font-size:12px;color:var(--muted)}.gate{margin-top:22px;background:#eaf0ed;border-radius:14px;padding:14px 16px;color:#34433e}.gate strong{display:block}.foot{font-size:13px;color:var(--muted);margin:22px 0 0}.hidden{display:none!important}.status-live{min-height:1.5em;color:var(--green);font-weight:650;font-size:14px}@media(max-width:760px){main{padding:22px 14px 40px}.scenario{grid-template-columns:1fr}.card{padding:16px}.readout{grid-template-columns:1fr 1fr}.lede{font-size:17px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to comparison</a>
+  <main id="main">
+    <header>
+      <p class="eyebrow">Synthetic scenario · not field research</p>
+      <h1>Can a scope-change receipt make the choice clearer?</h1>
+      <p class="lede">Compare two ways to handle the same fictional arrival exception. This page demonstrates workflow structure; it does not claim a speed advantage, customer demand, legal proof, or verified approval.</p>
+    </header>
+    <aside class="warning" aria-label="Prototype limitation"><strong>Simulated comparison only</strong>No real operator or homeowner took part. Step counts are illustrative. Use a matched, observed task before drawing conclusions.</aside>
+    <section class="controls" aria-label="Scenario controls">
+      <label for="case">Fictional job</label>
+      <select id="case"><option value="oven">Kitchen oven · arrival condition</option><option value="moveout">Move-out kitchen · added residue</option></select>
+      <button id="showChoice" type="button" aria-pressed="false">Show undecided state</button>
+      <span class="status-live" id="live" aria-live="polite"></span>
+    </section>
+    <section class="scenario" aria-label="Workflow comparison">
+      <article class="card" aria-labelledby="baseline-title">
+        <div class="card-head"><div><p class="eyebrow">Baseline workflow</p><h2 id="baseline-title">Text + camera roll</h2></div><span class="tag">Illustrative</span></div>
+        <div class="case"><b>Same case</b><p id="baselineCase"></p></div>
+        <ol class="steps">
+          <li><span class="num">1</span><p>Take arrival photos<small>Photos stay in the camera roll; identify which one shows the issue.</small></p></li>
+          <li><span class="num">2</span><p>Write a message<small>Restate the original quote, describe the condition, explain alternatives.</small></p></li>
+          <li><span class="num">3</span><p>Send price and time<small>Keep the extra price separate from the original-scope option.</small></p></li>
+          <li><span class="num">4</span><p>Wait for an explicit reply<small>Manually preserve the exact wording and which offer it refers to.</small></p></li>
+          <li><span class="num">5</span><p>Save a record<small>Copy the reply and message into a note or job file.</small></p></li>
+        </ol>
+        <div class="readout"><div class="metric"><b>5</b><span>illustrative handoff actions</span></div><div class="metric"><b>2</b><span>message and record destinations</span></div><div class="metric"><b>—</b><span>time not measured</span></div></div>
+      </article>
+      <article class="card" aria-labelledby="receipt-title">
+        <div class="card-head"><div><p class="eyebrow">ScopeReceipt concept</p><h2 id="receipt-title">One versioned choice</h2></div><span class="tag good">Local draft</span></div>
+        <div class="case"><b>Same case</b><p id="receiptCase"></p></div>
+        <ol class="steps">
+          <li><span class="num">1</span><p>Record the original scope and quote<small>Preserve the starting point before describing the exception.</small></p></li>
+          <li><span class="num">2</span><p>Add the condition and selected photos<small>Photo choice is optional; captions remain separate from originals.</small></p></li>
+          <li><span class="num">3</span><p>Set both choices<small>Extra work with price/time, or keep original scope and exclusions.</small></p></li>
+          <li><span class="num">4</span><p>Freeze a local version<small>Editing later creates a new version; it does not rewrite the frozen one.</small></p></li>
+          <li><span class="num">5</span><p>Record a reply only after it arrives<small>Operator records the channel and exact choice. No reply means undecided.</small></p></li>
+        </ol>
+        <div class="receipt" aria-label="Example local receipt">
+          <div class="receipt-top"><strong>Example · fictional quote</strong><span class="version">VERSION 1</span></div>
+          <div class="choice"><strong>Choice A · add the work</strong><span id="choiceA"></span><p id="choiceADetail"></p></div>
+          <div class="choice"><strong>Choice B · keep original scope</strong><span id="choiceB"></span><p id="choiceBDetail"></p></div>
+          <p class="state" id="decision"><b>Decision: not recorded.</b> The operator must record a reply after receiving it.</p>
+        </div>
+        <div class="readout"><div class="metric"><b>5</b><span>illustrative handoff actions</span></div><div class="metric"><b>1</b><span>versioned local draft</span></div><div class="metric"><b>—</b><span>time not measured</span></div></div>
+      </article>
+    </section>
+    <section class="gate"><strong>Next observed comparison</strong>With consent, ask each qualified operator to handle the same recent, redacted scope-change job in their current method and this prototype. Randomize which comes first. Record elapsed time, corrections, whether the two choices and exact version stay associated, and whether the operator can explain the receipt without coaching. The research plan’s proposed gate is at most 90 seconds and at least twice as fast as that operator’s adequate baseline, with no loss of clarity or correctness.</section>
+    <section class="gate"><strong>What this comparison can establish</strong>This synthetic page can expose wording, association, and recordkeeping differences to inspect. It cannot establish that the app is faster, easier, trusted, paid for, or better than ServiceM8 or an operator’s actual workflow. Paid behavior and repeat use require a separately authorized field test.</section>
+    <p class="foot">Prototype boundary: no customer identity verification, remote signature, message delivery, payment, cloud sync, or legal-evidence guarantee is simulated. Prices and times are fictional. The example operator note is invented and must never be represented as customer consent.</p>
+  </main>
+  <script>
+    // Synthetic demonstration only. No elapsed-time or user-behavior measurement is collected.
+    const cases={
+      oven:{name:'Kitchen oven · arrival condition',baseline:'Original quote: $148 for oven exterior, racks, and stovetop. On arrival, baked-on residue is visible inside the oven and was not listed in the agreed scope.',condition:'Interior oven residue is outside the written scope.',a:'+$42 · about 25 minutes',b:'$148 · original scope only',ad:'Add the interior oven clean. Estimate, not a guarantee.',bd:'Leave the oven interior untouched; finish the listed exterior, racks, and stovetop.'},
+      moveout:{name:'Move-out kitchen · added residue',baseline:'Original quote: $236 for counters, cabinet fronts, sink, and floor. On arrival, adhesive residue is visible inside two drawers and was not listed in the agreed scope.',condition:'Adhesive inside two drawers is outside the written scope.',a:'+$31 · about 18 minutes',b:'$236 · original scope only',ad:'Remove residue from both drawer interiors. Estimate, not a guarantee.',bd:'Leave drawer interiors untouched; finish the listed counters, fronts, sink, and floor.'}
+    };
+    const select=document.querySelector('#case'),button=document.querySelector('#showChoice'),live=document.querySelector('#live');
+    function render(){const c=cases[select.value];document.querySelector('#baselineCase').textContent=c.baseline;document.querySelector('#receiptCase').textContent=c.condition;document.querySelector('#choiceA').textContent=c.a;document.querySelector('#choiceB').textContent=c.b;document.querySelector('#choiceADetail').textContent=c.ad;document.querySelector('#choiceBDetail').textContent=c.bd;document.querySelector('#decision').innerHTML='<b>Decision: not recorded.</b> The operator must record a reply after receiving it.';button.setAttribute('aria-pressed','false');button.textContent='Show undecided state';live.textContent='Scenario changed. No choice is recorded.'}
+    select.addEventListener('change',render);button.addEventListener('click',()=>{const shown=button.getAttribute('aria-pressed')==='true';button.setAttribute('aria-pressed',String(!shown));button.textContent=shown?'Show undecided state':'Hide decision example';document.querySelector('#decision').innerHTML=shown?'<b>Decision: not recorded.</b> The operator must record a reply after receiving it.':'<b>Example operator note: Choice B recorded.</b> Fictional demonstration only; no homeowner response occurred.';live.textContent=shown?'Undecided state shown.':'A fictional operator note is shown; this is not approval evidence.'});render();
+  </script>
+</body>
+</html>

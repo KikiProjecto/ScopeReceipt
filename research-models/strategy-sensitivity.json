@@ -1,0 +1,341 @@
+{
+  "as_of": "2026-12-29",
+  "inputs": {
+    "classification": "Author-created scenarios; no observed price, conversion, churn, CAC or cost data.",
+    "currency": "USD",
+    "monthly_prices": [
+      9.0,
+      19.0,
+      29.0,
+      39.0,
+      49.0
+    ],
+    "platform_fee_rates": [
+      0.15,
+      0.3
+    ],
+    "refund_fraction": 0.03,
+    "variable_service_per_paid_month": 1.25,
+    "support_hours_per_paid_month": 0.12,
+    "founder_hour_value": 50.0,
+    "monthly_churn": 0.06,
+    "qualified_visitors_per_year": 2500.0,
+    "visitor_to_trial": 0.12,
+    "trial_to_paid": 0.4,
+    "acquisition_cash_per_month_at_10_starts": 150.0,
+    "acquisition_hours_per_month_at_10_starts": 12.0,
+    "maintenance_hours_per_month": 16.0,
+    "fixed_cash_per_month": 75.0,
+    "onboarding_hours_per_new_payer": 0.25,
+    "intake_hours_per_trial": 0.05,
+    "service_per_trial": 0.2,
+    "startup_build_hours": 240.0,
+    "startup_cash_allowance": 1000.0
+  },
+  "formulas": {
+    "monthly_contribution": "price * (1-refund_fraction) * (1-platform_fee_fraction) - variable_service_per_paid_month - support_hours_per_paid_month * founder_hour_value",
+    "six_month_cohort_contribution": "monthly_contribution * sum((1-monthly_churn)^m for m=0..5)",
+    "steady_active_payers": "monthly_new_paid_starts / monthly_churn",
+    "steady_state_surplus": "steady_active_payers * monthly_contribution - recurring non-payer cost at the modeled start volume"
+  },
+  "price_sensitivity_by_fee": [
+    {
+      "fee": 0.15,
+      "rows": [
+        {
+          "monthly_price": 9.0,
+          "platform_fee_fraction": 0.15,
+          "monthly_contribution_before_fixed_cost": 0.1705,
+          "six_month_cohort_contribution_before_fixed_cost": 0.88,
+          "initial_onboarding_trial_intake_and_trial_service_per_start": 19.25,
+          "maximum_marketing_cac_for_six_month_payback": -18.37,
+          "current_modeled_loaded_cac": 75.0,
+          "six_month_gate_passes_at_current_modeled_cac": false
+        },
+        {
+          "monthly_price": 19.0,
+          "platform_fee_fraction": 0.15,
+          "monthly_contribution_before_fixed_cost": 8.4155,
+          "six_month_cohort_contribution_before_fixed_cost": 43.5,
+          "initial_onboarding_trial_intake_and_trial_service_per_start": 19.25,
+          "maximum_marketing_cac_for_six_month_payback": 24.25,
+          "current_modeled_loaded_cac": 75.0,
+          "six_month_gate_passes_at_current_modeled_cac": false
+        },
+        {
+          "monthly_price": 29.0,
+          "platform_fee_fraction": 0.15,
+          "monthly_contribution_before_fixed_cost": 16.6605,
+          "six_month_cohort_contribution_before_fixed_cost": 86.12,
+          "initial_onboarding_trial_intake_and_trial_service_per_start": 19.25,
+          "maximum_marketing_cac_for_six_month_payback": 66.87,
+          "current_modeled_loaded_cac": 75.0,
+          "six_month_gate_passes_at_current_modeled_cac": false
+        },
+        {
+          "monthly_price": 39.0,
+          "platform_fee_fraction": 0.15,
+          "monthly_contribution_before_fixed_cost": 24.9055,
+          "six_month_cohort_contribution_before_fixed_cost": 128.73,
+          "initial_onboarding_trial_intake_and_trial_service_per_start": 19.25,
+          "maximum_marketing_cac_for_six_month_payback": 109.48,
+          "current_modeled_loaded_cac": 75.0,
+          "six_month_gate_passes_at_current_modeled_cac": true
+        },
+        {
+          "monthly_price": 49.0,
+          "platform_fee_fraction": 0.15,
+          "monthly_contribution_before_fixed_cost": 33.1505,
+          "six_month_cohort_contribution_before_fixed_cost": 171.35,
+          "initial_onboarding_trial_intake_and_trial_service_per_start": 19.25,
+          "maximum_marketing_cac_for_six_month_payback": 152.1,
+          "current_modeled_loaded_cac": 75.0,
+          "six_month_gate_passes_at_current_modeled_cac": true
+        }
+      ]
+    },
+    {
+      "fee": 0.3,
+      "rows": [
+        {
+          "monthly_price": 9.0,
+          "platform_fee_fraction": 0.3,
+          "monthly_contribution_before_fixed_cost": -1.139,
+          "six_month_cohort_contribution_before_fixed_cost": -5.89,
+          "initial_onboarding_trial_intake_and_trial_service_per_start": 19.25,
+          "maximum_marketing_cac_for_six_month_payback": -25.14,
+          "current_modeled_loaded_cac": 75.0,
+          "six_month_gate_passes_at_current_modeled_cac": false
+        },
+        {
+          "monthly_price": 19.0,
+          "platform_fee_fraction": 0.3,
+          "monthly_contribution_before_fixed_cost": 5.651,
+          "six_month_cohort_contribution_before_fixed_cost": 29.21,
+          "initial_onboarding_trial_intake_and_trial_service_per_start": 19.25,
+          "maximum_marketing_cac_for_six_month_payback": 9.96,
+          "current_modeled_loaded_cac": 75.0,
+          "six_month_gate_passes_at_current_modeled_cac": false
+        },
+        {
+          "monthly_price": 29.0,
+          "platform_fee_fraction": 0.3,
+          "monthly_contribution_before_fixed_cost": 12.441,
+          "six_month_cohort_contribution_before_fixed_cost": 64.31,
+          "initial_onboarding_trial_intake_and_trial_service_per_start": 19.25,
+          "maximum_marketing_cac_for_six_month_payback": 45.06,
+          "current_modeled_loaded_cac": 75.0,
+          "six_month_gate_passes_at_current_modeled_cac": false
+        },
+        {
+          "monthly_price": 39.0,
+          "platform_fee_fraction": 0.3,
+          "monthly_contribution_before_fixed_cost": 19.231,
+          "six_month_cohort_contribution_before_fixed_cost": 99.4,
+          "initial_onboarding_trial_intake_and_trial_service_per_start": 19.25,
+          "maximum_marketing_cac_for_six_month_payback": 80.15,
+          "current_modeled_loaded_cac": 75.0,
+          "six_month_gate_passes_at_current_modeled_cac": true
+        },
+        {
+          "monthly_price": 49.0,
+          "platform_fee_fraction": 0.3,
+          "monthly_contribution_before_fixed_cost": 26.021,
+          "six_month_cohort_contribution_before_fixed_cost": 134.5,
+          "initial_onboarding_trial_intake_and_trial_service_per_start": 19.25,
+          "maximum_marketing_cac_for_six_month_payback": 115.25,
+          "current_modeled_loaded_cac": 75.0,
+          "six_month_gate_passes_at_current_modeled_cac": true
+        }
+      ]
+    }
+  ],
+  "steady_state_break_even_at_inherited_volume_by_fee": [
+    {
+      "platform_fee_fraction": 0.15,
+      "price_rows": [
+        {
+          "monthly_price": 9.0,
+          "monthly_contribution_before_fixed_cost": 0.1705,
+          "modeled_non_payer_monthly_cost_at_10_new_starts": 1817.5,
+          "steady_active_payers_if_10_starts_and_6pct_churn": 166.67,
+          "active_payers_needed_to_cover_modeled_recurring_cost": 10660,
+          "steady_state_monthly_surplus_at_10_starts": -1789.08
+        },
+        {
+          "monthly_price": 19.0,
+          "monthly_contribution_before_fixed_cost": 8.4155,
+          "modeled_non_payer_monthly_cost_at_10_new_starts": 1817.5,
+          "steady_active_payers_if_10_starts_and_6pct_churn": 166.67,
+          "active_payers_needed_to_cover_modeled_recurring_cost": 216,
+          "steady_state_monthly_surplus_at_10_starts": -414.92
+        },
+        {
+          "monthly_price": 29.0,
+          "monthly_contribution_before_fixed_cost": 16.6605,
+          "modeled_non_payer_monthly_cost_at_10_new_starts": 1817.5,
+          "steady_active_payers_if_10_starts_and_6pct_churn": 166.67,
+          "active_payers_needed_to_cover_modeled_recurring_cost": 110,
+          "steady_state_monthly_surplus_at_10_starts": 959.25
+        },
+        {
+          "monthly_price": 39.0,
+          "monthly_contribution_before_fixed_cost": 24.9055,
+          "modeled_non_payer_monthly_cost_at_10_new_starts": 1817.5,
+          "steady_active_payers_if_10_starts_and_6pct_churn": 166.67,
+          "active_payers_needed_to_cover_modeled_recurring_cost": 73,
+          "steady_state_monthly_surplus_at_10_starts": 2333.42
+        },
+        {
+          "monthly_price": 49.0,
+          "monthly_contribution_before_fixed_cost": 33.1505,
+          "modeled_non_payer_monthly_cost_at_10_new_starts": 1817.5,
+          "steady_active_payers_if_10_starts_and_6pct_churn": 166.67,
+          "active_payers_needed_to_cover_modeled_recurring_cost": 55,
+          "steady_state_monthly_surplus_at_10_starts": 3707.58
+        }
+      ]
+    },
+    {
+      "platform_fee_fraction": 0.3,
+      "price_rows": [
+        {
+          "monthly_price": 9.0,
+          "monthly_contribution_before_fixed_cost": -1.139,
+          "modeled_non_payer_monthly_cost_at_10_new_starts": 1817.5,
+          "steady_active_payers_if_10_starts_and_6pct_churn": 166.67,
+          "active_payers_needed_to_cover_modeled_recurring_cost": null,
+          "steady_state_monthly_surplus_at_10_starts": -2007.33
+        },
+        {
+          "monthly_price": 19.0,
+          "monthly_contribution_before_fixed_cost": 5.651,
+          "modeled_non_payer_monthly_cost_at_10_new_starts": 1817.5,
+          "steady_active_payers_if_10_starts_and_6pct_churn": 166.67,
+          "active_payers_needed_to_cover_modeled_recurring_cost": 322,
+          "steady_state_monthly_surplus_at_10_starts": -875.67
+        },
+        {
+          "monthly_price": 29.0,
+          "monthly_contribution_before_fixed_cost": 12.441,
+          "modeled_non_payer_monthly_cost_at_10_new_starts": 1817.5,
+          "steady_active_payers_if_10_starts_and_6pct_churn": 166.67,
+          "active_payers_needed_to_cover_modeled_recurring_cost": 147,
+          "steady_state_monthly_surplus_at_10_starts": 256.0
+        },
+        {
+          "monthly_price": 39.0,
+          "monthly_contribution_before_fixed_cost": 19.231,
+          "modeled_non_payer_monthly_cost_at_10_new_starts": 1817.5,
+          "steady_active_payers_if_10_starts_and_6pct_churn": 166.67,
+          "active_payers_needed_to_cover_modeled_recurring_cost": 95,
+          "steady_state_monthly_surplus_at_10_starts": 1387.67
+        },
+        {
+          "monthly_price": 49.0,
+          "monthly_contribution_before_fixed_cost": 26.021,
+          "modeled_non_payer_monthly_cost_at_10_new_starts": 1817.5,
+          "steady_active_payers_if_10_starts_and_6pct_churn": 166.67,
+          "active_payers_needed_to_cover_modeled_recurring_cost": 70,
+          "steady_state_monthly_surplus_at_10_starts": 2519.33
+        }
+      ]
+    }
+  ],
+  "scale_stress_test_1000_active_payers_by_fee": [
+    {
+      "platform_fee_fraction": 0.15,
+      "active_payers": 1000.0,
+      "new_paid_starts_per_month_to_replace_6pct_churn": 60.0,
+      "qualified_visitors_per_month_at_12pct_trial_and_40pct_trial_to_paid": 1250.0,
+      "trials_per_month": 150.0,
+      "founder_hours_per_month": 230.5,
+      "founder_hours_by_function": {
+        "acquisition": 72.0,
+        "maintenance": 16.0,
+        "support": 120.0,
+        "onboarding": 15.0,
+        "trial_intake": 7.5
+      },
+      "modeled_monthly_non_payer_cost_including_acquisition_and_founder_time": 6530.0,
+      "price_rows": [
+        {
+          "monthly_price": 9.0,
+          "monthly_contribution_per_active_payer": 0.1705,
+          "monthly_surplus_after_all_modeled_non_payer_costs": -6359.5
+        },
+        {
+          "monthly_price": 19.0,
+          "monthly_contribution_per_active_payer": 8.4155,
+          "monthly_surplus_after_all_modeled_non_payer_costs": 1885.5
+        },
+        {
+          "monthly_price": 29.0,
+          "monthly_contribution_per_active_payer": 16.6605,
+          "monthly_surplus_after_all_modeled_non_payer_costs": 10130.5
+        },
+        {
+          "monthly_price": 39.0,
+          "monthly_contribution_per_active_payer": 24.9055,
+          "monthly_surplus_after_all_modeled_non_payer_costs": 18375.5
+        },
+        {
+          "monthly_price": 49.0,
+          "monthly_contribution_per_active_payer": 33.1505,
+          "monthly_surplus_after_all_modeled_non_payer_costs": 26620.5
+        }
+      ]
+    },
+    {
+      "platform_fee_fraction": 0.3,
+      "active_payers": 1000.0,
+      "new_paid_starts_per_month_to_replace_6pct_churn": 60.0,
+      "qualified_visitors_per_month_at_12pct_trial_and_40pct_trial_to_paid": 1250.0,
+      "trials_per_month": 150.0,
+      "founder_hours_per_month": 230.5,
+      "founder_hours_by_function": {
+        "acquisition": 72.0,
+        "maintenance": 16.0,
+        "support": 120.0,
+        "onboarding": 15.0,
+        "trial_intake": 7.5
+      },
+      "modeled_monthly_non_payer_cost_including_acquisition_and_founder_time": 6530.0,
+      "price_rows": [
+        {
+          "monthly_price": 9.0,
+          "monthly_contribution_per_active_payer": -1.139,
+          "monthly_surplus_after_all_modeled_non_payer_costs": -7669.0
+        },
+        {
+          "monthly_price": 19.0,
+          "monthly_contribution_per_active_payer": 5.651,
+          "monthly_surplus_after_all_modeled_non_payer_costs": -879.0
+        },
+        {
+          "monthly_price": 29.0,
+          "monthly_contribution_per_active_payer": 12.441,
+          "monthly_surplus_after_all_modeled_non_payer_costs": 5911.0
+        },
+        {
+          "monthly_price": 39.0,
+          "monthly_contribution_per_active_payer": 19.231,
+          "monthly_surplus_after_all_modeled_non_payer_costs": 12701.0
+        },
+        {
+          "monthly_price": 49.0,
+          "monthly_contribution_per_active_payer": 26.021,
+          "monthly_surplus_after_all_modeled_non_payer_costs": 19491.0
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Not a forecast, valuation, tax estimate or observed unit economics.",
+    "Price sensitivity holds conversion, churn, service costs and CAC constant even though a price change can alter all of them.",
+    "The 15% and 30% fee rates are conditional model cases, not a statement of the user's actual Apple terms or enrollment.",
+    "The inherited $1.25 service cost, $50/hour founder value, traffic, conversion, churn and acquisition assumptions have not been measured or vendor-quoted.",
+    "The 1000-payer case assumes enough qualified acquisition to replace 6% monthly churn and preserves the inherited CAC/support assumptions; the resulting founder workload is shown explicitly.",
+    "Taxes, insurance, legal review, hardware, payment disputes, outages and extraordinary support are excluded."
+  ]
+}

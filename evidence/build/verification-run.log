@@ -1,0 +1,110 @@
+Swift version 6.4.2 (swift-6.4.2-RELEASE)
+Target: x86_64-unknown-linux-gnu
+Building for debugging...
+[Computing dependencies]
+Build complete! (0.90 secs)
+Test Suite 'All tests' started at 2026-12-23 18:09:07.712
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-23 18:09:07.714
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-23 18:09:07.714
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'All tests' passed at 2026-12-23 18:09:07.714
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.2 (288a2328ff84644)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite MediaFileStoreTests started.
+◇ Suite ScopeTests started.
+◇ Suite ImportActivityTests started.
+◇ Suite MoneyTests started.
+◇ Test incompleteOrFailedImportNeverLooksDurable() started.
+◇ Test referencedPhotoCannotBeDiscardedAndMissingFileIsNotDurable() started.
+◇ Test captionOrderAndMediaAreFrozen() started.
+◇ Test emptyDraftIsSavableButNotFreezable() started.
+◇ Test missingUncommittedCrossJobOrDuplicatePhotoBlocksFreeze() started.
+◇ Test tooManyPhotosAndUnknownSchemaAreRejected() started.
+◇ Test staleCompletionCannotClearNewSession() started.
+◇ Test journalRetainsReadyFilesUntilMetadataCommit() started.
+◇ Test notesRequireExistingVersionAndChoiceIsExplicit() started.
+◇ Test oldLoadAndConcurrentStartAreRejected() started.
+◇ Test deletionTargetsOneJobAndCleanupIsRetryable() started.
+◇ Test graphemeLimitsAndDurationAreExact() started.
+◇ Test decodingCannotBypassMoneyValidation() started.
+◇ Test snapshotDoesNotChangeAndNotesStayOnOriginalVersion() started.
+◇ Test unsafePathsAndOversizeSourcesFail() started.
+◇ Test jsonRoundTripAndExportKeepProvenance() started.
+◇ Test exactCheckedSum() started.
+◇ Test acceptsExactUSD(_:) started.
+◇ Test rejectsInvalidOrOverflow(_:) started.
+✔ Test captionOrderAndMediaAreFrozen() passed after 0.003 seconds.
+✔ Test staleCompletionCannotClearNewSession() passed after 0.004 seconds.
+◇ Test case passing 1 argument text → "0" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "0.01" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "220" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "-1" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "220.0" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "+1" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "220.00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "1.001" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100000.00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "1." to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → ".5" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1,000" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "$2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "USD 2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "EUR 2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1e2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "NaN" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "١٢" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100000.01" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "9223372036854775807" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999" to rejectsInvalidOrOverflow(_:) started.
+✔ Test emptyDraftIsSavableButNotFreezable() passed after 0.006 seconds.
+✔ Test notesRequireExistingVersionAndChoiceIsExplicit() passed after 0.006 seconds.
+✔ Test missingUncommittedCrossJobOrDuplicatePhotoBlocksFreeze() passed after 0.006 seconds.
+✔ Test oldLoadAndConcurrentStartAreRejected() passed after 0.006 seconds.
+✔ Test decodingCannotBypassMoneyValidation() passed after 0.006 seconds.
+✔ Test snapshotDoesNotChangeAndNotesStayOnOriginalVersion() passed after 0.006 seconds.
+✔ Test graphemeLimitsAndDurationAreExact() passed after 0.006 seconds.
+✔ Test exactCheckedSum() passed after 0.005 seconds.
+✔ Test deletionTargetsOneJobAndCleanupIsRetryable() passed after 0.006 seconds.
+✔ Test tooManyPhotosAndUnknownSchemaAreRejected() passed after 0.006 seconds.
+✔ Test rejectsInvalidOrOverflow(_:) with 16 test cases passed after 0.004 seconds.
+✔ Test acceptsExactUSD(_:) with 6 test cases passed after 0.006 seconds.
+✔ Test unsafePathsAndOversizeSourcesFail() passed after 0.006 seconds.
+✔ Suite ImportActivityTests passed after 0.007 seconds.
+✔ Suite MoneyTests passed after 0.007 seconds.
+✔ Test incompleteOrFailedImportNeverLooksDurable() passed after 0.007 seconds.
+✔ Test jsonRoundTripAndExportKeepProvenance() passed after 0.009 seconds.
+✔ Suite ScopeTests passed after 0.009 seconds.
+✔ Test referencedPhotoCannotBeDiscardedAndMissingFileIsNotDurable() passed after 0.043 seconds.
+✔ Test journalRetainsReadyFilesUntilMetadataCommit() passed after 0.053 seconds.
+✔ Suite MediaFileStoreTests passed after 0.054 seconds.
+✔ Test run with 19 tests in 4 suites passed after 0.054 seconds.
+Building for production...
+[Constructing description]
+[Planning deferred tasks]
+[13 / 19] ScopeReceiptCore
+Build complete! (41.66 secs)
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /home/kiki/appleDev/IOS/ScopeReceipt/ScopeReceipt.xcodeproj
+{
+  "checks": [
+    "Camera-only usage text; selected picker requires no blanket library/contact/location/mic permission",
+    "Complete default data-protection entitlement; no tracking/collection declaration; required-reason declarations present (policy audit still required)",
+    "App, unit/UI test source membership; local-only package, iOS18, Swift6 strict settings",
+    "Shared native scheme includes both unit and UI test targets",
+    "No app-network/billing/cloud SDK code; explicit local persistence, rollback, deletion tombstone and provenance markers",
+    "1024px opaque app icon and asset JSON parse",
+    "113 original Afterkeep user-file fingerprints unchanged"
+  ],
+  "checks_passed": 7,
+  "native_typecheck": "NOT RUN: no Apple SDK/xcodebuild",
+  "native_runtime": "NOT RUN",
+  "afterkeep_files_checked": 113,
+  "differences": []
+}
+
+Portable checks complete. Apple parsing above is SYNTAX ONLY. Native compilation/device QA NOT RUN.

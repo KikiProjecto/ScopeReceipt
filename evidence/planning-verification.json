@@ -1,0 +1,59 @@
+{
+  "verified_at": "2026-12-23T17:37:48.148068+07:00",
+  "status": "Planning-package checks passed; design approval pending; application not built",
+  "checks_passed": [
+    "Required research/design/model artifacts exist",
+    "All JSON artifacts parse",
+    "Research-script Python syntax parses; no native compilation inferred",
+    "15 unique primary-source records/dates/transport statuses; hands-on limitation retained",
+    "Source IDs in Markdown resolve (range endpoints included)",
+    "All absolute local Markdown file links resolve",
+    "Inherited economics source fingerprint matches preserved parent file",
+    "Offline model deterministically reproduces output; 56 inherited arithmetic checks pass",
+    "Independent builder-check record matches reviewed design bytes",
+    "113 pre-existing Afterkeep changed/untracked files unchanged since this continuation's baseline",
+    "No product scaffold, Swift application files, Xcode project or Git initialization"
+  ],
+  "canonical_primary_source_records": 15,
+  "origin_http_successes": 15,
+  "native_application_tests": "NOT RUN \u2014 no application scaffold; no swift/xcodebuild on PATH",
+  "toolchain": {
+    "swift": null,
+    "xcodebuild": null,
+    "xcodegen": "/home/kiki/.local/share/../bin/xcodegen",
+    "python3": "/usr/bin/python3",
+    "git": "/usr/bin/git"
+  },
+  "external_mutations": "None \u2014 no account creation, purchases, deployment, outreach or campaigns",
+  "demand_validation": "None \u2014 no interviews, real field usage, payments or retention",
+  "original_research_workers": "Not restarted",
+  "design_check": "One bounded read-only native reviewer; not a new market workstream",
+  "afterkeep_preservation": {
+    "files_checked": 113,
+    "differences": []
+  },
+  "model_arithmetic_checks": 56,
+  "model_six_month_gate_passes": false,
+  "provider_token_usage": null,
+  "actual_provider_charges": null,
+  "usage_note": "Provider events/billing totals not exposed; no estimates substituted for actual usage.",
+  "files": {
+    "README.md": "4cd48448997198bb3a5f0dc0152c5ad80c0dcbbd751855f9c784d292c4bff37f",
+    "docs/research/comparison.html": "a389fd49259069e52bbd6a4273d0ec58d47084bb17e87785ae23dcb7d6775bc9",
+    "docs/research/economics.md": "ac1230419658d4997ca5bcf6ebbcf195b5e23a4343f342605824e67d71336329",
+    "docs/research/research-brief.md": "b3e456efac5c70cb010448068483fd8ba7330c89698ce7e499b200944ab237e9",
+    "docs/research/sources.json": "10bf0d43171b7785941a2a3a35a0d0b9efa248e9b39e76e687eb81025604e72a",
+    "docs/research/sources.md": "892739da0ec4c8af3bccaf5b367f8804a8b806f9260fbfcdd69f6df9b6141248",
+    "docs/reviews/design-builder-check.md": "268d03887217cd0022ca19a90fb1ec993881bea68669c7f541249388776bbc9e",
+    "docs/superpowers/specs/2026-12-23-scopereceipt-design.md": "df7059fb976943f39dc9f9e23cd1a13b047f50fbbd897d34c10cd8d865f74442",
+    "docs/validation/acceptance-matrix.md": "d5e7f2a4b43563d166afa37b7b12e26547451bef7ca6054938f902630d15d537",
+    "docs/validation/validation-protocol.md": "d135f874e7a03a0ca14ef54c34dcaa61a1de9b325687f373f29ab9f0a1f061ce",
+    "evidence/afterkeep-preservation-baseline.json": "6eb866a1af92004eea3d09d4b0293e47f9041dba9bd0c04fe80a5fdc729edf73",
+    "evidence/servicem8-feature-audit.json": "04e0a25d9446ea3ea8f30463384931e854b07ccb27113a192eb881ed7e70ed25",
+    "research-models/economics.json": "b4788c64c9d84c42983d28751922ecf3fd33d544a0276656defd49028cffcebd",
+    "research-models/economics.py": "2ac3b454400b9a6bfaf74ee17be3b094d6ed9a2cdb868f708a47a611db4cb165",
+    "research-models/inputs.json": "f7cb5e3cb3be9daee99b16b9abc07a8c4226c384c833df0c0e2af08b04e09ca7",
+    "research-models/monthly.csv": "e5c839973c0a654a891b2ee043a5305db2d3dba7f0aebacfb8903bdd9ae9df04",
+    "research-models/verify_package.py": "3a556b7eb18a3a06503c33417fa96fe6424c2d982d12b0c1b6423c7094b87e70"
+  }
+}

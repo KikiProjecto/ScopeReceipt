@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-12-24T14:26:17+07:00",
+  "server": "figcraft-cli mcp --automation-read-root <project> --automation-write-root <project> (stdio JSON-RPC, headless)",
+  "exposed_tools": 19,
+  "tools": {
+    "list_commands": {
+      "status": "invoked",
+      "result": "returned FigCraft command catalog (filter=component)"
+    },
+    "run_command": {
+      "status": "invoked",
+      "result": "variables, modes, text styles (17 after Fraunces/Bricolage refresh and UI/Display S:17), pages, component sets, component properties, instance property overrides, prototype interactions, flow start, fontReport (Fraunces + Bricolage Grotesque, 0 missing), missingFonts, component.list"
+    },
+    "batch": {
+      "status": "invoked",
+      "result": "grouped node creation, component sets, brand page, components page, four phone screens, master arrangement, layout token binding, and Typography & Layouts page (root id 865)"
+    },
+    "create_node": {
+      "status": "invoked",
+      "result": "created brand board (id 68), components board (id 450), four phone frames (ids 633-636), and a scratch text node"
+    },
+    "set_properties": {
+      "status": "invoked",
+      "result": "fixed icon card text wrapping, button width overrides, master pressed label; see master id 323 characters \"Add job\""
+    },
+    "inspect_document": {
+      "status": "invoked",
+      "result": "read document/page/frame outline and active page metadata"
+    },
+    "get_node": {
+      "status": "invoked",
+      "result": "read node bounds, children, fills and component references; used for layout audits"
+    },
+    "select": {
+      "status": "invoked",
+      "result": "selected brand root id 68 then cleared selection"
+    },
+    "export": {
+      "status": "invoked",
+      "result": "seven final PNG exports written to docs/design/exports/refresh/ (brand, components, typography-layouts, four phone screens)"
+    },
+    "screenshot": {
+      "status": "invoked",
+      "result": "rendered layer and page images; saved to evidence/ui-review/figcraft-mcp-brand-screenshot.png and figcraft-masters-page.png"
+    },
+    "open_file": {
+      "status": "invoked",
+      "result": "opened existing companion, then the saved new companion across stages"
+    },
+    "save_file": {
+      "status": "invoked",
+      "result": "saved final companion docs/design/ScopeReceipt-Design-System.figcraft (91,673 bytes, sha256 0b14d1bebadf0de32afd9fdfa0b5d4b7e2ed2536ac99b467681105a8a79005de) after typography refresh"
+    },
+    "undo": {
+      "status": "invoked in throwaway headless document",
+      "result": "undone=true; text reverted from \"Edited label\" to \"Original label\""
+    },
+    "redo": {
+      "status": "invoked in throwaway headless document",
+      "result": "redone=true; text returned to \"Edited label\""
+    },
+    "pointer": {
+      "status": "invoked in throwaway headless document",
+      "result": "click at (60,48) selected node 2"
+    },
+    "key": {
+      "status": "invoked in throwaway headless document",
+      "result": "Escape dispatched select.none"
+    },
+    "type_text": {
+      "status": "invoked in throwaway headless document",
+      "result": "replaced text layer contents with \"Edited label\""
+    },
+    "inspect_ui": {
+      "status": "invoked",
+      "result": "headless backend status, page, path, selection, zoom, history counts"
+    },
+    "wait_for_changes": {
+      "status": "invoked",
+      "result": "returned cursor 0, events [] because headless has no other writer"
+    }
+  },
+  "not_run": [
+    "App-attached window screenshots or live pointer control in the desktop app",
+    "Presenter playback of the prototype flow",
+    "Font embedding (Fraunces and Bricolage Grotesque are host-installed fonts referenced by the companion and HTML local files; they are not embedded in the .figcraft)",
+    "Any MCP server other than FigCraft (none other was exposed in this runtime)"
+  ],
+  "artifacts": {
+    "companion": "docs/design/ScopeReceipt-Design-System.figcraft",
+    "sha256": "0b14d1bebadf0de32afd9fdfa0b5d4b7e2ed2536ac99b467681105a8a79005de",
+    "pages": 5,
+    "nodes": 1077,
+    "component_sets": 10,
+    "components": 35,
+    "instances": 75,
+    "frames": 327,
+    "text_layers": 448,
+    "vectors": 66,
+    "text_styles": 17,
+    "color_and_space_variables": 31,
+    "collections": 2,
+    "interactions": 6,
+    "flows": [
+      "Jobs to frozen"
+    ],
+    "exports": [
+      "brand-logo.png",
+      "components.png",
+      "typography-layouts.png",
+      "screen-jobs-light.png",
+      "screen-jobs-dark.png",
+      "screen-review-light.png",
+      "screen-frozen-light.png"
+    ],
+    "fonts": [
+      "Fraunces",
+      "Bricolage Grotesque"
+    ],
+    "missing_fonts": 0,
+    "embedded_fonts": 0
+  },
+  "resource_access_pass": {
+    "evidence": "evidence/ui-review/resource-access-pass.json",
+    "unique_source_urls": 501,
+    "fetched_unique_urls": 500,
+    "http_200": 467,
+    "http_4xx": 30,
+    "connection_errors": 3,
+    "hosts_attempted": 165,
+    "hosts_reached_2xx": 149,
+    "note": "Reachability pass with a 2 KB sample; not a full content read of every site."
+  }
+}

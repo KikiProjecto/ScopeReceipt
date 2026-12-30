@@ -1,0 +1,322 @@
+{
+  "checked_at": "2026-12-23T21:32:26.145844+07:00",
+  "scope": "Primary Stage A app-owned flow, representative errors and OS-owned boundaries; not every possible permutation or OS sheet.",
+  "states": [
+    {
+      "number": 1,
+      "state": "01 \u00b7 Jobs \u2014 empty",
+      "light_frame": 36,
+      "dark_frame": 546,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobsView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/01 \u00b7 Jobs \u2014 empty.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/01 \u00b7 Jobs \u2014 empty.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 2,
+      "state": "02 \u00b7 Jobs \u2014 active records",
+      "light_frame": 57,
+      "dark_frame": 609,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobsView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/02 \u00b7 Jobs \u2014 active records.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/02 \u00b7 Jobs \u2014 active records.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 3,
+      "state": "03 \u00b7 Jobs \u2014 archived empty",
+      "light_frame": 86,
+      "dark_frame": 588,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobsView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/03 \u00b7 Jobs \u2014 archived empty.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/03 \u00b7 Jobs \u2014 archived empty.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 4,
+      "state": "04 \u00b7 Jobs \u2014 search with no results",
+      "light_frame": 107,
+      "dark_frame": 567,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobsView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/04 \u00b7 Jobs \u2014 search with no results.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/04 \u00b7 Jobs \u2014 search with no results.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 5,
+      "state": "05 \u00b7 Draft editor \u2014 scroll all fields",
+      "light_frame": 128,
+      "dark_frame": 629,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobEditorView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/05 \u00b7 Draft editor \u2014 scroll all fields.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/05 \u00b7 Draft editor \u2014 scroll all fields.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Long content is explicitly scrollable. Synthetic filled specimen, not a fresh empty form or arbitrary text editor."
+    },
+    {
+      "number": 6,
+      "state": "06 \u00b7 Review exact version \u2014 before freeze",
+      "light_frame": 200,
+      "dark_frame": 701,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/ReviewView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/06 \u00b7 Review exact version \u2014 before freeze.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/06 \u00b7 Review exact version \u2014 before freeze.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Review beginning; both options continue in the scroll content. State 21 makes the two-option comparison visible."
+    },
+    {
+      "number": 7,
+      "state": "07 \u00b7 Frozen locally \u2014 version 1",
+      "light_frame": 230,
+      "dark_frame": 731,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/VersionDetailView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/07 \u00b7 Frozen locally \u2014 version 1.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/07 \u00b7 Frozen locally \u2014 version 1.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 8,
+      "state": "08 \u00b7 Outside reply \u2014 no choices preselected",
+      "light_frame": 265,
+      "dark_frame": 801,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/ReplyNoteView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/08 \u00b7 Outside reply \u2014 no choices preselected.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/08 \u00b7 Outside reply \u2014 no choices preselected.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "No choice/channel is preselected. Disabled Save note has an explanation. Input controls link to a clearly synthetic filled preset, not live data entry."
+    },
+    {
+      "number": 9,
+      "state": "09 \u00b7 Request \u2014 draft and frozen history",
+      "light_frame": 296,
+      "dark_frame": 863,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobDetailView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/09 \u00b7 Request \u2014 draft and frozen history.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/09 \u00b7 Request \u2014 draft and frozen history.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 10,
+      "state": "10 \u00b7 Export choices \u2014 exact version 1",
+      "light_frame": 322,
+      "dark_frame": 889,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/VersionDetailView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/10 \u00b7 Export choices \u2014 exact version 1.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/10 \u00b7 Export choices \u2014 exact version 1.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "PDF/JSON/image action intent. The no-photo sample explains why image sharing is absent. Actual renderer/system sharing not exercised."
+    },
+    {
+      "number": 11,
+      "state": "11 \u00b7 Discard unsaved outside reply",
+      "light_frame": 332,
+      "dark_frame": 899,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/ReplyNoteView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/11 \u00b7 Discard unsaved outside reply.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/11 \u00b7 Discard unsaved outside reply.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 12,
+      "state": "12 \u00b7 Delete one job \u2014 irreversible confirmation",
+      "light_frame": 339,
+      "dark_frame": 906,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobDetailView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/12 \u00b7 Delete one job \u2014 irreversible confirmation.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/12 \u00b7 Delete one job \u2014 irreversible confirmation.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 13,
+      "state": "13 \u00b7 Help, privacy and local device controls",
+      "light_frame": 346,
+      "dark_frame": 920,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/HelpView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/13 \u00b7 Help, privacy and local device controls.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/13 \u00b7 Help, privacy and local device controls.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 14,
+      "state": "14 \u00b7 Cannot open records \u2014 never reset automatically",
+      "light_frame": 368,
+      "dark_frame": 942,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/ScopeReceiptApp.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/14 \u00b7 Cannot open records \u2014 never reset automatically.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/14 \u00b7 Cannot open records \u2014 never reset automatically.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Retry preserves existing records. Prototype navigation demonstrates a successful outcome, not actual storage recovery."
+    },
+    {
+      "number": 15,
+      "state": "15 \u00b7 Photo selection \u2014 no sample photo fabricated",
+      "light_frame": 375,
+      "dark_frame": 949,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobEditorView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/15 \u00b7 Photo selection \u2014 no sample photo fabricated.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/15 \u00b7 Photo selection \u2014 no sample photo fabricated.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "No real customer photo imported or fabricated. The code contains the selected-thumbnail/caption/reorder row; a successful-image pixel specimen is not provided."
+    },
+    {
+      "number": 16,
+      "state": "16 \u00b7 Photo load \u2014 progress and cancellation",
+      "light_frame": 389,
+      "dark_frame": 963,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobEditorView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/16 \u00b7 Photo load \u2014 progress and cancellation.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/16 \u00b7 Photo load \u2014 progress and cancellation.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Preset loading state, not a timed provider simulation. Actual cancel/race behavior is covered in portable/core tests and authored native tests separately."
+    },
+    {
+      "number": 17,
+      "state": "17 \u00b7 Pending photo \u2014 dismiss and choose again",
+      "light_frame": 403,
+      "dark_frame": 971,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobEditorView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/17 \u00b7 Pending photo \u2014 dismiss and choose again.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/17 \u00b7 Pending photo \u2014 dismiss and choose again.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 18,
+      "state": "18 \u00b7 System-owned UI boundary \u2014 not simulated",
+      "light_frame": 413,
+      "dark_frame": 981,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Export/ActivitySheet.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/18 \u00b7 System-owned UI boundary \u2014 not simulated.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/18 \u00b7 System-owned UI boundary \u2014 not simulated.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Explicit boundary card for camera, Photos, Files, system share sheet and OS-owned dialogs; not a fabricated OS screenshot."
+    },
+    {
+      "number": 19,
+      "state": "19 \u00b7 Outside reply \u2014 explicit operator input",
+      "light_frame": 420,
+      "dark_frame": 832,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/ReplyNoteView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/19 \u00b7 Outside reply \u2014 explicit operator input.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/19 \u00b7 Outside reply \u2014 explicit operator input.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Fictional phone reply. A linked preset does not prove a customer decision, identity, persistent save or UIKit picker behavior."
+    },
+    {
+      "number": 20,
+      "state": "20 \u00b7 Version 1 \u2014 append-only operator note",
+      "light_frame": 451,
+      "dark_frame": 766,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/VersionDetailView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/20 \u00b7 Version 1 \u2014 append-only operator note.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/20 \u00b7 Version 1 \u2014 append-only operator note.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "One synthetic operator note tied to version 1. Append/correction means a new note, not rewrite."
+    },
+    {
+      "number": 21,
+      "state": "21 \u00b7 Review \u2014 scrolled to both quoted options",
+      "light_frame": 486,
+      "dark_frame": 988,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/ReviewView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/21 \u00b7 Review \u2014 scrolled to both quoted options.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/21 \u00b7 Review \u2014 scrolled to both quoted options.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Static scrolled comparison shows both synthetic quoted choices. Actual freeze validation is native source/core behavior."
+    },
+    {
+      "number": 22,
+      "state": "22 \u00b7 Amount error \u2014 preserve the editing buffer",
+      "light_frame": 506,
+      "dark_frame": 1008,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobEditorView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/22 \u00b7 Amount error \u2014 preserve the editing buffer.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/22 \u00b7 Amount error \u2014 preserve the editing buffer.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Representative amount/save error with retained editing buffer. Native alert geometry and all failure messages are system/runtime scope."
+    },
+    {
+      "number": 23,
+      "state": "23 \u00b7 Job actions \u2014 archive or delete",
+      "light_frame": 519,
+      "dark_frame": 1021,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobDetailView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/23 \u00b7 Job actions \u2014 archive or delete.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/23 \u00b7 Job actions \u2014 archive or delete.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 24,
+      "state": "24 \u00b7 Delete all local data \u2014 explicit confirmation",
+      "light_frame": 527,
+      "dark_frame": 913,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/HelpView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/24 \u00b7 Delete all local data \u2014 explicit confirmation.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/24 \u00b7 Delete all local data \u2014 explicit confirmation.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Native semantic source is authoritative; prototype links and synthetic sample state are not live persistence."
+    },
+    {
+      "number": 25,
+      "state": "25 \u00b7 Archived record \u2014 return to active",
+      "light_frame": 534,
+      "dark_frame": 1029,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobDetailView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/25 \u00b7 Archived record \u2014 return to active.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/25 \u00b7 Archived record \u2014 return to active.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Synthetic archived-record specimen. No persistent archive operations were run in FigCraft."
+    },
+    {
+      "number": 26,
+      "state": "26 \u00b7 Draft editor \u2014 saved on this device",
+      "light_frame": 1092,
+      "dark_frame": 1178,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobEditorView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/26 \u00b7 Draft editor \u2014 saved on this device.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/26 \u00b7 Draft editor \u2014 saved on this device.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Save draft stays in the editor and changes visible save state. Closing the saved specimen returns to the active list."
+    },
+    {
+      "number": 27,
+      "state": "27 \u00b7 Discard unsaved draft edits",
+      "light_frame": 1164,
+      "dark_frame": 1250,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobEditorView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/27 \u00b7 Discard unsaved draft edits.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/27 \u00b7 Discard unsaved draft edits.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Unsaved edit discard preserves last saved draft and completed photo imports; cancel closes only the overlay."
+    },
+    {
+      "number": 28,
+      "state": "28 \u00b7 Synthetic example \u2014 explicit replacement",
+      "light_frame": 1171,
+      "dark_frame": 1257,
+      "source": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/App/Features/JobEditorView.swift",
+      "light_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/light/28 \u00b7 Synthetic example \u2014 explicit replacement.png",
+      "dark_export": "/home/kiki/Developments/appleDev/IOS/ScopeReceipt/docs/design/exports/dark/28 \u00b7 Synthetic example \u2014 explicit replacement.png",
+      "verification": "Saved, reopened, exported; structural check. Contact-sheet composition reviewed. Not native iOS runtime/presenter playback.",
+      "qualification": "Explicit confirmation before replacing synthetic scope/amount fields. Photos remain untouched."
+    }
+  ],
+  "adaptive_frames": [
+    1041,
+    1061,
+    1081
+  ],
+  "components_page": 2,
+  "source_of_truth": "Native SwiftUI code; FigCraft is an editable, structurally linked preset companion.",
+  "runtime": "NOT RUN"
+}

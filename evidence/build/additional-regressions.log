@@ -1,0 +1,103 @@
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[6 / 25] ScopeReceiptCore
+[14 / 24] ScopeReceiptCore-product
+[14 / 24] ScopeReceiptCoreTests-product
+[17 / 25] ScopeReceiptCoreTests-product
+[21 / 26] ScopeReceiptCoreTests-product
+[25 / 32] ScopeReceiptCoreTests-test-runner
+[30 / 30] ScopeReceiptCoreTests-test-runner
+Build complete! (2.64 secs)
+Test Suite 'All tests' started at 2026-12-23 18:14:05.553
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-23 18:14:05.555
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-23 18:14:05.555
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'All tests' passed at 2026-12-23 18:14:05.555
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.2 (288a2328ff84644)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite ScopeTests started.
+◇ Suite ImportActivityTests started.
+◇ Suite IntegrityRegressionTests started.
+◇ Suite MediaFileStoreTests started.
+◇ Suite MoneyTests started.
+◇ Test graphemeLimitsAndDurationAreExact() started.
+◇ Test exportFiltersNotesFromOtherVersions() started.
+◇ Test oldLoadAndConcurrentStartAreRejected() started.
+◇ Test missingUncommittedCrossJobOrDuplicatePhotoBlocksFreeze() started.
+◇ Test captionOrderAndMediaAreFrozen() started.
+◇ Test draftRemovalDoesNotRemoveHistoricalPhoto() started.
+◇ Test wrongSchemaOrCorruptBytesAreNeverTreatedAsEmptyJob() started.
+◇ Test tooManyPhotosAndUnknownSchemaAreRejected() started.
+◇ Test malformedDecodedVersionCannotPassIntegrity() started.
+◇ Test notesRequireExistingVersionAndChoiceIsExplicit() started.
+◇ Test snapshotDoesNotChangeAndNotesStayOnOriginalVersion() started.
+◇ Test pendingImportBlocksVersionAndZeroStillRequiresExplicitAmount() started.
+◇ Test acceptsExactUSD(_:) started.
+◇ Test emptyDraftIsSavableButNotFreezable() started.
+◇ Test staleCompletionCannotClearNewSession() started.
+◇ Test deletionTargetsOneJobAndCleanupIsRetryable() started.
+◇ Test decodingCannotBypassMoneyValidation() started.
+◇ Test absurdMediaDimensionRecordsRejectWithoutOverflow() started.
+◇ Test incompleteOrFailedImportNeverLooksDurable() started.
+◇ Test exactCheckedSum() started.
+◇ Test jsonRoundTripAndExportKeepProvenance() started.
+◇ Test referencedPhotoCannotBeDiscardedAndMissingFileIsNotDurable() started.
+◇ Test unsafePathsAndOversizeSourcesFail() started.
+◇ Test journalRetainsReadyFilesUntilMetadataCommit() started.
+◇ Test rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "0" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "0.01" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "220" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "220.0" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "220.00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "100000.00" to acceptsExactUSD(_:) started.
+◇ Test case passing 1 argument text → "" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "-1" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "+1" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1.001" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1." to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → ".5" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1,000" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "$2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "USD 2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "EUR 2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "1e2" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "NaN" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "١٢" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "100000.01" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "9223372036854775807" to rejectsInvalidOrOverflow(_:) started.
+◇ Test case passing 1 argument text → "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999" to rejectsInvalidOrOverflow(_:) started.
+✔ Test oldLoadAndConcurrentStartAreRejected() passed after 0.006 seconds.
+✔ Test missingUncommittedCrossJobOrDuplicatePhotoBlocksFreeze() passed after 0.007 seconds.
+✔ Test notesRequireExistingVersionAndChoiceIsExplicit() passed after 0.006 seconds.
+✔ Test tooManyPhotosAndUnknownSchemaAreRejected() passed after 0.006 seconds.
+✔ Test snapshotDoesNotChangeAndNotesStayOnOriginalVersion() passed after 0.006 seconds.
+✔ Test pendingImportBlocksVersionAndZeroStillRequiresExplicitAmount() passed after 0.006 seconds.
+✔ Test graphemeLimitsAndDurationAreExact() passed after 0.007 seconds.
+✔ Test acceptsExactUSD(_:) with 6 test cases passed after 0.007 seconds.
+✔ Test emptyDraftIsSavableButNotFreezable() passed after 0.007 seconds.
+✔ Test staleCompletionCannotClearNewSession() passed after 0.007 seconds.
+✔ Test absurdMediaDimensionRecordsRejectWithoutOverflow() passed after 0.007 seconds.
+✔ Test decodingCannotBypassMoneyValidation() passed after 0.007 seconds.
+✔ Test exactCheckedSum() passed after 0.007 seconds.
+✔ Test exportFiltersNotesFromOtherVersions() passed after 0.007 seconds.
+✔ Test draftRemovalDoesNotRemoveHistoricalPhoto() passed after 0.007 seconds.
+✔ Test captionOrderAndMediaAreFrozen() passed after 0.007 seconds.
+✔ Test malformedDecodedVersionCannotPassIntegrity() passed after 0.007 seconds.
+✔ Test rejectsInvalidOrOverflow(_:) with 16 test cases passed after 0.006 seconds.
+✔ Test jsonRoundTripAndExportKeepProvenance() passed after 0.007 seconds.
+✔ Test wrongSchemaOrCorruptBytesAreNeverTreatedAsEmptyJob() passed after 0.007 seconds.
+✔ Suite ImportActivityTests passed after 0.007 seconds.
+✔ Suite IntegrityRegressionTests passed after 0.007 seconds.
+✔ Suite ScopeTests passed after 0.007 seconds.
+✔ Suite MoneyTests passed after 0.007 seconds.
+✔ Test deletionTargetsOneJobAndCleanupIsRetryable() passed after 0.007 seconds.
+✔ Test unsafePathsAndOversizeSourcesFail() passed after 0.009 seconds.
+✔ Test incompleteOrFailedImportNeverLooksDurable() passed after 0.010 seconds.
+✔ Test referencedPhotoCannotBeDiscardedAndMissingFileIsNotDurable() passed after 0.044 seconds.
+✔ Test journalRetainsReadyFilesUntilMetadataCommit() passed after 0.047 seconds.
+✔ Suite MediaFileStoreTests passed after 0.048 seconds.
+✔ Test run with 25 tests in 5 suites passed after 0.048 seconds.

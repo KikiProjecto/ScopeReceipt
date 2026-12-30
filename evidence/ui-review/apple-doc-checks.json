@@ -1,0 +1,17 @@
+{
+  "buttonstyle": {
+    "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/buttonstyle.json",
+    "status": "retrieved",
+    "title": "ButtonStyle"
+  },
+  "isenabled": {
+    "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/environmentvalues/isenabled.json",
+    "status": "retrieved",
+    "title": "isEnabled"
+  },
+  "textfield": {
+    "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/textfield.json",
+    "status": "retrieved",
+    "title": "TextField"
+  }
+}
